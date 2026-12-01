@@ -41,7 +41,7 @@ func configure(sim: Node, map_view: Node) -> void:
 	grid_height=_number("Grid height (tiles)",160,512,1)
 	grid_height.value=WorldGenerationManager.grid_defaults.height
 	grid_tile=_number("Tile size (metres)",1,4,.25)
-	grid_tile.value=2
+	grid_tile.value=WorldGenerationManager.grid_defaults.tile_metres
 	density_input=_number("Road density",.5,1.5,.1); density_input.value=1
 	building_density=_number("Building density",.5,1.5,.1)
 	building_density.value=1
@@ -139,7 +139,7 @@ func sync() -> void:
 		grid_mode.set_pressed_no_signal(settings.get("layout_mode", "legacy") == "grid")
 		grid_width.set_value_no_signal(settings.get("grid_width", WorldGenerationManager.grid_defaults.width))
 		grid_height.set_value_no_signal(settings.get("grid_height", WorldGenerationManager.grid_defaults.height))
-		grid_tile.set_value_no_signal(settings.get("grid_tile_metres", 2))
+		grid_tile.set_value_no_signal(settings.get("grid_tile_metres", WorldGenerationManager.grid_defaults.tile_metres))
 		building_density.set_value_no_signal(settings.get("building_density",1))
 		for zone in settings.get("zoning_weights",{}):
 			if zoning_inputs.has(zone):

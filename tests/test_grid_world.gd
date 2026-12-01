@@ -13,7 +13,10 @@ func run() -> void:
 	var manager := Manager.new()
 	root.add_child(manager)
 	manager.set_process(false)
-	manager.load_settings()
+	if not manager.load_settings():
+		printerr(manager.last_setup_error)
+		quit(1)
+		return
 	manager.ai_bridge.set_process(false)
 	manager.social_config.llm_agents = 0
 	if not manager.generate_world(seed_value) or not await manager.world.completed:
@@ -22,7 +25,7 @@ func run() -> void:
 		return
 	var grid = Map.tile_grid
 	var ok: bool = grid.dimensions == Vector2i(512, 512) and grid.chunk_tiles == 32
-	ok = ok and manager.agents.size() == 100 and manager.last_setup_error.is_empty()
+	ok = ok and manager.agents.size() == 800 and manager.last_setup_error.is_empty()
 	ok = ok and grid.world_to_cell(grid.cell_center(Vector2i(511, 511))) == Vector2i(511, 511)
 	ok = ok and not grid.contains_cell(Vector2i(512, 0))
 	var start: Vector2 = Map.nearest_lane_point(Map.MAP_SIZE * .5)
@@ -30,7 +33,7 @@ func run() -> void:
 		ok = ok and not Map.free_route(start, shelter.position).is_empty()
 		ok = ok and not Navigation.route(manager.social, start, Map.shelter_parcels[shelter.id].road_entry, true, 0, {}).is_empty()
 	var slots: Array[Vector2] = Map.spawn_slots()
-	ok = ok and slots.size() >= 100 and slots.all(func(point): return Map.clear_point(point, 15))
+	ok = ok and slots.size() >= 800 and slots.all(func(point): return Map.clear_point(point, 15))
 	var city := preload("res://scripts/three_d/city_3d.gd").new()
 	root.add_child(city)
 	var valley: Node3D = city.get_node("ValleyEnvironment")

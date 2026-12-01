@@ -1,4 +1,4 @@
-name: essaim
+name: before-zero-5090
 
 services:
   ollama:
@@ -7,7 +7,7 @@ services:
     environment:
       OLLAMA_HOST: 0.0.0.0:11434
       OLLAMA_MAX_LOADED_MODELS: ${OLLAMA_MAX_LOADED_MODELS:-3}
-      OLLAMA_NUM_PARALLEL: ${OLLAMA_NUM_PARALLEL:-1}
+      OLLAMA_NUM_PARALLEL: ${OLLAMA_NUM_PARALLEL:-3}
       OLLAMA_MAX_QUEUE: 128
       OLLAMA_GPU_OVERHEAD: ${OLLAMA_GPU_OVERHEAD:-2147483648}
       LLAMA_ARG_FIT_TARGET: ${LLAMA_ARG_FIT_TARGET:-2048}
@@ -50,7 +50,7 @@ services:
       LLM_POOL_MODE: ${LLM_POOL_MODE:-multi}
       LLM_FALLBACK_MODEL: ${LLM_FALLBACK_MODEL:-llama3.2:1b}
       LLM_AUTO_SINGLE: ${LLM_AUTO_SINGLE:-false}
-      AI_MEMORY_BUDGET_GB: ${AI_MEMORY_BUDGET_GB:-10}
+      AI_MEMORY_BUDGET_GB: ${AI_MEMORY_BUDGET_GB:-20}
     volumes:
       - ./outputs/ai_backend_runs:/app/outputs/ai_backend_runs
     depends_on:

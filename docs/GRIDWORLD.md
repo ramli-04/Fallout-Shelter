@@ -1,7 +1,7 @@
 # GridWorld
 
 GridWorld is the default layout for a new Godot game. Seed 42 generates a
-1,024 × 1,024 metre city on 512 × 512 two-metre tiles. The 256 logical chunks
+1,280 × 1,280 metre city on 512 × 512 tiles of 2.5 metres. The 256 logical chunks
 contain 32 × 32 tiles each. In Godot, X and Z are horizontal, and Y is
 elevation. The existing simulation uses ten planar units per metre.
 

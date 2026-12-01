@@ -3,7 +3,7 @@
     "provider": "ollama",
     "model": "qwen2.5:0.5b",
     "url": "${OLLAMA_URL}",
-    "concurrency": 2,
+    "concurrency": 3,
     "context": 2048,
     "max_tokens": 128
   },
@@ -11,7 +11,7 @@
     "provider": "ollama",
     "model": "llama3.2:1b",
     "url": "${OLLAMA_URL}",
-    "concurrency": 2,
+    "concurrency": 3,
     "context": 2048,
     "max_tokens": 128
   },
@@ -19,7 +19,7 @@
     "provider": "ollama",
     "model": "qwen2.5:1.5b",
     "url": "${OLLAMA_URL}",
-    "concurrency": 2,
+    "concurrency": 3,
     "context": 2048,
     "max_tokens": 128
   }

@@ -6,7 +6,7 @@
   "grid": {
     "width": 512,
     "height": 512,
-    "tile_metres": 2,
+    "tile_metres": 2.5,
     "zoning_weights": {
       "residential": 40,
       "commercial": 20,

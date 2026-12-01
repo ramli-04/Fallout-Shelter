@@ -1,6 +1,6 @@
 param(
     [string]$GodotExe = $env:GODOT_EXE,
-    [switch]$Gpu,
+    [switch]$Gpu = $true,
     [switch]$Kafka
 )
 
@@ -32,6 +32,27 @@ function Get-Health([string]$Uri) {
     catch { $null }
 }
 
+function Initialize-LocalPython {
+    $localPython = Join-Path $root '.venv/Scripts/python.exe'
+    if (!(Test-Path -LiteralPath $localPython)) {
+        Write-Host 'Setting up local Python for map and population generation...'
+        $pyLauncher = Get-Command py.exe -ErrorAction SilentlyContinue
+        if ($pyLauncher) {
+            Invoke-Checked $pyLauncher.Source @('-3.12', '-m', 'venv', '.venv')
+        } else {
+            $python = (Get-Command python.exe -ErrorAction Stop).Source
+            Invoke-Checked $python @('-m', 'venv', '.venv')
+        }
+    }
+    New-Item -ItemType File -Path (Join-Path $root '.venv/.gdignore') -Force | Out-Null
+    $requirements = Get-FileHash -LiteralPath 'ai_service/requirements.txt'
+    $stamp = Join-Path $root '.venv/requirements.sha256'
+    if (!(Test-Path -LiteralPath $stamp) -or (Get-Content -LiteralPath $stamp -Raw).Trim() -ne $requirements.Hash) {
+        Invoke-Checked $localPython @('-m', 'pip', 'install', '-r', 'ai_service/requirements.txt')
+        Set-Content -LiteralPath $stamp -Value $requirements.Hash
+    }
+}
+
 Push-Location $root
 try {
     if (!$GodotExe) {
@@ -48,6 +69,7 @@ try {
     }
     $GodotExe = (Resolve-Path -LiteralPath $GodotExe).Path
     $docker  = (Get-Command docker.exe -ErrorAction Stop).Source
+    Initialize-LocalPython
     $compose = @('compose', '-f', 'compose.yaml')
     if ($Gpu) { $compose += @('-f', 'compose.gpu.yaml') }
     if ($Kafka) { $compose += @('-f', 'compose.kafka.yaml') }
@@ -88,6 +110,8 @@ try {
     }
 
     Write-Host 'Starting OpenJev traffic AI...'
+    $toolRoot = New-Item -ItemType Directory -Path (Join-Path $root '.tools') -Force
+    New-Item -ItemType File -Path (Join-Path $toolRoot.FullName '.gdignore') -Force | Out-Null
     $openjevConfig = Get-Content -LiteralPath 'config/openjev.json' -Raw | ConvertFrom-Json
     $openjevEndpoint = [Uri]$openjevConfig.endpoint
     $openjevHealth = $openjevEndpoint.GetLeftPart([System.UriPartial]::Authority) + '/health'

@@ -1,6 +1,10 @@
-# GridWorld procedural city
+# BEFORE ZERO RTX 5090 Edition
 
-New games start with a seeded 512 × 512 grid, 2-metre tiles and 32 × 32 logical
+See [START HERE](START%20HERE.md) for installation and the hardware preset.
+
+## GridWorld procedural city
+
+New games start with a seeded 512 × 512 grid, 2.5-metre tiles and 32 × 32 logical
 chunks. The default seed is 42. Open **Settings ? Procedural City** during
 preparation to change grid dimensions, zoning weights, density, and overlays.
 Clear **GridWorld** to generate a legacy city or use **Load saved world

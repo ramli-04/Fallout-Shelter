@@ -20,7 +20,7 @@ class GridWorldTests(unittest.TestCase):
                 self.assertNotIn(world['content_hash'], hashes)
                 hashes.add(world['content_hash'])
                 layout = world['layout']
-                self.assertEqual(layout['size'], [10240, 10240])
+                self.assertEqual(layout['size'], [12800, 12800])
                 self.assertEqual(layout['tile_world']['chunk_tiles'], 32)
                 self.assertEqual(validate_layers(layout), [])
                 self.assertEqual(len(layout['shelter_access']), 5)
