@@ -7,6 +7,48 @@ var entities: Dictionary={}
 var occupied: Dictionary={}
 var decorations: Dictionary={}
 var error:=""
+var dimensions := Vector2i.ZERO
+var flags := PackedByteArray()
+var road_node_masks := PackedByteArray()
+var road_modules: Dictionary = {}
+
+func visual_chunk_size() -> float:
+	var logical_size := chunk_world_size()
+	if dimensions == Vector2i.ZERO:
+		return logical_size
+	return logical_size * maxi(1, roundi(1200.0 / logical_size))
+
+func road_module_at(node_id: int) -> Array:
+	if node_id < 0 or node_id >= road_node_masks.size():
+		return []
+	return road_modules.get(str(road_node_masks[node_id]), [])
+
+func load_logical_grid(data: Dictionary, node_count: int) -> bool:
+	dimensions = Vector2i(int(data.get("width", 0)), int(data.get("height", 0)))
+	if dimensions.x < 160 or dimensions.x > 512 or dimensions.y < 160 or dimensions.y > 512:
+		error = "Invalid logical grid dimensions"
+		return false
+	if not is_equal_approx(float(data.get("tile_size", 0)), tile_size):
+		error = "Logical grid tile size disagrees with chunk manifest"
+		return false
+	flags = Marshalls.base64_to_raw(str(data.get("flags_base64", "")))
+	road_node_masks = PackedByteArray(data.get("road_node_masks", []))
+	road_modules = data.get("road_modules", {})
+	if flags.size() != dimensions.x * dimensions.y or road_node_masks.size() != node_count:
+		error = "Invalid packed logical grid"
+		return false
+	return true
+
+func contains_cell(cell: Vector2i) -> bool:
+	return Rect2i(Vector2i.ZERO, dimensions).has_point(cell)
+
+func cell_center(cell: Vector2i) -> Vector2:
+	assert(contains_cell(cell))
+	return (Vector2(cell) + Vector2(0.5, 0.5)) * tile_size
+
+func flags_at(cell: Vector2i) -> int:
+	return flags[cell.y * dimensions.x + cell.x] if contains_cell(cell) else 0
+
 func world_to_cell(point: Vector2) -> Vector2i: return Vector2i((point/tile_size).floor())
 func cell_to_chunk(cell: Vector2i) -> Vector2i: return Vector2i(floori(float(cell.x)/chunk_tiles),floori(float(cell.y)/chunk_tiles))
 func world_chunk(point: Vector2) -> Vector2i: return cell_to_chunk(world_to_cell(point))

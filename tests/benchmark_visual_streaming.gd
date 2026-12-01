@@ -6,9 +6,20 @@ func run() -> void:
 	var manager=preload("res://scripts/simulation_manager.gd").new(); root.add_child(manager)
 	manager.set_process(false); manager.load_settings(); manager.ai_bridge.set_process(false)
 	manager.social_config.llm_agents=0; manager.social_config.automatic_warning=false; manager.social_config.spontaneous_actions=false
-	if not OS.get_cmdline_user_args().is_empty() and OS.get_cmdline_user_args()[0]!="baseline": manager.world.load_world("res://outputs/streaming/baseline-world.json")
-	else: manager.generate_world(42,{"preset":"large","district_density":1.5})
-	await manager.world.completed
+	var args := OS.get_cmdline_user_args()
+	var mode := args[0] if not args.is_empty() else "baseline"
+	var world_started := Time.get_ticks_usec()
+	if mode == "gridworld-grid" or mode == "gridworld-legacy":
+		manager.generate_world(42, {"preset": "medium", "layout_mode": mode.trim_prefix("gridworld-")})
+	elif mode != "baseline":
+		manager.world.load_world("res://outputs/streaming/baseline-world.json")
+	else:
+		manager.generate_world(42, {"preset": "large", "district_density": 1.5})
+	if not await manager.world.completed:
+		printerr(manager.world.error)
+		quit(1)
+		return
+	var world_preparation_ms := (Time.get_ticks_usec() - world_started) / 1000.0
 	var view=preload("res://scripts/map_view_3d.gd").new(); view.manager=manager
 	view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var started:=Time.get_ticks_usec(); root.add_child(view)
@@ -37,6 +48,8 @@ func run() -> void:
 		"static_memory_bytes":Performance.get_monitor(Performance.MEMORY_STATIC),"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
 		"render_objects":Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME),"video_memory_bytes":Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED),
 		"active_buildings":view.city.buildings.size(),"active_agents":view.agent_nodes.size(),"renderer":RenderingServer.get_video_adapter_name()}
+	result.world_preparation_ms = world_preparation_ms
+	result.navigation_build_ms = Map.navigation_build_ms
 	result.first_view_ready_ms=first_view_ready_ms; result.measured_fps=1000*samples.size()/maxf(.001,total_frame_ms)
 	if view.city.get("streamer")!=null: result.streaming=view.city.streamer.metrics()
 	var label: String=OS.get_cmdline_user_args()[0] if not OS.get_cmdline_user_args().is_empty() else "baseline"

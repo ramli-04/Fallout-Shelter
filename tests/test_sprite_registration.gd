@@ -3,12 +3,11 @@ const Sprites=preload("res://scripts/three_d/building_sprites.gd")
 const Art=preload("res://scripts/three_d/reference_sprite_catalog.gd")
 func _initialize() -> void:
 	var checks:=0
-	for kind in Sprites.GROUND_DEPTH:
-		var result:=Sprites.registration(kind,Art.REGIONS[kind],Vector2(16,12))
-		if kind.begins_with("new_"):
-			var other:=Sprites.registration(kind,Art.REGIONS[kind],Vector2(50,45))
-			assert(result.width==other.width and result.height==other.height)
-		else: assert(result.width<(16+12)*.70710678)
+	var assets := preload("res://scripts/three_d/assets_one.gd")
+	for kind in assets.catalog.sprites:
+		if not assets.catalog.sprites[kind].has("opening_height_px"): continue
+		var result := Sprites.registration(kind)
+		assert(Sprites.texture("sheet:%s:0" % kind).resource_path.begins_with("res://Assets 1/"))
 		# The calibrated contact centre projects onto parcel centre at 30 degrees.
 		var contact_y: float=result.height*.47-result.ground_depth*.5
 		assert(absf(result.anchor*cos(deg_to_rad(30))-contact_y)<.0001)

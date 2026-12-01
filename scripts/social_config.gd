@@ -19,7 +19,7 @@ static func validate(c: Dictionary) -> String:
 			if key in INTEGER_KEYS and c[key] != floorf(c[key]): return "Integer required: " + key
 	if c.pre_disaster_seconds<0 or c.pre_disaster_seconds>86400 or c.day_start_hour<0 or c.day_start_hour>=24 or c.routine_clock_rate<1 or c.routine_clock_rate>3600: return "Invalid daily routine timing"
 	if c.schema_version != 1: return "Unsupported schema version"
-	if c.total < 1 or c.total > 400 or c.authorities < 0 or c.civilians < 0 or c.total != c.authorities+c.civilians: return "Civilians + authorities must equal total (1–400)"
+	if c.total < 1 or c.total > 800 or c.authorities < 0 or c.civilians < 0 or c.total != c.authorities+c.civilians: return "Civilians + authorities must equal total (1–800)"
 	if c.children < 0 or c.school_students < 0 or c.school_students > c.children or c.children > c.civilians or (c.children > 0 and c.children == c.total): return "Students <= children <= civilians; children need guardians"
 	if c.named_agents_enabled and c.civilians-c.children < 2: return "Named agents require at least two adult civilian slots"
 	if c.zack_age < 18 or c.zack_age > 100 or c.legend_age < 18 or c.legend_age > 100: return "Named civilian ages must be 18-100"

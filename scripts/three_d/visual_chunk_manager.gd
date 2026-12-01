@@ -26,12 +26,12 @@ var near_bounds:=Rect2()
 
 func _ready() -> void:
 	name="VisualChunks"
-	config.chunk_size=Map.tile_grid.chunk_world_size() if Map.tile_grid!=null and not Map.tile_grid.chunks.is_empty() else maxf(120,roundf(float(config.chunk_size)/120)*120)
+	config.chunk_size=Map.tile_grid.visual_chunk_size() if Map.tile_grid!=null and not Map.tile_grid.chunks.is_empty() else maxf(120,roundf(float(config.chunk_size)/120)*120)
 	for x in range(ceili(Map.MAP_SIZE.x/config.chunk_size)):
 		for y in range(ceili(Map.MAP_SIZE.y/config.chunk_size)): _descriptor(Vector2i(x,y))
 	for cell in city.get_node("ValleyEnvironment").road_chunks: _descriptor(cell)
 	for i in range(Map.lots.size()):
-		var cell: Vector2i=Map.tile_grid.owner_chunk("building:%d"%i,Map.lots[i].get_center()) if Map.tile_grid!=null else Vector2i((Map.lots[i].get_center()/float(config.chunk_size)).floor())
+		var cell := Vector2i((Map.lots[i].get_center()/float(config.chunk_size)).floor())
 		_descriptor(cell).buildings.append(i)
 		_descriptor(cell).height=maxf(float(_descriptor(cell).get("height",8)),float(Map.building_data[i].get("height_m",5.2)))
 	for tree in city.landscape_trees: _descriptor(Vector2i((Map._v2(tree.position)/float(config.chunk_size)).floor())).trees.append(tree)
@@ -59,7 +59,6 @@ func configure(value: Camera3D) -> void:
 
 func refresh() -> void:
 	if not is_instance_valid(camera): return
-	preload("res://scripts/three_d/building_sprites.gd").set_camera(camera)
 	visible_bounds=camera_bounds(camera)
 	near_bounds=visible_bounds.grow(float(config.preload_distance))
 	var detailed: bool=camera.size<=float(config.detail_view_size)
@@ -70,7 +69,6 @@ func refresh() -> void:
 	var keep:=visible_bounds.grow(float(config.unload_distance))
 	for cell in chunks:
 		var chunk: Dictionary=chunks[cell]
-		chunk.visible=detailed and chunk.bounds.intersects(visible_bounds)
 		chunk.visible=detailed and _in_view(chunk,0)
 		chunk.near=detailed and _in_view(chunk,float(config.preload_distance))
 		if (chunk.near or not config.enabled) and chunk.state in ["UNLOADED","POOLED"]:

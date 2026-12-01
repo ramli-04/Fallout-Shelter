@@ -20,9 +20,9 @@ static func export_resources() -> int:
 			assert(ResourceSaver.save(atlas,"res://assets/"+record.category+"/"+name+".tres")==OK); count+=1
 	return count
 
-static var paving: Dictionary={}
-static func paving_material(wide: bool) -> ShaderMaterial:
-	return preload("res://scripts/three_d/street_surface_art.gd").surface_material("pavement")
+const AssetsOne = preload("res://scripts/three_d/assets_one.gd")
+static func paving_material(_wide: bool) -> ShaderMaterial:
+	return AssetsOne.surface("concrete")
 
 static func plain_asphalt_material() -> ShaderMaterial:
-	return preload("res://scripts/three_d/street_surface_art.gd").surface_material("asphalt")
+	return AssetsOne.surface("asphalt")

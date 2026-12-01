@@ -1,8 +1,21 @@
 {
   "format_version": 1,
-  "generator_version": "essaim-world-4",
+  "generator_version": "essaim-world-5",
   "straight_road_ratio": 0.7,
   "default_preset": "medium",
+  "grid": {
+    "width": 512,
+    "height": 512,
+    "tile_metres": 2,
+    "zoning_weights": {
+      "residential": 40,
+      "commercial": 20,
+      "industrial": 12,
+      "administrative": 8,
+      "public_services": 10,
+      "green": 10
+    }
+  },
   "max_attempts": 4,
   "presets": {
     "small": {

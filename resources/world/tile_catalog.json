@@ -1,0 +1,13 @@
+{
+  "road_straight_01": {"category":"road","footprint":[1,1],"mask":5,"rotations":[0,90],"collision":"road corridor","mesh_path":"res://assets/tiles/roads/road_straight_01.glb","pivot":"ground_center","materials":[],"variants":[]},
+  "road_corner_01": {"category":"road","footprint":[1,1],"mask":3,"rotations":[0,90,180,270],"collision":"road corridor","mesh_path":"res://assets/tiles/roads/road_corner_01.glb","pivot":"ground_center","materials":[],"variants":[]},
+  "road_tjunction_01": {"category":"road","footprint":[1,1],"mask":7,"rotations":[0,90,180,270],"collision":"road corridor","mesh_path":"res://assets/tiles/roads/road_tjunction_01.glb","pivot":"ground_center","materials":[],"variants":[]},
+  "road_crossroad_01": {"category":"road","footprint":[1,1],"mask":15,"rotations":[0],"collision":"road corridor","mesh_path":"res://assets/tiles/roads/road_crossroad_01.glb","pivot":"ground_center","materials":[],"variants":[]},
+  "road_deadend_01": {"category":"road","footprint":[1,1],"mask":1,"rotations":[0,90,180,270],"collision":"road corridor","mesh_path":"res://assets/tiles/roads/road_deadend_01.glb","pivot":"ground_center","materials":[],"variants":[]},
+  "sidewalk_straight_01": {"category":"sidewalk","footprint":[1,1],"mask":5,"rotations":[0,90],"collision":"none","mesh_path":"res://assets/tiles/sidewalks/sidewalk_straight_01.glb","pivot":"ground_center","materials":[],"variants":[]},
+  "sidewalk_corner_01": {"category":"sidewalk","footprint":[1,1],"mask":3,"rotations":[0,90,180,270],"collision":"none","mesh_path":"res://assets/tiles/sidewalks/sidewalk_corner_01.glb","pivot":"ground_center","materials":[],"variants":[]},
+  "building_residential_2x3_01": {"category":"building","footprint":[2,3],"rotations":[0,90,180,270],"entrance_anchors":[[0.5,0,0]],"collision":"reserved footprint","mesh_path":"res://assets/tiles/buildings/building_residential_2x3_01.glb","pivot":"ground_center","materials":[],"variants":[]},
+  "building_commercial_4x4_01": {"category":"building","footprint":[4,4],"rotations":[0,90,180,270],"entrance_anchors":[[0.5,0,0]],"collision":"reserved footprint","mesh_path":"res://assets/tiles/buildings/building_commercial_4x4_01.glb","pivot":"ground_center","materials":[],"variants":[]},
+  "prop_tree_01": {"category":"vegetation","footprint":[1,1],"rotations":[0,90,180,270],"collision":"existing tree proxy","mesh_path":"res://assets/tiles/vegetation/prop_tree_01.glb","pivot":"ground_center","materials":[],"variants":[]},
+  "prop_streetlight_01": {"category":"prop","footprint":[1,1],"rotations":[0,90,180,270],"collision":"none","mesh_path":"res://assets/tiles/props/prop_streetlight_01.glb","pivot":"ground_center","materials":[],"variants":[]}
+}

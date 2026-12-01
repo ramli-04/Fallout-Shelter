@@ -50,6 +50,12 @@ func run() -> void:
 	var playback: AnimationNodeStateMachinePlayback=first.animation_tree.get("parameters/playback")
 	check(playback!=null and playback.get_current_node()=="walk","walking records select the shared walk clip")
 	check(absf(first.arms[0].rotation.x)+absf(first.legs[0].rotation.x)>.05 and second.animation_tree.get("parameters/playback").get_current_node()=="idle","per-agent playback animates its rig without changing another agent")
+	var knee: Node3D = first.legs[0].get_node("Knee")
+	var elbow: Node3D = first.arms[0].get_node("Elbow")
+	var knee_start := knee.rotation.x
+	first.animation_tree.advance(.21)
+	check(not is_equal_approx(knee.rotation.x, knee_start) and absf(elbow.rotation.x)>.1,"walk bends the articulated knees and elbows")
+	check(first.animation_player.get_animation("character/run").length<first.animation_player.get_animation("character/walk").length,"running uses a faster cadence than walking")
 	check(record.position==Vector2(20,20),"render animation does not move the authoritative agent record")
 	var camera:=Camera3D.new(); world.add_child(camera); camera.position=Vector3(0,0,220); camera.current=true
 	await process_frame

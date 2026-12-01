@@ -51,6 +51,7 @@ static var districts: Array = []
 static var grove: Dictionary = {}
 static var building_data: Array = []
 static var generation_ms := 0.0
+static var navigation_build_ms := 0.0
 static var terrain_cell := 40.0
 static var terrain_heights := PackedFloat32Array()
 static var terrain_columns := 0
@@ -120,6 +121,9 @@ static func load_layout(data: Dictionary, options: Dictionary = {}, started: int
 		generation_error="Tile placement rejected: "+next_grid.error; return false
 	if data.has("tile_world") and not next_grid.validate_buildings(data.buildings):
 		generation_error="Tile placement rejected: "+next_grid.error; return false
+	if data.has("logical_grid") and not next_grid.load_logical_grid(data.logical_grid, data.nodes.size()):
+		generation_error = next_grid.error
+		return false
 	tile_grid=next_grid
 	print("Tile grid: ",tile_grid.chunks.size()," chunks, ",tile_grid.entities.size()," assets; tile=",tile_grid.tile_size," chunk=",tile_grid.chunk_tiles,"x",tile_grid.chunk_tiles)
 	data=data.duplicate(true)
@@ -137,6 +141,7 @@ static func load_layout(data: Dictionary, options: Dictionary = {}, started: int
 	noise=FastNoiseLite.new(); noise.seed=int(terrain_definition.get("noise_seed",map_seed)); noise.frequency=.0018; noise.fractal_octaves=3
 	validation=data.validation
 	layout_version=int(data.version)
+	var nav_start := Time.get_ticks_usec()
 	graph=preload("res://scripts/road_graph.gd").new()
 	interior_data.clear(); roads.clear(); edge_lookup.clear(); sites.clear(); lots.clear(); lot_angles.clear(); lot_districts.clear(); pois.clear(); parking_lots.clear(); ramps.clear(); highways.clear(); rock_obstacles.clear()
 	for i in range(data.nodes.size()): graph.add_point(i,_v2(data.nodes[i]))
@@ -147,6 +152,7 @@ static func load_layout(data: Dictionary, options: Dictionary = {}, started: int
 		graph.connect_points(edge.from,edge.to); edge_lookup[Vector2i(edge.from,edge.to)]=edge.points; _store_cost(edge.from,edge.to,edge.points)
 		roads.append(edge)
 	_rebuild_road_index()
+	var road_elapsed := Time.get_ticks_usec() - nav_start
 	shelter_parcels.clear()
 	for key in data.sites:
 		var access: Dictionary=data.get("shelter_access",{}).get(key,{"position":data.sites[key],"road_entry":data.sites[key]})
@@ -179,8 +185,10 @@ static func load_layout(data: Dictionary, options: Dictionary = {}, started: int
 		rock_obstacles.append(Rect2(p-Vector2.ONE*4,Vector2.ONE*8))
 	_build_foundations()
 	_build_terrain_heights()
+	nav_start = Time.get_ticks_usec()
 	_build_walk_grid()
 	_rebuild_obstacle_index()
+	navigation_build_ms = (road_elapsed + Time.get_ticks_usec() - nav_start) / 1000.0
 	preload("res://scripts/vehicle_garages.gd").configure(load("res://scripts/city_map.gd"))
 	# Runtime connectivity and obstacle-aware shelter access are checked as well.
 	for site in sites.values():
@@ -508,6 +516,15 @@ static func spawn_slots() -> Array[Vector2]:
 	for edge in roads:
 		if edge["trail"] or edge.get("elevated",false) or edge.get("ramp",false): continue
 		var points: PackedVector2Array = edge["points"]
+		if tile_grid.dimensions != Vector2i.ZERO and points.size() == 2:
+			var length := points[0].distance_to(points[1])
+			var direction := (points[1] - points[0]).normalized()
+			var normal := direction.orthogonal()
+			for distance in range(50, int(length) - 49, 75):
+				for side in [-1, 1]:
+					var point: Vector2 = points[0] + direction * distance + normal * side * (float(edge.width) * .5 + float(edge.sidewalk) * .55)
+					if clear_point(point, 15): result.append(point)
+			continue
 		for i in range(1,points.size()-1,2):
 			var direction := (points[i+1]-points[i-1]).normalized()
 			var normal := Vector2(-direction.y,direction.x)

@@ -4,59 +4,54 @@ const C=preload("res://scripts/three_d/world_coordinates.gd")
 static var materials: Dictionary={}
 const NODE_TILES=["intersection_4way","intersection_alt_1","intersection_alt_2","intersection_alt_3","junction_T_N","junction_T_E","junction_T_S","junction_T_W","corner_NE","corner_NW","corner_SE","corner_SW","dead_end","dead_end_crosswalk","cul_de_sac","roundabout_garden","roundabout_lawn","roundabout_fountain"]
 static func material(lanes: int) -> Material:
+	if lanes == -1: return preload("res://scripts/three_d/road_ground_art.gd").plain_asphalt_material()
 	if materials.has(lanes): return materials[lanes]
-	var art=preload("res://scripts/three_d/street_surface_art.gd")
-	var shader:=Shader.new(); shader.code="""shader_type spatial;
+	var assets := preload("res://scripts/three_d/assets_one.gd")
+	var shader := Shader.new()
+	shader.code = """shader_type spatial;
 render_mode unshaded,cull_disabled;
 uniform sampler2D sheet : source_color,filter_linear_mipmap,repeat_disable;
-uniform vec4 straight_region;
-uniform vec4 parking_region;
-uniform vec4 node_regions[18];
+uniform int lanes;
+uniform int node_tiles[18];
 uniform int node_turns[18];
-uniform bool parking=false;
-uniform bool plain=false;
-uniform vec2 road_band=vec2(.25,.52);
-vec3 asphalt(){return textureLod(sheet,straight_region.xy+straight_region.zw*vec2(.39,.39),0.0).rgb;}
+
+vec4 road_tile(int id, vec2 uv) {
+	vec2 p=vec2(float(id%5)*320.0+160.0,float(id/5)*192.0+19.0);
+	vec2 inset=.055+.89*clamp(uv,vec2(0.0),vec2(1.0));
+	p+=vec2(145.0,77.0)*inset.x+vec2(-145.0,77.0)*inset.y;
+	return texture(sheet,p/vec2(1600.0,768.0));
+}
 void fragment(){
- vec2 uv=vec2(road_band.x+road_band.y*clamp(UV.x,0.0,1.0),fract(UV.y));
- vec4 region=straight_region;
- if(UV2.x>.5){
-  int index=clamp(int(UV2.x+.1)-1,0,17);
-  region=node_regions[index]; uv=clamp(UV,vec2(.005),vec2(.995));
-  int turns=node_turns[index];
-  if(index==14)uv.y-=.07;
-  if(turns==1)uv=vec2(uv.y,1.0-uv.x);
-  if(turns==2)uv=vec2(1.0-uv.x,1.0-uv.y);
-  if(turns==3)uv=vec2(1.0-uv.y,uv.x);
- }
- if(parking){region=parking_region;uv=vec2(.68-.56*clamp(UV.y,0.0,1.0),clamp(.031+1.02*UV.x,.025,.98));}
- vec4 color=texture(sheet,region.xy+region.zw*uv);
- if(plain || color.a<.8)color=vec4(asphalt(),1.0);
- if(UV2.x>.5 && !parking){
-  bool grass=color.g>color.r*1.08;
-  bool paving=color.r>.42 && color.r-color.b>.025 && color.b>color.r*.55;
-  if(grass || paving)color=vec4(asphalt(),1.0);
- }
- ALBEDO=color.rgb; ROUGHNESS=1.0;
+	vec2 uv=vec2(clamp(UV.x,0.0,1.0),fract(UV.y));
+	int tile=lanes>=4?5:4;
+	if(UV2.x>.5 && lanes!=-2){
+		int index=clamp(int(UV2.x+.1)-1,0,17);
+		tile=node_tiles[index];
+		uv=clamp(UV,vec2(0.0),vec2(1.0));
+		int turns=node_turns[index];
+		if(turns==1)uv=vec2(uv.y,1.0-uv.x);
+		if(turns==2)uv=1.0-uv;
+		if(turns==3)uv=vec2(1.0-uv.y,uv.x);
+	}
+	vec4 color=road_tile(tile,uv);
+	if(lanes==-2){
+		color=road_tile(0,vec2(fract(UV.x*3.0),fract(UV.y*2.0)));
+		float divider=1.0-smoothstep(.015,.033,abs(fract(UV.x*6.0)-.5));
+		float bays=smoothstep(.56,.59,UV.y)*(1.0-smoothstep(.95,.98,UV.y));
+		color.rgb=mix(color.rgb,vec3(.53),divider*bays);
+	}
+	if(color.a<.85)color=road_tile(0,.22+.56*uv);
+	ALBEDO=color.rgb; ROUGHNESS=1.0;
 }
 """
-	var result:=ShaderMaterial.new(); result.shader=shader
-	result.set_shader_parameter("sheet",art.texture()); result.set_shader_parameter("parking",lanes==-2); result.set_shader_parameter("plain",lanes==-1)
-	result.set_shader_parameter("straight_region",art.region("median" if lanes==5 else "straight_4lane" if lanes>=4 else "straight_2lane"))
-	result.set_shader_parameter("parking_region",art.region("parking"))
-	result.set_shader_parameter("road_band",Vector2(.17,.66) if lanes>=4 else Vector2(.25,.52))
-	var names=["intersection","intersection","intersection","intersection","junction_T","junction_T","junction_T","junction_T","corner","corner","corner","corner","cul_de_sac","cul_de_sac","cul_de_sac","roundabout","roundabout","roundabout"]
-	if lanes>=4:
-		for i in range(8,12): names[i]="corner_4lane"
-	var regions: Array[Vector4]=[]
-	for name in names: regions.append(art.region(name))
-	result.set_shader_parameter("node_regions",regions)
-	var turns:=PackedInt32Array([0,0,0,0,1,2,3,0,0,3,1,2,0,0,0,0,0,0])
-	# The wide corner's generated base orientation is left/bottom.
-	if lanes>=4:
-		for i in range(8,12): turns[i]=(turns[i]+2)%4
-	result.set_shader_parameter("node_turns",turns)
-	materials[lanes]=result; return result
+	var result := ShaderMaterial.new()
+	result.shader = shader
+	result.set_shader_parameter("sheet", assets.roads())
+	result.set_shader_parameter("lanes", lanes)
+	result.set_shader_parameter("node_tiles", PackedInt32Array([18,10,18,10,17,17,17,17,15,15,16,16,0,8,13,14,14,14]))
+	result.set_shader_parameter("node_turns", PackedInt32Array([0,0,0,0,1,2,3,0,0,3,1,2,0,0,0,0,0,0]))
+	materials[lanes] = result
+	return result
 static func conforming_surface(parent: Node3D,vertices: PackedVector3Array) -> void:
 	var groups: Dictionary={}
 	for i in range(0,vertices.size(),3):

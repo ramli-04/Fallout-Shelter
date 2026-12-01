@@ -1,19 +1,8 @@
 extends RefCounted
 ## User-supplied isometric artwork, prepared with imagegen. Rendering only.
-const Map=preload("res://scripts/city_map.gd")
-const CIVIC="res://assets/reference_city/civic.png"
+const AssetsOne=preload("res://scripts/three_d/assets_one.gd")
 const STREETS="res://assets/reference_city/streets.png"
 static var REGIONS={
-	"fire":Rect2(515,575,495,410), "police":Rect2(5,630,505,355),
-	"medical":Rect2(1005,550,530,460),"office":Rect2(132,452,386,564), "apartment":Rect2(705,531,800,483),
-	"house0":Rect2(4,30,177,137), "house1":Rect2(183,28,169,141),
-	"house2":Rect2(356,21,193,143), "house3":Rect2(570,24,185,147),
-	"house4":Rect2(4,177,177,147),"house5":Rect2(184,178,175,146),
-	"house6":Rect2(370,175,177,150),"house7":Rect2(573,169,186,159),
-	"house8":Rect2(774,165,187,162),"large_house":Rect2(963,15,346,303),
-	"duplex":Rect2(6,382,227,211),"motel_single":Rect2(951,516,359,110),
-	"apartment_small":Rect2(525,395,183,190), "apartment_mid":Rect2(710,339,229,257),
-	"townhouse":Rect2(238,365,278,217), "motel":Rect2(951,351,359,166),
 	"lamp":Rect2(21,949,48,105), "stop":Rect2(233,955,44,96),
 	"yield":Rect2(301,956,44,95), "street_sign":Rect2(363,952,62,100),
 	"hydrant":Rect2(445,961,46,79), "bench":Rect2(145,1084,81,86),
@@ -28,9 +17,16 @@ static var REGIONS={
 	"accessible_paving":Rect2(967,1082,111,82),"loading_paving":Rect2(1080,1082,118,82),
 	"road_damaged":Rect2(987,650,158,102),"road_pothole":Rect2(1154,650,157,102),
 	"stone_wall":Rect2(772,1074,89,105),"concrete_wall":Rect2(865,1074,86,105)
-}.merged(extra_regions())
+}.merged(extra_regions()).merged(street_regions(), true)
 static var textures: Dictionary={}
 static var collection: Dictionary={}
+static func street_regions() -> Dictionary:
+	var result := {}
+	for kind in AssetsOne.catalog.sprites:
+		var rect: Array = AssetsOne.catalog.sprites[kind].region
+		result[kind] = Rect2(rect[0], rect[1], rect[2], rect[3])
+	return result
+
 static func extra_regions() -> Dictionary:
 	var result: Dictionary={}
 	var source: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://resources/reference_collection.json"))
@@ -46,7 +42,10 @@ static var materials: Dictionary={}
 static var road_materials: Dictionary={}
 
 static func road_material(kind: String,color: Color) -> Material:
-	if kind.begins_with("ramp_edge"): return preload("res://scripts/three_d/road_ground_art.gd").paving_material(false)
+	if kind.begins_with("ramp_edge"): return AssetsOne.surface("gravel")
+	if kind == "curb": return AssetsOne.surface("brick")
+	if kind == "alley": return AssetsOne.surface("dirt")
+	if kind == "asphalt": return AssetsOne.surface("asphalt")
 	if kind in ["highway","highway_elevated"] or kind.begins_with("ramp"): return preload("res://scripts/three_d/road_ground_art.gd").plain_asphalt_material()
 	if kind in ["sidewalk","wide_sidewalk","curb"]: return preload("res://scripts/three_d/road_ground_art.gd").paving_material(kind=="wide_sidewalk")
 	if kind not in ["asphalt","sidewalk","wide_sidewalk","curb","highway_elevated"] and not kind.begins_with("ramp"):
@@ -72,31 +71,27 @@ void fragment(){
 }
 """
 	var result:=ShaderMaterial.new(); result.shader=shader
-	result.set_shader_parameter("sheet",atlas("house0")); result.set_shader_parameter("pavement",kind in ["sidewalk","wide_sidewalk","curb"])
+	result.set_shader_parameter("sheet",atlas("lamp")); result.set_shader_parameter("pavement",kind in ["sidewalk","wide_sidewalk","curb"])
 	result.set_shader_parameter("wide_paving",kind=="wide_sidewalk")
 	road_materials[kind]=result
 	return result
 
-static func building_kind(recipe: Dictionary,index: int) -> String:
-	for poi in Map.pois:
-		if poi.footprint==Map.lots[index]:
-			return {"Fire Station":"fire","Police Station":"police","Medical Station":"medical","Bank":"apartment","School":"townhouse"}.get(poi.kind,"apartment")
-	if recipe.roof or Map.lot_districts[index]=="GROVE" or maxf(recipe.size.x,recipe.size.y)<9: return "house%d"%posmod(index,4)
-	if recipe.chimneys: return "motel"
-	return "townhouse" if recipe.height<8 else ["apartment","apartment_small","apartment_mid"][posmod(index,3)]
-
 static func atlas(kind: String) -> Texture2D:
+	if AssetsOne.catalog.sprites.has(kind):
+		var path: String = AssetsOne.catalog.sprites[kind].path
+		if not textures.has(path): textures[path] = load(path)
+		return textures[path]
 	load_collection()
 	if kind.begins_with("new_"):
 		var file: String=collection.atlas
 		if not textures.has(file): textures[file]=load(file)
 		return textures[file]
-	var path: String="res://assets/reference_city/civic-detailed.png" if kind in ["fire","police","medical"] else CIVIC if kind in ["office","apartment"] else STREETS
-	if not textures.has(path): textures[path]=load(path)
-	return textures[path]
+	if not textures.has(STREETS): textures[STREETS]=load(STREETS)
+	return textures[STREETS]
 
 static func cutout_mode(kind: String) -> int:
-	return {"new_fire":1,"new_apartment":2,"new_police":3,"new_parking":4,"new_tree5":5}.get(kind,0)
+	if AssetsOne.catalog.sprites.has(kind): return 0
+	return {"new_tree5":5}.get(kind,0)
 
 static func material(kind: String) -> ShaderMaterial:
 	if materials.has(kind): return materials[kind]
@@ -107,18 +102,15 @@ uniform sampler2D sheet : source_color, filter_linear_mipmap, repeat_disable;
 uniform vec4 region;
 uniform float opacity = 1.0;
 uniform bool fire_crop = false;
+uniform int signal_state = -1;
 uniform int cutout_mask=0;
 uniform bool flip_x=false;
-uniform bool building_anchor = false;
 void vertex() {
  MODELVIEW_MATRIX = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0], INV_VIEW_MATRIX[1], INV_VIEW_MATRIX[2], MODEL_MATRIX[3]);
  MODELVIEW_MATRIX[0] *= length(MODEL_MATRIX[0].xyz);
  MODELVIEW_MATRIX[1] *= length(MODEL_MATRIX[1].xyz);
  MODELVIEW_MATRIX[2] *= length(MODEL_MATRIX[2].xyz);
- if(building_anchor){
-  vec3 forward=normalize(vec3(INV_VIEW_MATRIX[2].x,0.0,INV_VIEW_MATRIX[2].z));
-  MODELVIEW_MATRIX[3] += VIEW_MATRIX*vec4(forward*abs(VERTEX.x)*0.6*length(MODEL_MATRIX[0].xyz),0.0);
- }
+
 }
 void fragment() {
  if (fire_crop && UV.y > 0.90 && UV.x < 0.44) discard;
@@ -131,6 +123,14 @@ void fragment() {
  if(cutout_mask==5 && art_uv.x>.61 && art_uv.y>.9)discard;
  vec4 pixel=texture(sheet,region.xy+art_uv*region.zw);
  if(pixel.a<0.15) discard;
+ if(signal_state>=0){
+  vec2 centers[3]=vec2[3](vec2(.29,.228),vec2(.29,.326),vec2(.29,.424));
+  vec3 colors[3]=vec3[3](vec3(1.0,.12,.06),vec3(1.0,.55,.04),vec3(.10,.83,.29));
+  for(int i=0;i<3;i++){
+   float lens=1.0-smoothstep(.70,1.0,length((art_uv-centers[i])/vec2(.13,.029)));
+   pixel.rgb=mix(pixel.rgb,i==signal_state?colors[i]:pixel.rgb*.24,lens*.85);
+  }
+ }
  ALBEDO=pixel.rgb; ALPHA=pixel.a*opacity;
 }
 """
@@ -140,7 +140,6 @@ void fragment() {
 	result.set_shader_parameter("region",Vector4(r.position.x/s.x,r.position.y/s.y,r.size.x/s.x,r.size.y/s.y))
 	result.set_shader_parameter("opacity",1.0); result.set_shader_parameter("fire_crop",kind=="fire")
 	result.set_shader_parameter("cutout_mask",cutout_mode(kind))
-	result.set_shader_parameter("building_anchor",kind in ["fire","police","medical","apartment","apartment_small","apartment_mid","townhouse","motel"] or kind.begins_with("house"))
 	materials[kind]=result
 	return result
 
@@ -155,15 +154,6 @@ static func sprite(parent: Node3D,kind: String,width: float,at: Vector3=Vector3.
 	node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	node.extra_cull_margin=h; node.set_meta("reference_asset",kind); parent.add_child(node)
 	return node
-
-static func build(parent: Node3D,recipe: Dictionary,index: int) -> Node3D:
-	var root:=Node3D.new(); root.name="ReferenceArtwork"; parent.add_child(root)
-	var kind:=building_kind(recipe,index); root.set_meta("architecture_type",kind)
-	var width: float=(recipe.size.x+recipe.size.y)*.7071
-	# Base slabs have depth baked into the image: anchor at the front of the parcel.
-	var node:=sprite(root,kind,width)
-	node.position=Vector3(0,0,0)
-	return root
 
 static var ground_materials: Dictionary={}
 static func ground_decal(parent: Node3D,kind: String,size: Vector2,at: Vector3,heading: float=0.0) -> void:

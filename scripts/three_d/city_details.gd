@@ -32,7 +32,6 @@ func _ready() -> void:
 		G.box(self,Vector3(3,.15,3),p+Vector3.UP*.08,Color("646e68"))
 		G.label(self,"METRO / S2",p+Vector3.UP*2.4,Color("c7c6ad"),35,.025)
 	for lot in Map.parking_lots:
-		if lot.get("integrated_station",false): continue
 		if not _inside(lot.position): continue
 		var sign_position: Vector3=C.to_world(lot.position+lot.tangent*120)
 		G.box(self,Vector3(.12,2.6,.12),sign_position+Vector3.UP*1.3,Color("687576"))
@@ -124,11 +123,7 @@ func _process(_delta: float) -> void:
 		var state: String=Traffic.light(record.signal_record,record.tangent,Map.traffic_time,Map.signal_settings)
 		if record.get("state","")==state: continue
 		record.state=state
-		for color_name in record.lamps:
-			var material: StandardMaterial3D=record.lamps[color_name].material_override
-			material.albedo_color=record.colors[color_name] if color_name==state else record.colors[color_name].darkened(.8)
-			material.emission_enabled=color_name==state
-			material.emission=record.colors[color_name]
+		record.material.set_shader_parameter("signal_state", ["RED","AMBER","GREEN"].find(state))
 	district_layer.visible=Map.generation_settings.get("show_districts",false)
 	var debug: bool=Map.generation_settings.get("show_parking",false)
 	for record in bay_markers:
@@ -164,17 +159,14 @@ func _build_signals(physics_root: Node3D = null) -> void:
 		if physics_root!=null:
 			G.collider(physics_root,Vector3(.18,3.4,.18),C.to_world(point)+Vector3.UP*1.7,64); continue
 		if not _inside(point): continue
-		var pole:=Node3D.new(); pole.name="Signal_%s"%id; pole.position=C.to_world(point)
-		pole.rotation.y=preload("res://scripts/traffic_conventions.gd").signal_yaw(tangent); add_child(pole)
-		G.box(pole,Vector3(.14,3.4,.14),Vector3(0,1.7,0),Color("4a5551"))
-		if not streamed: G.collider(pole,Vector3(.18,3.4,.18),Vector3(0,1.7,0),64)
-		G.box(pole,Vector3(.48,1.3,.28),Vector3(0,3.2,0),Color("303938"))
-		var colors: Dictionary={"RED":Color("ee4e40"),"AMBER":Color("f4bb44"),"GREEN":Color("64dc84")}
-		var lamps: Dictionary={}; var index:=0
-		for key in ["RED","AMBER","GREEN"]:
-			lamps[key]=G.box(pole,Vector3(.29,.29,.08),Vector3(0,3.61-index*.4,.18),colors[key]); index+=1
-			lamps[key].material_override=G.material(colors[key])
-		signals.append({"signal_record":signal_record,"tangent":tangent,"lamps":lamps,"colors":colors,"position":point,"junction":id})
+		var sprite := Art.sprite(self, "traffic_signal", .92, C.to_world(point))
+		sprite.name = "Signal_%s" % id
+		if not streamed: G.collider(self, Vector3(.18, 3.4, .18), C.to_world(point) + Vector3.UP * 1.7, 64)
+		var material := sprite.material_override.duplicate() as ShaderMaterial
+		sprite.material_override = material
+		var state: String = Traffic.light(signal_record, tangent, Map.traffic_time, Map.signal_settings)
+		material.set_shader_parameter("signal_state", ["RED","AMBER","GREEN"].find(state))
+		signals.append({"signal_record":signal_record,"tangent":tangent,"material":material,"state":state,"position":point,"junction":id})
 
 func _build_regulatory_signs() -> void:
 	for edge in Map.roads:
@@ -190,12 +182,7 @@ func _build_regulatory_signs() -> void:
 			if not _inside(point): continue
 			if allowed:
 				Art.sprite(self,"stop" if control=="stop" else "yield",1.3,C.to_world(point)); continue
-			var pole:=Node3D.new(); pole.name="RoadRestriction"; pole.position=C.to_world(point)
-			pole.rotation.y=preload("res://scripts/traffic_conventions.gd").signal_yaw(tangent); add_child(pole)
-			G.box(pole,Vector3(.09,2,.09),Vector3(0,1,0),Color("74796d"))
-			var face:=G.cylinder(pole,.48,.10,Vector3(0,2.1,0),Color("ab3b2d"))
-			face.rotation.x=PI*.5
-			G.label(pole,"STOP" if control=="stop" and allowed else "CEDEZ" if allowed else "SENS INTERDIT",Vector3(0,2.1,.1),Color.WHITE,18,.012)
+			Art.sprite(self, "no_entry", 1.3, C.to_world(point))
 
 func _build_streetscape() -> void:
 	var furniture: Array=["bin","recycling","mailbox","bus_stop","bike_rack","bench","utility_pole","hydrant","street_sign","bollard","manhole","drain"]

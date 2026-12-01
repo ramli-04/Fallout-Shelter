@@ -38,8 +38,8 @@ def validate(config):
     if not 0<=c['pre_disaster_seconds']<=86400 or not 0<=c['day_start_hour']<24 or not 1<=c['routine_clock_rate']<=3600: raise ValueError('Invalid daily routine timing')
     if not 18 <= c['zack_age'] <= 100 or not 18 <= c['legend_age'] <= 100: raise ValueError('Named civilian ages must be 18-100')
     if c['schema_version'] != 1: raise ValueError('Unsupported schema version')
-    if not 1 <= c['total'] <= 400 or min(c['civilians'], c['authorities']) < 0 or c['civilians'] + c['authorities'] != c['total']:
-        raise ValueError('Civilians + authorities must equal total (1–400)')
+    if not 1 <= c['total'] <= 800 or min(c['civilians'], c['authorities']) < 0 or c['civilians'] + c['authorities'] != c['total']:
+        raise ValueError('Civilians + authorities must equal total (1–800)')
     if not 0 <= c['school_students'] <= c['children'] <= c['civilians'] or c['children'] and c['total']-c['children'] < 1:
         raise ValueError('Students ≤ children ≤ civilians; children need adult guardians')
     if c['named_agents_enabled'] and c['civilians'] - c['children'] < 2:

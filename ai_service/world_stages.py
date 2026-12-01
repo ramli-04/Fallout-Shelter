@@ -6,7 +6,7 @@ from .generation_pipeline import GenerationPipeline,Stage
 
 def geography(inputs,_):
     rng=random.Random(inputs['seed'])
-    return dict(size=[round(v*rng.uniform(.965,1.025),3) for v in inputs['size']],noise_seed=inputs['seed'])
+    return dict(size=inputs['size'] if inputs.get('exact') else [round(v*rng.uniform(.965,1.025),3) for v in inputs['size']],noise_seed=inputs['seed'])
 
 def districts(inputs,deps):
     return city.district_centers(deps['geography']['size'],random.Random(inputs['seed']),True,inputs['count'])
@@ -19,7 +19,7 @@ def layout(inputs,deps):
         layout=inputs['pattern'],district_density=inputs['density'],streams=inputs['streams'],
         max_buildings=inputs['buildings'],parking_count=inputs['parking'],district_count=inputs['district_count'],
         road_width_multiplier=inputs['width'],straight_road_ratio=inputs['straight_road_ratio'],
-        shelter_plan=deps['shelters'],district_plan=deps['districts'])
+        shelter_plan=deps['shelters'],district_plan=deps['districts'],grid_tile=inputs.get('grid_tile'), zoning_weights=inputs.get('zoning_weights'))
     result.pop('generation_ms',None)
     return result
 

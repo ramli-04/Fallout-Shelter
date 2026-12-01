@@ -757,6 +757,7 @@ func _open_asset_library() -> void:
 	asset_window.popup_centered(Vector2i(1180, 760))
 
 func _show_drawer(kind: String) -> void:
+	var closing_settings := active_drawer == "settings" and kind.is_empty()
 	active_drawer = kind
 	drawer.visible = not kind.is_empty()
 	inspector_panel.visible = kind in ["agents", "shelters"]
@@ -771,6 +772,8 @@ func _show_drawer(kind: String) -> void:
 		drawer_buttons[key].set_pressed_no_signal(key == kind)
 	_refresh_inspector()
 	sidebar_scroll.scroll_vertical = 0
+	if closing_settings and launch_menu != null:
+		launch_menu.restore_settings()
 
 func _toggle_fullscreen() -> void:
 	var mode := DisplayServer.window_get_mode()
@@ -790,6 +793,7 @@ func _toggle_fullscreen() -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_ESCAPE and launch_menu!=null:
 		if not active_drawer.is_empty(): _toggle_drawer("")
+		elif launch_menu.settings_screen.visible: launch_menu.close_settings()
 		elif launch_menu.visible and not launch_menu.busy and not manager.agents.is_empty(): launch_menu.hide(); manager.start()
 		else: launch_menu.open()
 		get_viewport().set_input_as_handled(); return

@@ -1,5 +1,24 @@
 # Démarrage Docker
 
+## Lanceur Windows
+
+Double-cliquer sur `BEFORE  ZERO.exe` à la racine du projet. Pour le générer
+depuis une copie du dépôt, exécuter `./tools/build_launcher.ps1`.
+Docker Desktop et Godot 4 doivent être installés. Si Godot n'est pas détecté,
+indiquer le chemin de son exécutable avec `GODOT_EXE` ou `-GodotExe`.
+
+Le lanceur démarre Docker Desktop, récupère les modèles Ollama manquants,
+construit le service Python, démarre OpenJev, importe les ressources Godot
+et ouvre le jeu. La première exécution peut télécharger OpenJev et ses poids.
+Les services restent actifs après la fermeture du jeu.
+
+```powershell
+& '.\BEFORE  ZERO.exe' -Gpu    # NVIDIA avec Docker Desktop et WSL2
+& '.\BEFORE  ZERO.exe' -Kafka  # Active aussi le bus Kafka
+```
+
+## Démarrage manuel
+
 La configuration actuelle utilise trois modèles partagés ; suivre aussi
 [l'installation multi-LLM](MULTI_LLM.md) pour télécharger les deux modèles Qwen.
 

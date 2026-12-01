@@ -8,7 +8,8 @@ var progress_file:=""
 var last_progress:=-1
 const Map=preload("res://scripts/city_map.gd")
 const FORMAT_VERSION:=1
-const GENERATOR_VERSION:="essaim-world-4"
+const GENERATOR_VERSION:="essaim-world-5"
+static var grid_defaults: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://resources/world_generation.json")).grid
 var current: Dictionary={}
 var current_json:=""
 var busy:=false
@@ -26,11 +27,19 @@ static func random_seed() -> int:
 func _ready() -> void: name="WorldGenerationManager"
 
 func generate(seed_value: int, options: Dictionary = {}) -> bool:
-	return _begin({"world_seed":seed_value,"preset":options.get("preset","medium"),
+	var request := {"world_seed":seed_value,"preset":options.get("preset","medium"),
+		"layout_mode":options.get("layout_mode","legacy" if options.has("preset") else "grid"),
+		"grid_width":options.get("grid_width",int(grid_defaults.width)),
+		"grid_height":options.get("grid_height",int(grid_defaults.height)),
+		"grid_tile_metres":options.get("grid_tile_metres",grid_defaults.tile_metres),
 		"district_density":options.get("district_density",1.0),
 		"vegetation_density":options.get("vegetation_density",1.0),
 		"road_width_multiplier":options.get("road_width_multiplier",1.0),
-		"straight_road_ratio":options.get("straight_road_ratio",0.7)})
+		"straight_road_ratio":options.get("straight_road_ratio",0.7)}
+	for key in ["building_density", "zoning_weights"]:
+		if options.has(key):
+			request[key] = options[key]
+	return _begin(request)
 
 func load_world(path: String) -> bool:
 	return _begin({"load_path":ProjectSettings.globalize_path(path)})
@@ -38,7 +47,7 @@ func load_world(path: String) -> bool:
 func _begin(request: Dictionary) -> bool:
 	if busy: return false
 	busy=true; error=""; last_request=request.duplicate(true)
-	status="Generating / validating on background worker…"; status_changed.emit(status)
+	status="Generating / validating on background workerâ€¦"; status_changed.emit(status)
 	var root_path:=ProjectSettings.globalize_path("res://")
 	var cache:=ProjectSettings.globalize_path("user://worlds/cache")
 	DirAccess.make_dir_recursive_absolute(cache)
@@ -69,7 +78,9 @@ static func _produce(request: Dictionary, root_path: String, cache: String) -> D
 
 func _process(_delta: float) -> void:
 	if busy and FileAccess.file_exists(progress_file):
-		var progress: Variant=JSON.parse_string(FileAccess.get_file_as_string(progress_file))
+		var source := FileAccess.get_file_as_string(progress_file)
+		var parser := JSON.new()
+		var progress: Variant = parser.data if parser.parse(source) == OK else null
 		if progress is Dictionary and int(progress.get("percent",0))!=last_progress:
 			last_progress=int(progress.percent); progress_changed.emit(last_progress,str(progress.get("stage","Generating")))
 	if not busy or worker.is_alive(): return
@@ -84,7 +95,7 @@ func _process(_delta: float) -> void:
 
 func apply(options: Dictionary = {}) -> bool:
 	if busy or current.is_empty(): return false
-	if int(current.get("format_version",0))!=FORMAT_VERSION or current.get("generator_version","") not in ["essaim-world-1","essaim-world-2","essaim-world-3",GENERATOR_VERSION]:
+	if int(current.get("format_version",0))!=FORMAT_VERSION or current.get("generator_version","") not in ["essaim-world-1","essaim-world-2","essaim-world-3","essaim-world-4",GENERATOR_VERSION]:
 		error="Unsupported world version"; return false
 	var runtime_options:=options.duplicate(true); runtime_options.merge(current.settings,true)
 	if not Map.load_layout(current.layout,runtime_options): error=Map.generation_error; return false

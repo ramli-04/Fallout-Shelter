@@ -27,7 +27,7 @@ func _ready() -> void:
 	if settings["navigation_debug"]: navigation_region.show_debug_surface()
 	var valley=preload("res://scenes/three_d/valley_environment.tscn").instantiate()
 	valley.streaming_enabled=true
-	valley.chunk_size=CityMap.tile_grid.chunk_world_size() if CityMap.tile_grid!=null else float(preload("res://scripts/three_d/render_options.gd").load_options().chunk_size)
+	valley.chunk_size=CityMap.tile_grid.visual_chunk_size() if CityMap.tile_grid!=null else float(preload("res://scripts/three_d/render_options.gd").load_options().chunk_size)
 	add_child(valley)
 	var overlay=preload("res://scripts/three_d/city_details.gd").new(); overlay.overlay_only=true; add_child(overlay)
 	streamer=preload("res://scripts/three_d/visual_chunk_manager.gd").new(); streamer.city=self; add_child(streamer)

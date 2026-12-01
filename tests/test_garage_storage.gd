@@ -20,8 +20,8 @@ func run() -> void:
 	var count:=0
 	for i in range(Map.lots.size()):
 		var art:=preload("res://scripts/three_d/building_sprites.gd").info(preload("res://scripts/three_d/building_shape.gd").plan(i),i)
-		if art.key.split(":")[1]=="new_parking": count+=1
-	check(count==3,"only three garage artworks in active map")
+		if Map.building_data[i].has("garage_id") and art.key.split(":")[1]=="grid_cottage": count+=1
+	check(count==3,"all three garage buildings use the supplied garage-door sprite")
 	var civilian: Array=sim.vehicles.filter(func(v):return v.kind=="Civilian")
 	check(not civilian.is_empty() and civilian.all(func(v):return v.get("stored_in","")!=""),"owned civilian vehicles initially stored")
 	for garage in Map.garage_sites:

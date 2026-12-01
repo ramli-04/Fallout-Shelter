@@ -1,3 +1,14 @@
+# GridWorld procedural city
+
+New games start with a seeded 512 × 512 grid, 2-metre tiles and 32 × 32 logical
+chunks. The default seed is 42. Open **Settings ? Procedural City** during
+preparation to change grid dimensions, zoning weights, density, and overlays.
+Clear **GridWorld** to generate a legacy city or use **Load saved world
+configuration** to reopen a compatible archive.
+
+See [GridWorld architecture and benchmarks](docs/GRIDWORLD.md) and the
+[modular asset specification](docs/ASSET_SPECIFICATION.md).
+
 # Living city and OpenJev
 
 Driving now obeys traffic lights, lane rules and safe following gaps, with validated

@@ -142,15 +142,10 @@ alternate view from the supplied sheets appears as a separate placed object.
 
 ## Current: reference-sheet artwork throughout the map
 
-The reference-sheet style now replaces the simplified baked building library.
-Actual atlas regions from streets.png supply nine small house variants, a large
-house, duplexes, townhouses, apartments and both motel types. Office artwork
-comes from the earlier civic sheet. Civic services use civic-detailed.png, an
-AI-edited/derived atlas prepared in built-in imagegen mode from civic.png and
-streets.png, preserving detailed brick/stone/roof textures. Prompt: three separate
-police/fire/hospital front-angle cutouts, faithful detailed isometric material
-style, transparent background, no captions, parking slabs or vehicles. This is
-derived reference art, not an exact extraction of the newer civic illustration.
+Building exteriors use the `Assets 1` city sheet. Door and garage-opening
+measurements in `resources/world/assets_one.json` set a fixed visual scale
+for each sprite. Close-up buildings and overview batches use the same scale.
+The procedural world keeps its collision parcels and navigation entrances.
 
 Roads now sample complete two/four-lane road tile artwork, including lane paint,
 and parking samples the sheet's parking tile. UVs are computed along the real

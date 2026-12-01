@@ -88,7 +88,6 @@ func _process(delta: float) -> void:
 	for block in manager.social.blocks:
 		if not barriers.has(block.id):
 			var barrier:=preload("res://scripts/three_d/roadblock_3d.gd").new(); barrier.record=block; barrier.position=C.to_world(block.position,.4+float(block.get("height",0))); add_child(barrier)
-			var color:=Color("6b82a0") if block.get("managed_by_policy",false) else Color("b56f3f")
 			if block.kind=="emergency_lane":
 				var edge: Dictionary=Map.roads[block.edge]
 				var tangent: Vector2=(edge.points[-1]-edge.points[0]).normalized()
@@ -96,10 +95,12 @@ func _process(delta: float) -> void:
 			else:
 				var edge: Dictionary=Map.roads[block.edge]
 				var barrier_width: float=float(edge.width)*.1
-				G.box(barrier,Vector3(barrier_width,1,.35),Vector3(0,.5,0),color)
-				for side in [-barrier_width*.4,barrier_width*.4]: G.box(barrier,Vector3(.3,1.6,.3),Vector3(side,.5,0),Color("e3dbba"))
 				var road_direction: Vector2=preload("res://scripts/traffic_conventions.gd").edge_tangent(edge,block.position)
 				barrier.rotation.y=-road_direction.angle()+PI*.5
+				var count := maxi(1, ceili(barrier_width / 2.4))
+				var span := barrier_width / count
+				for i in range(count):
+					preload("res://scripts/three_d/reference_sprite_catalog.gd").sprite(barrier, "road_barrier", span, Vector3((i + .5) * span - barrier_width * .5, 0, 0))
 				var collider: StaticBody3D=G.collider(barrier,Vector3(barrier_width,1,.5),Vector3(0,.5,0),64)
 				collider.collision_mask=0; barrier_colliders[block.id]=collider
 				manager.social.traffic.register_barrier(block,collider)

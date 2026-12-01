@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bu0i63q440ro4"
-path="res://.godot/imported/civic.png-edb6e7544080bf37fc8d4f6c4f45c69f.ctex"
+uid="uid://pvk4u5mwf4nf"
+path="res://.godot/imported/10_yellow_box.png-b8579de853a15715a1a9ff68cd136054.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/reference_city/civic.png"
-dest_files=["res://.godot/imported/civic.png-edb6e7544080bf37fc8d4f6c4f45c69f.ctex"]
+source_file="res://Assets 1/10_yellow_box.png"
+dest_files=["res://.godot/imported/10_yellow_box.png-b8579de853a15715a1a9ff68cd136054.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

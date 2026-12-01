@@ -43,26 +43,53 @@ def stream_seed(seed, name, attempt=0):
 def settings_for(preset='medium', **overrides):
     if preset not in CONFIG['presets']:
         raise ValueError('Unknown city preset')
-    allowed={'district_density', 'vegetation_density', 'road_width_multiplier', 'straight_road_ratio'}
+    allowed={'district_density', 'vegetation_density', 'road_width_multiplier', 'straight_road_ratio', 'layout_mode', 'grid_width', 'grid_height', 'grid_tile_metres', 'building_density', 'zoning_weights'}
     if set(overrides)-allowed:
         raise ValueError('Unknown generation setting')
     result=copy.deepcopy(CONFIG['presets'][preset])
     result['district_count']={'small':7,'medium':8,'large':10,'very_large':12}[preset]
     result.update(preset=preset, road_width_multiplier=1.0,
                   straight_road_ratio=CONFIG.get('straight_road_ratio',0.7))
+    defaults = CONFIG['grid']
+    result.update(layout_mode='legacy', grid_width=defaults['width'],
+                  grid_height=defaults['height'], grid_tile_metres=defaults['tile_metres'])
+    result.update(building_density=1.0, zoning_weights=defaults['zoning_weights'].copy())
     result.update(overrides)
-    for key,low,high in [('district_density',.5,1.5),('vegetation_density',0,2),('road_width_multiplier',.75,1.5),('straight_road_ratio',0,1)]:
+    weights = result['zoning_weights']
+    if not isinstance(weights, dict) or weights.keys() != defaults['zoning_weights'].keys() or any(
+        type(value) not in (int, float) or not math.isfinite(value) or not 0 <= value <= 100
+        for value in weights.values()
+    ) or not any(weights.values()):
+        raise ValueError('Invalid zoning weights')
+    if result['layout_mode'] not in ('grid', 'legacy'):
+        raise ValueError('Unknown layout mode')
+    for key in ('grid_width', 'grid_height'):
+        if type(result[key]) is not int or not 160 <= result[key] <= 512:
+            raise ValueError(f'{key} must be an integer from 160 through 512')
+    tile = result['grid_tile_metres']
+    if type(tile) not in (int, float) or not 1 <= tile <= 4 or not math.isfinite(tile):
+        raise ValueError('Grid tile size must be between 1 and 4 metres')
+    if result['layout_mode'] == 'grid':
+        result['size'] = [result[key] * tile * 10 for key in ('grid_width', 'grid_height')]
+        if any(not 4000 <= v <= 16000 for v in result['size']):
+            raise ValueError('Grid dimensions must span 400 through 1600 metres per axis')
+    for key,low,high in [('district_density',.5,1.5),('building_density',.5,1.5),('vegetation_density',0,2),('road_width_multiplier',.75,1.5),('straight_road_ratio',0,1)]:
         value=result[key]
         if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value) or not low<=value<=high:
             raise ValueError(f'Invalid {key}: expected {low} through {high}')
-    # Density changes counts, without altering which district names are available.
-    result['max_buildings']=round(result['max_buildings']*result['district_density'])
+    if result['layout_mode'] == 'grid':
+        area = math.prod(result['size']) / (5120 ** 2)
+        result['max_buildings'] = max(12, round(110 * area * result['building_density']))
+        result['parking_lots'] = max(result['parking_lots'], round(16 * area))
+    else:
+        result['max_buildings'] = round(result['max_buildings'] * result['district_density'])
     return result
 
 
 def _decorate(layout, streams, settings):
     roads=[r for r in layout['roads'] if not r.get('elevated') and not r.get('ramp')]
     corridors=unary_union([LineString(r['points']).buffer(r['width']/2+r['sidewalk']+30) for r in roads])
+    tile_size = layout.get('grid_tile', TILE_SIZE)
     reserved=[box(*city._rect_bounds(b['rect'])).buffer(30) for b in layout['buildings']]
     reserved += [box(*city._rect_bounds(p['bounds'])).buffer(30) for p in layout['shelter_access'].values()]
     reserved += [box(*city._rect_bounds(p['bounds'])).buffer(30) for p in layout['parking_lots']]
@@ -80,7 +107,7 @@ def _decorate(layout, streams, settings):
     for _ in range(target*15):
         if len(trees)>=target: break
         p=(rng.uniform(60,w-60),rng.uniform(60,h-60))
-        tile_cell=(int(p[0]//TILE_SIZE),int(p[1]//TILE_SIZE))
+        tile_cell=(int(p[0]//tile_size),int(p[1]//tile_size))
         if tile_cell in object_cells: continue
         cell=(int(p[0]//45),int(p[1]//45))
         if excluded.intersects(Point(p)) or any(math.dist(p,q)<45 for x in range(cell[0]-1,cell[0]+2) for y in range(cell[1]-1,cell[1]+2) for q in tree_cells[(x,y)]): continue
@@ -91,7 +118,7 @@ def _decorate(layout, streams, settings):
     for _ in range(settings['max_props']*30):
         if len(props)>=settings['max_props']: break
         p=(rng.uniform(70,w-70),rng.uniform(h*.2,h-70))
-        tile_cell=(int(p[0]//TILE_SIZE),int(p[1]//TILE_SIZE))
+        tile_cell=(int(p[0]//tile_size),int(p[1]//tile_size))
         if tile_cell in object_cells or excluded.intersects(Point(p)) or any(math.dist(p,q)<40 for q in occupied): continue
         object_cells.add(tile_cell)
         props.append(dict(position=p,variant=rng.choice(['debris','crate','construction']),rotation=rng.uniform(0,math.tau)))
@@ -107,6 +134,9 @@ def _decorate(layout, streams, settings):
     layout.update(vegetation=trees,environment_props=props,vehicle_spawns=spawns)
     from .tile_world import manifest
     layout["tile_world"]=manifest(layout,layout.get("tile_world",{}).get("rejected_placements",0))
+    if 'grid_tile' in layout:
+        from .grid_world import build_layers
+        layout['logical_grid'] = build_layers(layout, tile_size)
 
 
 def validate_layout(layout):
@@ -135,6 +165,9 @@ def validate_layout(layout):
         reached.add(node); todo.extend(incoming[node]-reached)
     if len(reached)!=len(layout['nodes']): errors.append('Vehicle network has no return route')
     w,h=layout['size']
+    if 'grid_tile' in layout:
+        from .grid_world import validate_layers
+        errors.extend(validate_layers(layout))
     if len(layout['nodes'])>20000 or len(layout['roads'])>30000 or len(layout['buildings'])>5000:
         errors.append('World exceeds runtime limits')
     buildings=[box(*city._rect_bounds(b['rect'])) for b in layout['buildings']]
@@ -181,20 +214,19 @@ def generate(world_seed=42, preset='medium', artifact_cache=None, **overrides):
     pipeline=make_pipeline(_decorate,validate_layout,artifact_cache,CONFIG.get('stage_priorities',{}))
     for attempt in range(CONFIG['max_attempts']):
         streams={name:stream_seed(world_seed,name,attempt) for name in STREAMS}
-        rng=random.Random(streams['terrain'])
-        size=[round(v*rng.uniform(.965,1.025),3) for v in settings['size']]
-        pattern=random.Random(streams['roads']).choice(['organic','radial','mixed'])
+        grid = settings['layout_mode'] == 'grid'
+        pattern = 'grid' if grid else random.Random(streams['roads']).choice(['organic','radial','mixed'])
         try:
             inputs={
-                'geography':{'seed':streams['terrain'],'size':settings['size']},
+                'geography':{'seed':streams['terrain'],'size':settings['size'], 'exact':grid},
                 'districts':{'seed':streams['districts'],'count':settings['district_count']},
                 'shelters':{'seed':streams['shelters']},
                 'layout':{'world_seed':world_seed,'pattern':pattern,'density':settings['district_density'],
-                          'city_generator_version':city.VERSION, 'tile_grid_config':TILE_CONFIG,
+                          'city_generator_version':city.VERSION, 'tile_grid_config':TILE_CONFIG, 'grid_layout_version':VERSION if grid else None,
                           'streams':streams,'buildings':settings['max_buildings'],'parking':settings['parking_lots'],
                           'district_count':settings['district_count'],'width':settings['road_width_multiplier'],
-                          'straight_road_ratio':settings['straight_road_ratio']},
-                'environment':{'vegetation_version':3,'streams':streams,'settings':{'vegetation_density':settings['vegetation_density'],'max_props':settings['max_props']}}}
+                          'straight_road_ratio':settings['straight_road_ratio'], 'grid_tile':settings['grid_tile_metres']*10 if grid else None, 'zoning_weights':settings['zoning_weights'] if grid else None},
+                'environment':{'vegetation_version':3, 'grid_world_version':VERSION if grid else None,'streams':streams,'settings':{'vegetation_density':settings['vegetation_density'],'max_props':settings['max_props']}}}
             layout=pipeline.run(inputs)['validation']
             exists=random.Random(streams['shelters']).random()<.5
             shelters={k:dict(capacity=v,exists=(k!='S5' or exists),hidden=(k=='S5'),
@@ -214,7 +246,7 @@ def generate(world_seed=42, preset='medium', artifact_cache=None, **overrides):
 
 
 def validate_world(data):
-    if data.get('format_version')!=FORMAT or data.get('generator_version') not in ('essaim-world-1','essaim-world-2','essaim-world-3',VERSION):
+    if data.get('format_version')!=FORMAT or data.get('generator_version') not in ('essaim-world-1','essaim-world-2','essaim-world-3','essaim-world-4',VERSION):
         raise ValueError('Unsupported saved world version; use its original generator or an explicit migration')
     content={k:v for k,v in data.items() if k not in ('content_hash','world_id')}
     if digest(content)!=data.get('content_hash'):

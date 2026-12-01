@@ -56,7 +56,7 @@ def district_centers(size, district_rng, procedural=True, district_count=7):
 def generate(seed=42, size=None, road_width_multiplier=1.0, parking_count=12,
              procedural=False, layout='organic', district_density=1.0,
              streams=None, max_buildings=100000, district_count=7, shelter_plan=None, district_plan=None,
-             straight_road_ratio=0.7, **_):
+             straight_road_ratio=0.7, grid_tile=None, zoning_weights=None, **_):
     started = time.perf_counter()
     size = list(size or [v*math.sqrt(2) for v in BASE_SIZE])
     if len(size) != 2 or any(not math.isfinite(v) or v < 4000 or v > 16000 for v in size):
@@ -98,43 +98,50 @@ def generate(seed=42, size=None, road_width_multiplier=1.0, parking_count=12,
         line = set_precision(LineString(points), .001)
         if line.length > .1:
             sources.append(dict(line=line, kind=kind))
-    columns = max(10, round(w/(700/math.sqrt(district_density))))
-    rows = max(7, round(h/(650/math.sqrt(district_density))))
-    # Shared row/column offsets preserve parallel frontage and usable blocks.
-    # Smooth district-scale bends replace independent intersection jitter.
-    column_offsets = [road_rng.uniform(-22,22) for _ in range(columns)]
-    row_offsets = [road_rng.uniform(-18,18) for _ in range(rows)]
-    nodes = {}
-    for x in range(columns):
-        for y in range(rows):
-            u,v=x/(columns-1),y/(rows-1)
-            if procedural and layout=='radial':
-                angle=-math.pi*.88+u*math.pi*1.76
-                radius=.14+.30*v
-                p=(w*(.46+math.cos(angle)*radius),h*(.53+math.sin(angle)*radius*.90))
+    if grid_tile is not None:
+        from .grid_world import street_plan
+        exclusion = unary_union([grove_bounds.buffer(85), lake.buffer(90), keepouts])
+        for points, kind in street_plan(size, grid_tile, district_density, road_rng):
+            if not exclusion.intersects(LineString(points)):
+                add(points, kind)
+    else:
+        columns = max(10, round(w/(700/math.sqrt(district_density))))
+        rows = max(7, round(h/(650/math.sqrt(district_density))))
+        # Shared row/column offsets preserve parallel frontage and usable blocks.
+        # Smooth district-scale bends replace independent intersection jitter.
+        column_offsets = [road_rng.uniform(-22,22) for _ in range(columns)]
+        row_offsets = [road_rng.uniform(-18,18) for _ in range(rows)]
+        nodes = {}
+        for x in range(columns):
+            for y in range(rows):
+                u,v=x/(columns-1),y/(rows-1)
+                if procedural and layout=='radial':
+                    angle=-math.pi*.88+u*math.pi*1.76
+                    radius=.14+.30*v
+                    p=(w*(.46+math.cos(angle)*radius),h*(.53+math.sin(angle)*radius*.90))
+                else:
+                    bend = 0 if layout == 'mixed' else .012
+                    p=(w*(.045+.91*u+bend*math.sin(v*math.pi))+column_offsets[x],
+                       h*(.22+.71*v+bend*math.sin(u*math.pi))+row_offsets[y])
+                if not grove_bounds.buffer(100).contains(Point(p)) and not lake.buffer(100).contains(Point(p)):
+                    nodes[x,y] = p
+        def link(a,b,kind):
+            if a not in nodes or b not in nodes: return
+            start, end = nodes[a], nodes[b]
+            is_straight = road_rng.random() < straight_road_ratio
+            if is_straight:
+                points = [start,end]
             else:
-                bend = 0 if layout == 'mixed' else .012
-                p=(w*(.045+.91*u+bend*math.sin(v*math.pi))+column_offsets[x],
-                   h*(.22+.71*v+bend*math.sin(u*math.pi))+row_offsets[y])
-            if not grove_bounds.buffer(100).contains(Point(p)) and not lake.buffer(100).contains(Point(p)):
-                nodes[x,y] = p
-    def link(a,b,kind):
-        if a not in nodes or b not in nodes: return
-        start, end = nodes[a], nodes[b]
-        is_straight = road_rng.random() < straight_road_ratio
-        if is_straight:
-            points = [start,end]
-        else:
-            bend_limit=.025 if procedural else .02
-            points = curve(start,end,road_rng.uniform(-bend_limit,bend_limit)*math.dist(start,end))
-        line = LineString(points)
-        if line.intersects(grove_bounds.buffer(70)) or line.intersects(lake.buffer(70)) or line.intersects(keepouts): return
-        add(points,kind)
-    for x,y in nodes:
-        link((x,y),(x+1,y),'boulevard' if y in (1,rows//2) else 'residential')
-        link((x,y),(x,y+1),'arterial' if x%4==0 else 'residential')
+                bend_limit=.025 if procedural else .02
+                points = curve(start,end,road_rng.uniform(-bend_limit,bend_limit)*math.dist(start,end))
+            line = LineString(points)
+            if line.intersects(grove_bounds.buffer(70)) or line.intersects(lake.buffer(70)) or line.intersects(keepouts): return
+            add(points,kind)
+        for x,y in nodes:
+            link((x,y),(x+1,y),'boulevard' if y in (1,rows//2) else 'residential')
+            link((x,y),(x,y+1),'arterial' if x%4==0 else 'residential')
     roundabouts=[]
-    if procedural:
+    if procedural and grid_tile is None:
         center=min(nodes.values(),key=lambda p:math.dist(p,centers['DOWNTOWN']))
         island=Point(center).buffer(130,quad_segs=12)
         if not island.buffer(120).intersects(grove_bounds) and not island.buffer(120).intersects(lake):
@@ -219,13 +226,15 @@ def generate(seed=42, size=None, road_width_multiplier=1.0, parking_count=12,
         if key not in ids: ids[key]=len(graph_nodes); graph_nodes.append([p[0],p[1]])
         return ids[key]
     widths={'residential':70,'grove':65,'arterial':100,'boulevard':140,'mountain':65,'highway':210,'ramp':75,'roundabout':70}
+    if grid_tile is not None:
+        widths.update(boulevard=grid_tile*6, arterial=grid_tile*4, residential=grid_tile*3)
     def road(points,kind,level=0,**extra):
         pts=[list(p) for p in points]
         a,b=getid(pts[0],level),getid(pts[-1],level)
         if a==b: return
         roads.append(dict(points=pts,**{'from':a,'to':b},kind=kind,
                           width=widths[kind]*road_width_multiplier,
-                          sidewalk=80 if kind not in ('highway','ramp','mountain','grove') and district(pts[len(pts)//2])=='DOWNTOWN' else 40 if kind not in ('highway','ramp','mountain','grove') else 30 if kind=='grove' else 20 if kind=='mountain' else 0,
+                          sidewalk=grid_tile if grid_tile is not None and kind not in ('highway','ramp') else 80 if kind not in ('highway','ramp','mountain','grove') and district(pts[len(pts)//2])=='DOWNTOWN' else 40 if kind not in ('highway','ramp','mountain','grove') else 30 if kind=='grove' else 20 if kind=='mountain' else 0,
                           lanes=4 if kind=='boulevard' else 6 if kind=='highway' else 2,
                           trail=False,**extra))
     for line in pieces:
@@ -262,6 +271,10 @@ def generate(seed=42, size=None, road_width_multiplier=1.0, parking_count=12,
                           kind='ramp',width=widths['ramp']*road_width_multiplier,sidewalk=0,lanes=2,trail=False,ramp=True))
         ramps.append([list(p) for p in pts])
     ground=[r for r in roads if not r.get('elevated') and not r.get('ramp')]
+    block_records = []
+    if grid_tile is not None:
+        from .grid_world import city_blocks
+        block_records = city_blocks(ground, streams['districts'], zoning_weights)
     corridors=[LineString(r['points']).buffer(r['width']/2+r['sidewalk']+12) for r in ground]
     # Buildings and parking also reserve clearance around bridge decks and ramp
     # supports. Grade separation permits streets underneath, not tall buildings.
@@ -294,7 +307,7 @@ def generate(seed=42, size=None, road_width_multiplier=1.0, parking_count=12,
     if procedural:
         forbidden=unary_union([forbidden]+[LineString([p['road_entry'],p['position']]).buffer(35) for p in shelter_access.values()])
     from .tile_world import Occupancy, manifest
-    occupancy=Occupancy()
+    occupancy=Occupancy(grid_tile) if grid_tile is not None else Occupancy()
     reserved=[]; parking=[]; buildings=[]; pois=[]; municipal={}
     access_reservations=[]
     # Candidate curb positions are shared by parking and frontage parcels.
@@ -383,8 +396,16 @@ def generate(seed=42, size=None, road_width_multiplier=1.0, parking_count=12,
         else: raise ValueError(f'No valid parking parcel for {category}')
     # Street-facing perimeter blocks: reserve the complete rotated envelope, including
     # cornices. Navigation, collision and rendered footprints share this envelope.
+    def is_axial(edge):
+        a, b = edge['points'][0], edge['points'][-1]
+        return len(edge['points']) == 2 and (a[0] == b[0] or a[1] == b[1])
+
     def parcel(center, angle, width, depth, name, frontage):
         if len(buildings)>=max_buildings: return False
+        if grid_tile is not None and is_axial(frontage[3]):
+            # Size the envelope in tile increments, including facade clearance.
+            width = max(grid_tile * 2, round(width / grid_tile) * grid_tile) - 10
+            depth = max(grid_tile * 2, round(depth / grid_tile) * grid_tile) - 10
         from shapely.affinity import rotate, translate
         actual=translate(rotate(box(-width/2,-depth/2,width/2,depth/2),-angle,use_radians=True),*center)
         footprint=box(*actual.buffer(5).bounds)
@@ -399,6 +420,7 @@ def generate(seed=42, size=None, road_width_multiplier=1.0, parking_count=12,
         access_reservations.append(access)
         reserve(footprint)
         return True
+    block_tree = STRtree([polygon for polygon, _ in block_records]) if block_records else None
     for p,t,n,r in candidates:
         name=district(p)
         if name in ('GROVE','MOUNTAINS'): continue
@@ -415,7 +437,17 @@ def generate(seed=42, size=None, road_width_multiplier=1.0, parking_count=12,
             setback=r['width']/2+r['sidewalk']+24+support
             center=(p[0]+n[0]*setback,p[1]+n[1]*setback)
             if district(center)=='GROVE': continue
-            if parcel(center,angle,fw,fd,district(center),(p,t,n,r)): break
+            block = None
+            if block_tree is not None:
+                indexes = block_tree.query(Point(center), predicate='within')
+                if len(indexes): block = int(min(indexes))
+            zone = block_records[block][1] if block is not None else None
+            if zone == 'green':
+                break
+            if parcel(center,angle,fw,fd,district(center),(p,t,n,r)):
+                if block is not None:
+                    buildings[-1].update(block_id=f'block:{block}', zone=zone)
+                break
     # Gameplay POIs retain their order and names for the existing social simulation.
     used=set()
     for i,(kind,category) in enumerate([('Bank','shopping'),('Police Station','police'),('Medical Station','hospital'),('Fire Station','offices'),('School','school')]):
@@ -444,6 +476,17 @@ def generate(seed=42, size=None, road_width_multiplier=1.0, parking_count=12,
                            gathering=gathering,alley=[(cx-510,cy+340),gathering]),
                 districts=districts,buildings=buildings,parking_lots=parking,pois=pois,
                 highways=[[list(p) for p in highway]],ramps=ramps,roundabouts=roundabouts)
+    if grid_tile is not None:
+        result['grid_tile'] = grid_tile
+        result['blocks'] = [
+            dict(id=f'block:{index}', zone=zone, polygon=list(polygon.exterior.coords)[:-1])
+            for index, (polygon, zone) in enumerate(block_records)
+        ]
+        for index, building in enumerate(buildings):
+            building['id'] = f'building:{index}'
+            building['type'] = building.get('asset_type') or building['district'].lower()
+            building['entrances'] = [building['entrance']] if 'entrance' in building else [building['driveway'][0]]
+            building['occupancy'] = 0
     result['tile_world']=manifest(result,occupancy.rejected)
     result['validation']=validate(result)
     result['generation_ms']=round((time.perf_counter()-started)*1000,2)

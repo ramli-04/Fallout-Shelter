@@ -36,7 +36,7 @@ class Occupancy:
 
 def manifest(layout, rejected=0):
     """Stable IDs and cross-chunk references; loading order never draws RNG."""
-    tile = TILE_SIZE; count = CHUNK_TILES
+    tile = layout.get('grid_tile', TILE_SIZE); count = 32 if 'grid_tile' in layout else CHUNK_TILES
     chunks = {}; entities = []; layers = defaultdict(lambda: defaultdict(set))
     size = layout['size']
     def cell(point): return math.floor(point[0]/tile), math.floor(point[1]/tile)
@@ -52,7 +52,7 @@ def manifest(layout, rejected=0):
             if x<0 or y<0 or x*tile>=size[0] or y*tile>=size[1]: continue
             layers[(x//count,y//count)][name].add((x%count,y%count))
     def entity(kind, index, shape, extra=None):
-        bounds=Occupancy().footprint(shape); a,b,c,d=bounds
+        bounds=Occupancy(tile).footprint(shape); a,b,c,d=bounds
         owner=cell(shape.centroid.coords[0]); owner=(owner[0]//count,owner[1]//count)
         record={'id':f'{kind}:{index}', 'kind':kind, 'index':index,
                 'tile_origin':[a,b], 'footprint':[c-a,d-b], 'owner_chunk':list(owner)}
@@ -72,7 +72,7 @@ def manifest(layout, rejected=0):
             entity('reserved',i,Polygon(b['municipal_block']))
         if 'access_path' in b:
             access=LineString(b['access_path']).buffer(10)
-            add_layer('access',Occupancy().keys(access))
+            add_layer('access',Occupancy(tile).keys(access))
     for i,p in enumerate(layout['parking_lots']):
         from shapely import Polygon
         entity('parking',i,Polygon(p['polygon']))
@@ -84,7 +84,7 @@ def manifest(layout, rejected=0):
         if road.get('elevated') or road.get('ramp'): continue
         shape=LineString(road['points']).buffer(road['width']/2)
         # Road cells are rasterized at cell centres, separately from object occupancy.
-        add_layer('road',(key for key in Occupancy().keys(shape)
+        add_layer('road',(key for key in Occupancy(tile).keys(shape)
                           if shape.covers(Point((key[0]+.5)*tile,(key[1]+.5)*tile))))
     for x in range(math.ceil(size[0]/(tile*count))):
         for y in range(math.ceil(size[1]/(tile*count))): chunk((x,y))

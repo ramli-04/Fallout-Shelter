@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b8k01s6akkrst"
-path="res://.godot/imported/civic-detailed.png-f93efa3d186b663e982155497a5d1fbb.ctex"
+uid="uid://cgefyjjwb5jwm"
+path="res://.godot/imported/09_crosswalk.png-e219c11325f10158c5736736373a6d48.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/reference_city/civic-detailed.png"
-dest_files=["res://.godot/imported/civic-detailed.png-f93efa3d186b663e982155497a5d1fbb.ctex"]
+source_file="res://Assets 1/09_crosswalk.png"
+dest_files=["res://.godot/imported/09_crosswalk.png-e219c11325f10158c5736736373a6d48.ctex"]
 
 [params]
 

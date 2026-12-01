@@ -136,14 +136,16 @@ func _create_human(index: int) -> void:
 		var arm_attachment := _bone_attachment(skeleton,"ArmLeft" if side<0 else "ArmRight")
 		var arm:=_pose_pivot(arm_attachment)
 		Geometry.capsule(arm,.115,.57,Vector3(0,-.265,0),outfit.darkened(.08),9,2)
-		Geometry.capsule(arm,.085,.34,Vector3(0,-.61,-.025),skin,8,2)
-		Geometry.sphere(arm,.095,.19,Vector3(0,-.80,-.025),skin,8,4)
+		var elbow := _joint(arm, "Elbow", -.49)
+		Geometry.capsule(elbow,.085,.34,Vector3(0,-.12,-.025),skin,8,2)
+		Geometry.sphere(elbow,.095,.19,Vector3(0,-.31,-.025),skin,8,4)
 		arms.append(arm)
 		var leg_attachment := _bone_attachment(skeleton,"LegLeft" if side<0 else "LegRight")
 		var leg:=_pose_pivot(leg_attachment)
 		Geometry.capsule(leg,.12,.42,Vector3(0,-.21,0),Color("35424a"),9,2)
-		Geometry.capsule(leg,.095,.36,Vector3(0,-.57,0),Color("35424a"),9,2)
-		var shoe:=Geometry.box(leg,Vector3(.25,.14,.38),Vector3(0,-.75,-.075),Color("303333"))
+		var knee := _joint(leg, "Knee", -.39)
+		Geometry.capsule(knee,.095,.36,Vector3(0,-.18,0),Color("35424a"),9,2)
+		var shoe:=Geometry.box(knee,Vector3(.25,.14,.38),Vector3(0,-.36,-.075),Color("303333"))
 		shoe.rotation.x=-.06
 		legs.append(leg)
 	if authority:
@@ -191,6 +193,13 @@ func _pose_pivot(parent: Node3D) -> Node3D:
 	pivot.name="Pose"
 	parent.add_child(pivot)
 	return pivot
+
+func _joint(parent: Node3D, joint_name: String, vertical_offset: float) -> Node3D:
+	var joint := Node3D.new()
+	joint.name = joint_name
+	joint.position.y = vertical_offset
+	parent.add_child(joint)
+	return joint
 
 func _create_animation_controller() -> void:
 	animation_player=AnimationPlayer.new()
@@ -275,17 +284,18 @@ func _process(delta: float) -> void:
 	var state: String = record["state"]
 	var shelter_moving: bool=record.get("shelter_life_active",false) and record.get("shelter_activity_state","")=="MOVING"
 	var moving := active and (state in ["MOVING","ROAMING","SCRAMBLING"] or shelter_moving)
-	var walking := state == "ROAMING"
+	var walking := state == "ROAMING" or shelter_moving
 	var clip:=_animation_for_state(state,moving,walking,shelter_moving)
 	animation_state=clip
 	if animation_tree!=null:
 		var playback: AnimationNodeStateMachinePlayback=animation_tree.get("parameters/playback")
 		if playback!=null and playback.get_current_node()!=clip: playback.travel(clip)
-		animation_tree.advance(step_delta)
+		# Keep the last pose while the simulation is paused.
+		animation_tree.advance(step_delta if active or visual_time <= 0.0 else 0.0)
 	body.rotation.y = lerp_angle(body.rotation.y,heading,1-exp(-12*step_delta))
 	body.rotation.x = -0.12 if moving and not walking else 0.0
 	body.rotation.z = 0.0
-	body.position.y = absf(sin(phase*12))*0.08 if moving else 0.0
+	body.position.y = 0.0
 	if state in ["CHATTING","HELPING","FROZEN","STAGGERED"]:
 		animation_state = {"CHATTING":"talking","HELPING":"interacting","FROZEN":"emergency","STAGGERED":"injured"}[state]
 	if record.get("shelter_life_active",false) and not shelter_moving:
@@ -310,7 +320,7 @@ func _process(delta: float) -> void:
 	elif state == "STAGGERED":
 		body.rotation.z = sin(phase*18)*0.3
 		for arm in arms: arm.rotation.x = 1.4
-	elif state in ["HELPING","CHATTING"] or visual_time < record.get("push_animation_until",-1):
+	elif state == "HELPING" or visual_time < record.get("push_animation_until",-1):
 		for arm in arms: arm.rotation.x = 1.2+sin(phase*4)*0.18
 	elif state == "FROZEN":
 		for arm in arms: arm.rotation.x = 2.2
@@ -354,7 +364,7 @@ func _animation_interval() -> float:
 	return float(options.animation_far_interval)
 
 func _animation_for_state(state: String, moving: bool, walking: bool, shelter_moving: bool) -> String:
-	if record.get("survival_status","")=="DEAD": return "fall"
+	if record.get("survival_status","")=="DEAD": return "idle"
 	if visual_time<transition_until: return "shelter_enter" if vehicle_transition=="entering_vehicle" else "shelter_exit"
 	if state in ["FALLING","DOWNED","COLLAPSED"]: return "fall"
 	if state in ["GETTING_UP","RECOVERING"]: return "get_up"
@@ -363,7 +373,7 @@ func _animation_for_state(state: String, moving: bool, walking: bool, shelter_mo
 	if state in ["INTERACTING","BOARDING","TREATING"]: return "interact"
 	if state in ["LOOKING_AROUND","SCANNING"]: return "look_around"
 	if float(record.get("panic_level",0.0))>=70.0 and moving: return "panic"
-	if shelter_moving: return "shelter_enter"
+	if shelter_moving: return "walk"
 	if record.get("shelter_life_active",false):
 		var activity:=str(record.get("activity_animation","standing"))
 		if activity in ["working","repairing","cleaning","cooking","eating","drinking","communicating","helping"]: return "interact"
@@ -374,11 +384,11 @@ func _animation_for_state(state: String, moving: bool, walking: bool, shelter_mo
 	if state=="DANCING": return "panic"
 	if state=="STAGGERED": return "injured"
 	if state=="FROZEN" or state=="WAITING_ROAD": return "look_around"
-	if state in ["CHATTING","HELPING"]: return "interact"
-	if moving and walking: return "walk"
+	if state=="CHATTING": return "talk"
+	if state=="HELPING": return "interact"
 	if moving:
 		if float(record.get("health",100))<45 or not str(record.get("injury","")).is_empty(): return "limp"
-		return "run"
+		return "walk" if walking else "run"
 	if float(record.get("health",100))<35: return "injured"
 	return "idle"
 

@@ -11,6 +11,12 @@ var regenerate_button: Button
 var readout: Label
 var size_picker: OptionButton
 var density_input: SpinBox
+var grid_mode: CheckBox
+var grid_width: SpinBox
+var grid_height: SpinBox
+var grid_tile: SpinBox
+var building_density: SpinBox
+var zoning_inputs: Dictionary = {}
 var vegetation_input: SpinBox
 var status_label: Label
 var path_input: LineEdit
@@ -26,7 +32,24 @@ func configure(sim: Node, map_view: Node) -> void:
 	size_picker=OptionButton.new()
 	for preset in ["small","medium","large","very_large"]: size_picker.add_item(preset)
 	size_picker.select(1); add_child(size_picker)
-	density_input=_number("District / road density",.5,1.5,.1); density_input.value=1
+	grid_mode=CheckBox.new()
+	grid_mode.text="GridWorld"
+	grid_mode.button_pressed=true
+	add_child(grid_mode)
+	grid_width=_number("Grid width (tiles)",160,512,1)
+	grid_width.value=WorldGenerationManager.grid_defaults.width
+	grid_height=_number("Grid height (tiles)",160,512,1)
+	grid_height.value=WorldGenerationManager.grid_defaults.height
+	grid_tile=_number("Tile size (metres)",1,4,.25)
+	grid_tile.value=2
+	density_input=_number("Road density",.5,1.5,.1); density_input.value=1
+	building_density=_number("Building density",.5,1.5,.1)
+	building_density.value=1
+	var world_config: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://resources/world_generation.json"))
+	for zone in world_config.grid.zoning_weights:
+		var weight := _number("Zoning weight / "+str(zone).replace("_"," "),0,100,1)
+		weight.value = world_config.grid.zoning_weights[zone]
+		zoning_inputs[zone] = weight
 	vegetation_input=_number("Vegetation density",0,2,.1); vegetation_input.value=1
 	area_input=_number("Area multiplier (previous city)",1,3,.25)
 	area_input.tooltip_text="Historical map compatibility. Procedural world dimensions use the size preset."
@@ -45,6 +68,11 @@ func configure(sim: Node, map_view: Node) -> void:
 	_world_button("Copy current world seed",func(): DisplayServer.clipboard_set(str(Map.map_seed)))
 	world_buttons[-1].set_meta("lock_during_run",false)
 	preview=preload("res://scripts/world_preview.gd").new(); add_child(preview)
+	for layer in ["Logical grid", "Chunk boundaries", "Building footprints"]:
+		var toggle := CheckBox.new()
+		toggle.text = layer
+		add_child(toggle)
+		toggle.toggled.connect(func(value): preview.set_overlay(layer, value))
 	path_input=LineEdit.new(); path_input.text="user://worlds/exported_world.json"; path_input.placeholder_text="World JSON path"; add_child(path_input)
 	_world_button("Save / export world configuration",func():
 		status_label.text="Saved: "+ProjectSettings.globalize_path(path_input.text) if manager.world.save_world(path_input.text) else manager.world.error)
@@ -78,7 +106,13 @@ func _world_button(title: String, action: Callable) -> void:
 
 func _generate() -> void:
 	if manager.phase!="PREPARATION" or manager.world.busy: return
+	var weights := {}
+	for zone in zoning_inputs:
+		weights[zone] = zoning_inputs[zone].value
 	manager.generate_world(int(seed_input.value),{"preset":size_picker.get_item_text(size_picker.selected),
+		"layout_mode":"grid" if grid_mode.button_pressed else "legacy",
+		"grid_width":int(grid_width.value),"grid_height":int(grid_height.value),"grid_tile_metres":grid_tile.value,
+		"building_density":building_density.value,"zoning_weights":weights,
 		"district_density":density_input.value,"vegetation_density":vegetation_input.value,"road_width_multiplier":width_input.value})
 
 func _number(title: String, minimum: float, maximum: float, step: float) -> SpinBox:
@@ -102,6 +136,14 @@ func sync() -> void:
 		var settings: Dictionary=manager.world.current.settings
 		for i in range(size_picker.item_count):
 			if size_picker.get_item_text(i)==settings.preset: size_picker.select(i)
+		grid_mode.set_pressed_no_signal(settings.get("layout_mode", "legacy") == "grid")
+		grid_width.set_value_no_signal(settings.get("grid_width", WorldGenerationManager.grid_defaults.width))
+		grid_height.set_value_no_signal(settings.get("grid_height", WorldGenerationManager.grid_defaults.height))
+		grid_tile.set_value_no_signal(settings.get("grid_tile_metres", 2))
+		building_density.set_value_no_signal(settings.get("building_density",1))
+		for zone in settings.get("zoning_weights",{}):
+			if zoning_inputs.has(zone):
+				zoning_inputs[zone].set_value_no_signal(settings.zoning_weights[zone])
 		density_input.set_value_no_signal(settings.district_density); vegetation_input.set_value_no_signal(settings.vegetation_density)
 	status_label.text=manager.world.status
 	preview.queue_redraw()
@@ -116,7 +158,9 @@ func sync() -> void:
 func _process(_delta: float) -> void:
 	if manager==null: return
 	var editable: bool=manager.phase=="PREPARATION" and not manager.world.busy
-	for input in [seed_input,area_input,width_input,density_input,vegetation_input]+seed_channels.values(): input.editable=editable
-	size_picker.disabled=not editable
+	for input in [seed_input,area_input,width_input,density_input,vegetation_input,grid_width,grid_height,grid_tile]+seed_channels.values(): input.editable=editable
+	for input in [building_density]+zoning_inputs.values(): input.editable=editable and grid_mode.button_pressed
+	grid_mode.disabled=not editable
+	size_picker.disabled=not editable or grid_mode.button_pressed
 	for button in world_buttons: button.disabled=not editable if button.get_meta("lock_during_run",true) else manager.world.busy
 	apply_button.disabled=not editable; regenerate_button.disabled=not editable

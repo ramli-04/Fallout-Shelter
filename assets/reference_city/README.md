@@ -14,7 +14,6 @@ checkerboard and sheet headings/captions, preserve individual objects, and adapt
 the office tower with MEDICAL CENTER signage. The civic sheet received a second
 transparency cleanup. They are AI-edited derivatives, not exact pixel extractions.
 
-- `civic.png`: 1536 x 1024; fire station, police station, medical tower, apartments.
 - `streets.png`: 1312 x 1199; homes, apartments, motel, paving, signs and furniture.
 
 Prompt intent: preserve the supplied isometric designs and their atlas positions;
@@ -37,11 +36,6 @@ Validation: `tests/test_reference_artwork.gd`, `tests/test_visual_streaming.gd`,
 and `tests/render_reference_neighborhood.gd`.
 
 
-Current replacement: building exteriors again use the actual prepared sheet art,
-including nine houses and street/road/paving/parking regions. The previous
-"Current use" section above describes an earlier implementation. civic-detailed.png
-is the selected built-in imagegen derivative from civic.png and streets.png:
-three separate detailed civic buildings, matching source material textures,
-transparent background and no presentation labels or ground slabs. The generated
-source file is exec-3bb955d1-5158-4550-ba0e-fa20bf6a2aeb.png. Roads are UV mapped
-onto authoritative road meshes, not a screenshot laid over terrain.
+Building exteriors now use the building regions in the `Assets 1` city sheet.
+The older civic sheets have been removed. This folder still supplies shared
+street furniture and other reference art.

@@ -13,6 +13,7 @@ var streaming_enabled:=false
 var chunk_size:=1800.0
 var road_chunks: Dictionary={}
 var art_chunks: Dictionary={}
+var module_chunks: Dictionary = {}
 var damage_config: Dictionary={}
 
 func _ready() -> void:
@@ -35,6 +36,9 @@ func _ready() -> void:
 	for id in junctions:
 		var connections: PackedInt64Array=Map.graph.get_point_connections(id)
 		if connections.size()<2: continue
+		var module: Array = Map.tile_grid.road_module_at(id)
+		if connections.size()==2 and not module.is_empty() and module[0]=="road_straight_01":
+			continue
 		if connections.size()==2:
 			var center: Vector2=Map.graph.get_point_position(id)
 			var a: Vector2=(Map.graph.get_point_position(connections[0])-center).normalized()
@@ -46,6 +50,7 @@ func _ready() -> void:
 			var polygon:=PackedVector2Array()
 			for i in range(20): polygon.append(Map.graph.get_point_position(id)+Vector2.from_angle(i*TAU/20)*radius)
 			_polygon(polygon,float({"asphalt":.12,"curb":.28,"sidewalk":.24}[layer]),layer,Color({"asphalt":"414344","curb":"9b9d99","sidewalk":"92958d"}[layer]))
+	_prepare_road_modules(junctions)
 	_polygon(Map.grove.bulb,.12,"asphalt",Color("414344"))
 	var bulb_ring:=Geometry2D.offset_polygon(Map.grove.bulb,24)
 	if not bulb_ring.is_empty(): _polygon(bulb_ring[0],.24,"sidewalk",Color("92958d"))
@@ -54,7 +59,6 @@ func _ready() -> void:
 	for parcel in Map.shelter_parcels.values():
 		_ribbon(PackedVector2Array([parcel.road_entry,parcel.position]),2.5,.10,"alley",Color("b6ad97"))
 	for lot in Map.parking_lots:
-		if lot.get("integrated_station",false): continue
 		_polygon(lot.polygon,.12,"asphalt",Color("414344"))
 		_ribbon(PackedVector2Array([lot.road_entry,lot.position]),3.2,.12,"asphalt",Color("414344"))
 
@@ -191,16 +195,23 @@ func _commit_ribbons() -> void:
 	if towards.length()<.01: towards=(approach.edge.points[-1]-center).normalized()
 	groups.asphalt.art_special.append({"tile":15,"center":center,"extent":287.5,"angle":Vector2(towards.y,-towards.x).angle()})
 	for lot in Map.parking_lots:
-		if lot.get("integrated_station",false): continue
 		var polygon:=[]
 		for point in lot.polygon: polygon.append([point.x,point.y])
 		groups.asphalt.art_parking.append({"polygon":polygon,"position":[lot.position.x,lot.position.y],"tangent":[lot.tangent.x,lot.tangent.y],"normal":[lot.normal.x,lot.normal.y]})
 	geometry_definition=groups
 	var encoded:=JSON.stringify(_json_vectors(groups),"",true,true)
 	var digest:=encoded.sha256_text().substr(0,20)
-	var input:=ProjectSettings.globalize_path("user://city_cache/roads_%d_%s.input.json"%[OS.get_process_id(),digest])
-	var output:=ProjectSettings.globalize_path("user://city_cache/roads_%s.json"%digest)
+	var cache := ProjectSettings.globalize_path("user://city_cache")
+	var cache_error := DirAccess.make_dir_recursive_absolute(cache)
+	if cache_error != OK:
+		push_error("Cannot create road geometry cache: " + error_string(cache_error))
+		return
+	var input := cache.path_join("roads_%d_%s.input.json" % [OS.get_process_id(), digest])
+	var output := cache.path_join("roads_%s.json" % digest)
 	var file:=FileAccess.open(input,FileAccess.WRITE)
+	if file == null:
+		push_error("Cannot write road geometry request: " + error_string(FileAccess.get_open_error()))
+		return
 	file.store_string(encoded); file.close()
 	var python:=ProjectSettings.globalize_path("res://.venv/Scripts/python.exe")
 	if not FileAccess.file_exists(python): python="python3"
@@ -296,6 +307,36 @@ func _partition_roads(groups: Dictionary) -> void:
 			var shape:=CollisionShape3D.new(); var mesh:=ConcavePolygonShape3D.new(); mesh.set_faces(physical); mesh.backface_collision=true
 			shape.shape=mesh; body.add_child(shape); add_child(body)
 
+func _prepare_road_modules(junctions: Dictionary) -> void:
+	if Map.tile_grid.road_node_masks.is_empty():
+		return
+	var catalog: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://resources/world/tile_catalog.json"))
+	var meshes := {}
+	for asset in catalog:
+		var record: Dictionary = catalog[asset]
+		if record.category != "road" or not ResourceLoader.exists(record.mesh_path, "PackedScene"):
+			continue
+		var scene := load(record.mesh_path) as PackedScene
+		if scene == null:
+			continue
+		var model := scene.instantiate()
+		var visual: MeshInstance3D = preload("res://scripts/three_d/runtime_model_catalog.gd").first_mesh(model)
+		if visual != null and visual.mesh != null:
+			meshes[asset] = visual.mesh
+		model.free()
+	for id in junctions:
+		var module: Array = Map.tile_grid.road_module_at(id)
+		if module.is_empty() or not meshes.has(module[0]):
+			continue
+		var point: Vector2 = Map.graph.get_point_position(id)
+		var cell := Vector2i((point / chunk_size).floor())
+		if not module_chunks.has(cell):
+			module_chunks[cell] = []
+		module_chunks[cell].append({
+			"mesh": meshes[module[0]], "rotation": -deg_to_rad(module[1]),
+			"position": Coordinates.to_world(point, .32),
+		})
+
 func make_chunk(cell: Vector2i) -> Node3D:
 	var root:=Node3D.new(); root.name="RoadSurfaces"
 	for key in road_chunks.get(cell,{}):
@@ -317,6 +358,12 @@ func make_chunk(cell: Vector2i) -> Node3D:
 		root.add_child(mesh)
 	var bounds:=Rect2(Vector2(cell)*chunk_size,Vector2.ONE*chunk_size)
 
+	for record in module_chunks.get(cell, []):
+		var visual := MeshInstance3D.new()
+		visual.mesh = record.mesh
+		visual.rotation.y = record.rotation
+		visual.position = record.position
+		root.add_child(visual)
 	decorate_damage(root,bounds)
 	return root
 
