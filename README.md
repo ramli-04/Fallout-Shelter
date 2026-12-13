@@ -4,13 +4,24 @@ ESSAIM simule l’évacuation d’une ville après une alerte nucléaire. Les ha
 
 ## Livrables du rendu
 
-| Document | Contenu |
-| --- | --- |
-| [Rapport technique PDF](docs/rendu/RAPPORT.pdf) · [Version texte](docs/rendu/RAPPORT.md) | Analyse du scénario, choix techniques et comparaisons expérimentales (sections 3 et 4) |
-| [Schéma d’architecture](docs/rendu/ARCHITECTURE.md) | Composants, flux et stockage |
-| [Contrat d’événements](docs/rendu/EVENEMENTS.md) | Topics et schémas JSON pour [Kafka](docs/rendu/kafka.schema.json) et [l’API sociale](docs/rendu/social.schema.json) |
-| [Corpus fictif](docs/rendu/CORPUS.md) | Personnages, lieux et [extraits du journal](docs/rendu/corpus.json) |
-| [Rejeu AL001](examples/replay/README.md) | Scénario de 100 agents, lecteur hors ligne et test des deux modes |
+**Dépôt Git** — [github.com/ramli-04/Fallout-Shelter](https://github.com/ramli-04/Fallout-Shelter) · **Version évaluée** — [`rendu-final`](https://github.com/ramli-04/Fallout-Shelter/tree/rendu-final)
+
+Les chemins ci-dessous sont relatifs à la racine du dépôt. Cliquer sur un chemin pour ouvrir le fichier.
+
+| Livrable demandé | Chemin dans le dépôt | Contenu |
+| --- | --- | --- |
+| Guide de lancement | [`README.md`](README.md) | Étapes 1 à 4, prérequis, démarrage, nombre d’agents, modes synchrone et asynchrone, rejeu |
+| Schéma d’architecture | [`docs/rendu/ARCHITECTURE.md`](docs/rendu/ARCHITECTURE.md) | Composants, flux d’événements et stockage |
+| Justification des choix techniques | [`docs/rendu/RAPPORT.md`](docs/rendu/RAPPORT.md) · [`docs/PHASE_4_MEASUREMENTS.md`](docs/PHASE_4_MEASUREMENTS.md) | Sections 3 et 4 du rapport et mesures comparatives |
+| Contrat d’événements | [`docs/rendu/EVENEMENTS.md`](docs/rendu/EVENEMENTS.md) | Topics, producteurs, consommateurs et exemples de messages |
+| Schémas des messages | [`docs/rendu/kafka.schema.json`](docs/rendu/kafka.schema.json) · [`docs/rendu/social.schema.json`](docs/rendu/social.schema.json) | Enveloppe Kafka et événements de l’API sociale |
+| Corpus fictif | [`docs/rendu/CORPUS.md`](docs/rendu/CORPUS.md) · [`docs/rendu/corpus.json`](docs/rendu/corpus.json) | Personnages, lieux et extraits structurés du journal |
+| Simulation enregistrée | [`examples/replay/alerte.jsonl`](examples/replay/alerte.jsonl) | Scénario AL001, 100 agents et 12 instantanés |
+| Rejeu sans appel à un LLM | [`examples/replay/README.md`](examples/replay/README.md) · [`examples/replay/rejouer.gd`](examples/replay/rejouer.gd) | Commandes et lecteur Godot hors ligne |
+| Comparaison des modes d’exécution | [`examples/replay/comparer.gd`](examples/replay/comparer.gd) | Test de l’horloge avec une requête en attente |
+| Rapport technique | [`docs/rendu/RAPPORT.pdf`](docs/rendu/RAPPORT.pdf) · [`docs/rendu/RAPPORT.md`](docs/rendu/RAPPORT.md) | PDF de cinq pages et version texte |
+
+**Vidéo de démonstration** — La vidéo du scénario est à déposer séparément sur la plateforme du devoir. Elle n’est pas incluse dans le dépôt.
 
 Pour vérifier le scénario sans modèles, préparer Python et Godot à l’étape 1 puis passer directement à l’étape 4. Docker concerne le lancement avec les services d’inférence.
 
