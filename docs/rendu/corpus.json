@@ -1,0 +1,179 @@
+[
+  {
+    "event_id": "1023757-3081421406:60",
+    "event_type": "authority.alert_issued",
+    "experiment_seeds": {
+      "behavior": 42,
+      "events": 42,
+      "population": 42,
+      "scenario": 42
+    },
+    "generator_version": "historical-city-15",
+    "payload": {
+      "center": {
+        "__v2": [
+          4772.970703125,
+          2863.782470703125
+        ]
+      },
+      "expires": 120.0,
+      "id": "AL001",
+      "instructions": "Seek a known nearby shelter; verify family instructions.",
+      "issuer": "A004",
+      "kind": "nuclear",
+      "message": "Nuclear threat reported. Seek protection.",
+      "name": "ESSAIM CIVIL DEFENSE ALERT",
+      "radius": 11132.384765625,
+      "recipients": [],
+      "severity": "EXTREME",
+      "timestamp": 0.0
+    },
+    "run_id": "1023757-3081421406",
+    "schema_version": 1,
+    "simulation_timestamp": 0.0,
+    "source_entity": "A004",
+    "wall_timestamp": "2026-12-13T21:44:48Z",
+    "world_seed": 42
+  },
+  {
+    "event_id": "1023757-3081421406:92",
+    "event_type": "phone.message_sent",
+    "experiment_seeds": {
+      "behavior": 42,
+      "events": 42,
+      "population": 42,
+      "scenario": 42
+    },
+    "generator_version": "historical-city-15",
+    "payload": {
+      "channel": "call",
+      "content": {
+        "known_location": {
+          "__v2": [
+            2769.85791015625,
+            2640.640625
+          ]
+        },
+        "position": {
+          "__v2": [
+            4156.62158203125,
+            4333.904296875
+          ]
+        },
+        "subject": "authority_family_checkin",
+        "value": "Need your status. Reply with your current location."
+      },
+      "due": 7.8264241218566895,
+      "id": "M91",
+      "recipient": "A097",
+      "sender": "A028",
+      "timestamp": 0.0
+    },
+    "run_id": "1023757-3081421406",
+    "schema_version": 1,
+    "simulation_timestamp": 0.0,
+    "source_entity": "A028",
+    "wall_timestamp": "2026-12-13T21:44:48Z",
+    "world_seed": 42
+  },
+  {
+    "event_id": "1023757-3081421406:413",
+    "event_type": "social.rumor_shared",
+    "experiment_seeds": {
+      "behavior": 42,
+      "events": 42,
+      "population": 42,
+      "scenario": 42
+    },
+    "generator_version": "historical-city-15",
+    "payload": {
+      "original_source": "A089",
+      "post_id": "P00000000"
+    },
+    "run_id": "1023757-3081421406",
+    "schema_version": 1,
+    "simulation_timestamp": 2.1000000000000005,
+    "source_entity": "A014",
+    "wall_timestamp": "2026-12-13T21:44:49Z",
+    "world_seed": 42
+  },
+  {
+    "event_id": "1023757-3081421406:639",
+    "event_type": "vehicle.accident",
+    "experiment_seeds": {
+      "behavior": 42,
+      "events": 42,
+      "population": 42,
+      "scenario": 42
+    },
+    "generator_version": "historical-city-15",
+    "payload": {
+      "block": "B000",
+      "blocked_lanes": [
+        0
+      ],
+      "closure_scope": "whole_edge_conservative",
+      "health": 79.90380434623742,
+      "impact_mps": 2.232910628195841,
+      "kind": "pedestrian",
+      "other": "",
+      "position": {
+        "__v2": [
+          2235.340576171875,
+          2312.187255859375
+        ]
+      },
+      "road_edge": 39
+    },
+    "run_id": "1023757-3081421406",
+    "schema_version": 1,
+    "simulation_timestamp": 5.299999999999997,
+    "source_entity": "V016",
+    "wall_timestamp": "2026-12-13T21:44:50Z",
+    "world_seed": 42
+  },
+  {
+    "event_id": "1023757-3081421406:642",
+    "event_type": "emergency.dispatched",
+    "experiment_seeds": {
+      "behavior": 42,
+      "events": 42,
+      "population": 42,
+      "scenario": 42
+    },
+    "generator_version": "historical-city-15",
+    "payload": {
+      "accident": "V016",
+      "service": "Police"
+    },
+    "run_id": "1023757-3081421406",
+    "schema_version": 1,
+    "simulation_timestamp": 5.299999999999997,
+    "source_entity": "A039",
+    "wall_timestamp": "2026-12-13T21:44:50Z",
+    "world_seed": 42
+  },
+  {
+    "event_id": "1023757-3081421406:210",
+    "event_type": "family.reunited",
+    "experiment_seeds": {
+      "behavior": 42,
+      "events": 42,
+      "population": 42,
+      "scenario": 42
+    },
+    "generator_version": "historical-city-15",
+    "payload": {
+      "members": [
+        "A100",
+        "A076"
+      ]
+    },
+    "run_id": "1023757-3081421406",
+    "schema_version": 1,
+    "simulation_timestamp": 0.0,
+    "source_entity": "F021",
+    "wall_timestamp": "2026-12-13T21:44:48Z",
+    "world_seed": 42
+  }
+]

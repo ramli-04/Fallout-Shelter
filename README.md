@@ -2,6 +2,18 @@
 
 ESSAIM simule l’évacuation d’une ville après une alerte nucléaire. Les habitants cherchent à rejoindre leurs proches et à gagner un abri pendant que les secours interviennent. Le tableau de bord permet de suivre les déplacements, la diffusion de l’alerte et les résultats de survie.
 
+## Livrables du rendu
+
+| Document | Contenu |
+| --- | --- |
+| [Rapport technique PDF](docs/rendu/RAPPORT.pdf) · [Version texte](docs/rendu/RAPPORT.md) | Analyse du scénario, choix techniques et comparaisons expérimentales (sections 3 et 4) |
+| [Schéma d’architecture](docs/rendu/ARCHITECTURE.md) | Composants, flux et stockage |
+| [Contrat d’événements](docs/rendu/EVENEMENTS.md) | Topics et schémas JSON pour [Kafka](docs/rendu/kafka.schema.json) et [l’API sociale](docs/rendu/social.schema.json) |
+| [Corpus fictif](docs/rendu/CORPUS.md) | Personnages, lieux et [extraits du journal](docs/rendu/corpus.json) |
+| [Rejeu AL001](examples/replay/README.md) | Scénario de 100 agents, lecteur hors ligne et test des deux modes |
+
+Pour vérifier le scénario sans modèles, préparer Python et Godot à l’étape 1 puis passer directement à l’étape 4. Docker concerne le lancement avec les services d’inférence.
+
 ## 1. Préparer la machine
 
 Le parcours ci-dessous utilise **Windows et PowerShell**. Les commandes s’exécutent à la racine du dépôt, dans le dossier qui contient `project.godot`.
@@ -70,7 +82,9 @@ En réduisant la population, vérifier que les élèves ne dépassent pas le nom
 
 ## 4. Rejouer une simulation sans appel à un LLM
 
-Les exécutions locales produisent des fichiers `.jsonl` dans `outputs/phase5/`. Ce dossier est exclu de Git. **Un clonage seul ne fournit actuellement aucun enregistrement.**
+Le dépôt inclut [alerte.jsonl](examples/replay/alerte.jsonl). Suivre la [procédure de lecture](examples/replay/README.md) pour importer les ressources et lancer le contrôle hors ligne. Le lecteur restaure 12 instantanés avec le générateur historique de version 15. Les autres exécutions locales restent dans `outputs/phase5/`, dossier exclu de Git.
+
+Pour lire un fichier depuis une ville compatible dans l’interface graphique, procéder comme suit.
 
 1. Disposer d’un fichier `.jsonl` contenant l’état initial et plusieurs instantanés. Le fichier `-metrics.json` contient uniquement le bilan.
 2. Ouvrir `project.godot` dans Godot et appuyer sur **F5**.
