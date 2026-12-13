@@ -8,7 +8,7 @@ provider. Test providers exist only in tests and are explicitly labeled.
 
 ## Current Docker startup
 
-Use [Docker Compose](DOCKER.md) instead of the removed start_ai and check_ollama
+Use [Docker Compose](../DOCKER.md) instead of the removed start_ai and check_ollama
 scripts. The setup below is historical; current settings use 150 agents and
 llama3.2:1b. See ai_service/README.md for the manual Python alternative.
 

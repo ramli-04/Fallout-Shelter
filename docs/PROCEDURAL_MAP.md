@@ -1,6 +1,6 @@
 # Seeded city and terrain
 
-The current implementation is the [Phase 4.5 mountain-valley world](PHASE_45_WORLD.md).
+The current implementation is the [Phase 4.5 mountain-valley world](archives/PHASE_45_WORLD.md).
 That guide covers districts, curved roads, the expanded map, background mountains,
 highway, floor and hillside vaults, navigation, camera controls, executed tests,
 performance measurements and limitations.

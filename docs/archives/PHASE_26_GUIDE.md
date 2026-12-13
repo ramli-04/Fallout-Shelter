@@ -134,7 +134,7 @@ Only the existing admission function changes occupancy or sheltered status.
 | `scripts/three_d/environment_markers_3d.gd`, `impact_3d.gd` | Lightweight incident and nuclear effects |
 | `resources/visual_3d.json` | Adjustable camera and visual settings |
 | `tests/test_phase26.gd`, `render_phase26.gd` | 3D engine tests and real viewport captures |
-| `docs/PHASE_26_GUIDE.md` | This beginner guide |
+| `docs/archives/PHASE_26_GUIDE.md` | This beginner guide |
 
 Modified: `scripts/main.gd` switches the HUD to 3D/Director-only, preserves controls,
 adds the indoor agent picker and warning banner, and fixes inspector scrolling.

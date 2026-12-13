@@ -27,7 +27,7 @@ The countdown stays `--:--` because evacuation and impact are later phases.
 | `resources/phase1.json` | Editable seed, profiles, speeds, shelter data, positions, and colors. |
 | `tests/test_phase1.gd` | Godot integration tests without an external test plugin. |
 | `tests/render_phase1.gd` | Optional screenshot tool for checking the real rendered interface. |
-| `docs/PHASE1_NOTES.md` | Specifications, assumptions, scope, and validation notes. |
+| `docs/archives/PHASE1_NOTES.md` | Specifications, assumptions, scope, and validation notes. |
 
 Earlier Python scaffold files remain in the repository from the previous task.
 Godot does not load or execute them. `resources/phase1.json` is the configuration

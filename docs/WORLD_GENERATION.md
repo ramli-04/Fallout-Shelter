@@ -2,7 +2,7 @@
 
 For the current dependency scheduler, shelter-first reservations, incremental artifacts and visual streaming, see [Advanced map generation and rendering](ADVANCED_MAP_RENDERING.md). The verification figures below describe the original implementation pass; that report contains the newer results.
 
-The new `WorldGenerationManager` builds validated, versioned worlds through the existing city generator. Godot, pedestrian routing, directed right-hand vehicle routing, police dispatch, shelter admissions, interiors and emergency events all consume the same `city_map.gd` geography. The Python `Main.py` prototype is unchanged; these controls belong to the current Godot simulation.
+`WorldGenerationManager` builds validated, versioned worlds through the existing city generator. Godot, pedestrian routing, directed right-hand vehicle routing, police dispatch, shelter admissions, interiors and emergency events all consume the same `city_map.gd` geography.
 
 ## Use it
 

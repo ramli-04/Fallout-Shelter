@@ -7,8 +7,6 @@ outputs/
 .godot/
 .env
 
-outputs/ai_runs/
-
 # Optional local Graphify tools and generated code graph.
 /.codex/
 /.tools/

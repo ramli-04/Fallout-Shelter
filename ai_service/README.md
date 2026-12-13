@@ -1,6 +1,6 @@
 # ESSAIM AI service
 
-**Current implementation:** [Phase 4 concurrent runtime](../docs/PHASE_4.md).
+**Current implementation:** [Phase 4 concurrent runtime](../docs/archives/PHASE_4.md).
 `main.py` now uses `AsyncRuntime`; the threaded `Engine` and `ModelPool` below
 are retained for legacy tests and historical tooling, not production dispatch.
 Use the Phase 4 Compose commands to enable Kafka. Cloud calls are disabled by default.

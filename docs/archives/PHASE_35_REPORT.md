@@ -45,8 +45,8 @@ Acceptance coverage: configurable map presets and POIs; road/building clearance 
 - `tests/test_phase2.gd`
 - `tests/test_phase25.gd`
 - `tests/test_phase26.gd`
-- `docs/PHASE_35_ARCHITECTURE.md`
-- `docs/PHASE_35_GUIDE.md`
+- `docs/archives/PHASE_35_ARCHITECTURE.md`
+- `docs/archives/PHASE_35_GUIDE.md`
 - `resources/nuclear.json`
 - `scenes/three_d/VaultDoor.tscn`
 - `scenes/three_d/VaultEntrance.tscn`
@@ -61,7 +61,7 @@ Acceptance coverage: configurable map presets and POIs; road/building clearance 
 - `scripts/three_d/vault_entrance.gd.uid`
 - `tests/render_phase35.gd`
 - `tests/test_phase35.gd`
-- `docs/PHASE_35_REPORT.md` (this report)
+- `docs/archives/PHASE_35_REPORT.md` (this report)
 
 
 Simulation changes are in simulation_manager, blast_model, shelter_state/admission and scenario_config. CityMap and phase1/nuclear resources own layout and scenario settings. Main, map_view_3d and nuclear_controls connect the Director, preview and enriched trace. three_d scripts/scenes implement art, camera, navigation and effects. Tests and documentation provide verification and handoff. New .uid files are Godot-generated script identities. No Python AI-service implementation, memory/communication policy, user .env or .gitignore was modified.
