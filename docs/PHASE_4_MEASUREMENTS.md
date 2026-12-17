@@ -16,7 +16,7 @@ A = rules; B = shared Llama 1B; C = three local models; D = configured local/clo
 | Preset | Shelter choices | Communication receipts | Largest destination fraction |
 |---|---|---:|---:|
 | A | {"S1": 1, "S2": 4, "S4": 11} | 0 | 0.367 |
-| B | {"S1": 1, "S2": 4, "S4": 11} | 0 | 0.367 |
+| B | {"S1": 1, "S2": 4, "S4": 11} | 0 | f7 do0.367 |
 | C | {"S1": 2, "S2": 4, "S4": 11, "S5": 1} | 1 | 0.367 |
 | D | {"S1": 4, "S2": 4, "S4": 13} | 0 | 0.433 |
 

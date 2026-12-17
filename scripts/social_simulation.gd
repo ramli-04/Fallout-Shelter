@@ -223,6 +223,8 @@ func emit_event(kind: String, source: String, payload: Dictionary) -> void:
 	var event := {"schema_version":1,"event_id":manager.ai_bridge.run_id+":"+str(history.size()),"run_id":manager.ai_bridge.run_id,"event_type":kind,"simulation_timestamp":manager.elapsed_seconds,"wall_timestamp":Time.get_datetime_string_from_system(true)+"Z","source_entity":source,"payload":encode(payload)}
 	event.merge(manager.world_metadata())
 	history.append(event)
+	if kind in ["social.post_created", "police.task_state", "police.roadblock_state", "authority.deserted", "vehicle.accident"]:
+		manager.social_notice.emit(kind, source, payload)
 	_record({"record_type":"event","event":event})
 	# Existing Kafka topic carries versioned typed social events, keyed by source.
 	outbox.append(event)

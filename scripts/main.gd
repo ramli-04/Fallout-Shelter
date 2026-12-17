@@ -66,6 +66,9 @@ var experiment_picker: OptionButton
 var ai_group_filter := "ALL"
 var ai_agent_filter := "ALL"
 var social_window: Window
+var top_bar: PanelContainer
+var rail: VBoxContainer
+var alert_widget: PanelContainer
 var asset_window: Window
 var launch_menu: CanvasLayer
 
@@ -133,7 +136,7 @@ func _build_dashboard() -> void:
 	summary_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	summary_panel.add_child(summary_label)
 	hud.add_child(summary_panel)
-	var rail := Dashboard.column(8)
+	rail = Dashboard.column(6)
 	add_child(rail)
 	rail.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	rail.offset_left = -64
@@ -141,6 +144,8 @@ func _build_dashboard() -> void:
 	rail.offset_top = 112
 	for entry in [["agents", "Agents"], ["shelters", "Shelters"], ["logs", "Logs"], ["sirens", "Sirens"], ["library", "Asset library"]]:
 		var button := Dashboard.icon_button(entry[0], entry[1])
+		button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		rail.add_child(button)
 		if entry[0] == "library":
 			button.tooltip_text = "Browse locally imported models and animation clips"
@@ -155,7 +160,7 @@ func _build_dashboard() -> void:
 	add_child(drawer)
 	drawer.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
 	drawer.offset_left = -472
-	drawer.offset_right = -88
+	drawer.offset_right = -76
 	drawer.offset_top = 112
 	drawer.offset_bottom = -112
 	var heading := Dashboard.panel()
@@ -203,7 +208,7 @@ func _build_dashboard() -> void:
 	var configure := Dashboard.button("CONFIGURE SIMULATION",true)
 	intro.add_child(configure)
 	configure.pressed.connect(func(): social_window.popup_centered())
-	var alert_widget=preload("res://scripts/social_alert_widget.gd").new()
+	alert_widget=preload("res://scripts/social_alert_widget.gd").new()
 	alert_widget.manager=manager
 	add_child(alert_widget)
 	alert_widget.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
@@ -212,6 +217,7 @@ func _build_dashboard() -> void:
 
 func _build_top_bar(layout: VBoxContainer) -> void:
 	var panel := Dashboard.panel()
+	top_bar = panel
 	layout.add_child(panel)
 	var column := Dashboard.column(4)
 	panel.add_child(column)
@@ -341,6 +347,9 @@ func _build_controls(layout: VBoxContainer) -> void:
 	settings_button.toggle_mode = true
 	drawer_buttons["settings"] = settings_button
 	row.add_child(settings_button)
+	var director := Dashboard.icon_button("agents", "Social director and AI statistics")
+	director.pressed.connect(func(): social_window.popup_centered())
+	row.add_child(director)
 	settings_button.pressed.connect(_toggle_drawer.bind("settings"))
 	row.add_child(Dashboard.spacer())
 	clock_label = Dashboard.label("Elapsed  00:00", 14)
@@ -580,6 +589,10 @@ func _refresh_inspector() -> void:
 		for agent in manager.agents:
 			if agent["id"] == selected_id:
 				details.text = Inspector.agent_text(agent)
+				if agent.role == "Authority" and agent.has("duty_status"):
+					var task: Dictionary = manager.social.authorities.assignment_for(agent.id)
+					var action := str(agent.get("authority_action", "")).replace("_", " ").capitalize()
+					details.text = "[b]%s / %s[/b]\n%s\n%s\n\n" % [agent.occupation, agent.duty_status, task.get("task", ""), action] + details.text
 				return
 	elif selected_kind == "companion":
 		for companion in manager.social.companions:
@@ -608,6 +621,12 @@ func _on_simulation_updated() -> void:
 
 
 func _process(delta: float) -> void:
+	var preparation: bool = manager.phase == "PREPARATION"
+	if top_bar.visible != preparation:
+		top_bar.visible = preparation
+		rail.offset_top = 112 if preparation else 16
+		drawer.offset_top = rail.offset_top
+		alert_widget.position.y = 132 if preparation else 16
 	if manager != null and manager.ai_bridge != null and ai_status_label != null:
 		ai_status_label.text = "AI / %s / %d agents / queue %d / active %d" % [manager.ai_bridge.status, int(manager.ai_config.get("llm_agent_count", 0)), manager.ai_bridge.decision_queue.size(), manager.ai_bridge.pending.size()]
 		ai_status_label.tooltip_text = manager.ai_bridge.dashboard_text()

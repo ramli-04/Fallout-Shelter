@@ -1,6 +1,7 @@
 extends Node
 ## Owns run state and the fixed simulation clock. Rendering only observes signals.
 
+signal social_notice(kind: String, source: String, payload: Dictionary)
 signal run_initialized
 signal clock_changed(elapsed: float, active: bool)
 signal event_logged(entry: Dictionary)
