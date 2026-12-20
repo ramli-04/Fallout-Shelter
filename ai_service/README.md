@@ -1,9 +1,8 @@
 # ESSAIM AI service
 
-**Current implementation:** [Phase 4 concurrent runtime](../docs/archives/PHASE_4.md).
-`main.py` now uses `AsyncRuntime`; the threaded `Engine` and `ModelPool` below
-are retained for legacy tests and historical tooling, not production dispatch.
-Use the Phase 4 Compose commands to enable Kafka. Cloud calls are disabled by default.
+The FastAPI application in `main.py` uses `AsyncRuntime`. Run the commands below
+from the project root. Keep local credentials in the root `.env` file, which
+Git ignores. Environment variables already set in the shell take precedence.
 
 ## LangChain and LangGraph cognition
 
@@ -36,20 +35,10 @@ shelter, and other world events. Events include schema version, simulation and
 wall timestamps, run ID, source, and correlation ID. Physical consequences
 remain Godot-owned.
 
-## Historical Phase 3 setup
+## Docker Compose
 
-Current default: **30 heterogeneous agents**, a shared three-model pool and a
-bounded asynchronous scheduler. See [multi-LLM setup and benchmarks](../docs/MULTI_LLM.md).
-Scheduling now permits three concurrent requests, one per model. Inspect each
-prompt, raw answer and retry at http://127.0.0.1:8765/inspector.
-See [the concurrency/inspector guide](../docs/LLM_INSPECTOR.md).
-The 120-agent preset requires benchmark opt-in.
-
-## Docker Compose (current startup)
-
-Use [the Docker setup guide](../docs/DOCKER.md). It replaces the removed
-tools/start_ai.cmd, start_ai.ps1 and check_ollama.ps1 scripts with containers.
-Godot still connects to port 8765. Ollama runs on the internal Docker network.
+With Docker Desktop running, use `docker compose up -d --build ai-service`.
+Compose reads the root `.env` for substitutions. The service uses port 8765.
 
 ## Manual Python alternative
 
@@ -58,7 +47,6 @@ Run these commands in PowerShell from the ESSAIM folder if not using Docker:
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r ai_service/requirements.txt
-if (!(Test-Path .env)) { Copy-Item .env.example .env }
 ollama list
 Invoke-RestMethod http://127.0.0.1:11434/api/tags
 .\.venv\Scripts\python.exe -m uvicorn ai_service.main:app --host 127.0.0.1 --port 8765 --workers 1
@@ -66,18 +54,15 @@ Invoke-RestMethod http://127.0.0.1:11434/api/tags
 
 For this manual alternative, Ollama must already be running on Windows. No model is downloaded automatically. Check `http://127.0.0.1:8765/health` in your browser.
 
-Open `project.godot` in Godot 4.7, press F5, Start simulation, then Launch nuke. The default 30 agents, including authorities, are configured LOCAL_LLM across the three model tiers. Select an agent to inspect its model, latest action, explanation, confidence, latency, memories and fallback. Settings contains the Director AI performance dashboard.
+## Verification
 
-`.env` configures pool mode, fallback model, concurrency, Ollama URL and inference settings. `resources/ai_config.json` selects population presets, enablement, assignments and Godot queue/timeouts. Use one Uvicorn worker to preserve the global scheduling limit. Rule-only presets require no backend.
+Check `http://127.0.0.1:8765/health` for service and model status. The inspector
+is at `http://127.0.0.1:8765/inspector`. The standard decision endpoint is
+`POST /decide`. Keep one Uvicorn worker to preserve global scheduling limits.
 
-GET /health reports service, Ollama and model status. POST /decide accepts private agent observations. /v1/decision is a compatibility alias. S5 remains an uncertain public rumor until observed. The model returns intentions; Godot validates and applies them through existing routes, beliefs and communication. Shelter admission remains unchanged.
+Provider groups are configured in `config/llm_groups.json`. Godot uses
+`resources/ai_config.json` and `scripts/llm_bridge.gd`. The current map scene
+runs independently of the inference service.
 
-Logs are saved under `outputs/ai_runs/<run_id>.json`: decisions, targets, messages, fallbacks, latency and reported tokens. Backend /health metrics include invalid responses. Godot calls count HTTP requests; retries are separate inference attempts in backend metrics.
-
-Backend attempt and invalid-output records are saved per run in `outputs/ai_backend_runs/*.jsonl` (hashed filenames; each record includes the original run ID). Backend failure records cover malformed output even when HTTP returns an error. One structured-output retry shares the original inference deadline.
-
-Troubleshooting: DISCONNECTED means check Ollama and port 8765. MODEL_UNAVAILABLE means check installed models; DEGRADED can mean only part of the pool is installed. Inspect /health model_status for each tier. Slow or malformed decisions fall back to rules. Ctrl+C stops the service; simulation rules continue. Downloads remain explicit.
-
-Tests: run `.\.venv\Scripts\python.exe -m unittest discover -s tests`. Godot tests are in `tests/test_phase3.gd` and `tests/test_phase3_http.gd`; invoke the latter through `python -m tests.run_phase3_http --godot <Godot executable>`. With the real service running, launch Godot headless with `--path . --script res://tests/test_phase31_real.gd`.
-
-See `docs/MULTI_LLM_PERFORMANCE.md` for measured coverage and tiny-model reliability limits. Immediate blast survival remains Godot-owned. Kafka and ten-day survival remain future work.
+The default decision ledger is `outputs/phase4/decisions.sqlite`. Inference
+traces are stored under `outputs/ai_backend_runs/`.

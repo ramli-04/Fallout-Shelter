@@ -1,0 +1,5318 @@
+{
+ "SculptureGrandAbstractA": [
+  2,
+  2,
+  110,
+  112
+ ],
+ "SculptureGrandAbstractB": [
+  116,
+  2,
+  108,
+  112
+ ],
+ "SculptureGrandAbstractC": [
+  228,
+  2,
+  102,
+  112
+ ],
+ "SculptureGrandAbstractD": [
+  334,
+  2,
+  108,
+  112
+ ],
+ "SculptureGrandAbstractE": [
+  446,
+  2,
+  102,
+  112
+ ],
+ "SculptureGrandAbstractF": [
+  552,
+  2,
+  104,
+  112
+ ],
+ "SculptureLargeAbstractA": [
+  660,
+  2,
+  77,
+  86
+ ],
+ "SculptureLargeAbstractB": [
+  741,
+  2,
+  62,
+  79
+ ],
+ "SculptureLargeAbstractC": [
+  807,
+  2,
+  58,
+  86
+ ],
+ "SculptureLargeOrganicA": [
+  869,
+  2,
+  58,
+  94
+ ],
+ "SculptureLargeOrganicB": [
+  931,
+  2,
+  58,
+  80
+ ],
+ "SculptureLargeOrganicC": [
+  993,
+  2,
+  60,
+  73
+ ],
+ "SculptureSmallAbstractA": [
+  1057,
+  2,
+  43,
+  64
+ ],
+ "SculptureSmallAbstractB": [
+  1104,
+  2,
+  39,
+  64
+ ],
+ "SculptureSmallAbstractC": [
+  1147,
+  2,
+  59,
+  61
+ ],
+ "SculptureSmallBustA": [
+  1210,
+  2,
+  39,
+  64
+ ],
+ "SculptureSmallBustB": [
+  1253,
+  2,
+  41,
+  64
+ ],
+ "SculptureSmallBustC": [
+  1298,
+  2,
+  40,
+  64
+ ],
+ "Snowman_A": [
+  1342,
+  2,
+  38,
+  62
+ ],
+ "Snowman_B": [
+  1384,
+  2,
+  43,
+  64
+ ],
+ "Snowman_C": [
+  1431,
+  2,
+  48,
+  63
+ ],
+ "Snowman_D": [
+  1483,
+  2,
+  51,
+  49
+ ],
+ "AnimalFlap_Mover": [
+  1538,
+  2,
+  34,
+  48
+ ],
+ "Autodoor_Mover": [
+  1576,
+  2,
+  34,
+  44
+ ],
+ "DoorSimple_Mover": [
+  1614,
+  2,
+  34,
+  44
+ ],
+ "FenceGate_Mover_east": [
+  1652,
+  2,
+  34,
+  21
+ ],
+ "FenceGate_Mover_south": [
+  1690,
+  2,
+  34,
+  47
+ ],
+ "Armchair_east": [
+  1728,
+  2,
+  74,
+  73
+ ],
+ "Armchair_north": [
+  1806,
+  2,
+  76,
+  55
+ ],
+ "Armchair_south": [
+  1886,
+  2,
+  75,
+  71
+ ],
+ "Bed_east": [
+  1965,
+  2,
+  112,
+  64
+ ],
+ "Bed_north": [
+  2081,
+  2,
+  58,
+  112
+ ],
+ "Bed_south": [
+  2143,
+  2,
+  58,
+  112
+ ],
+ "Bedroll_east": [
+  2205,
+  2,
+  112,
+  57
+ ],
+ "Bedroll_north": [
+  2321,
+  2,
+  57,
+  112
+ ],
+ "Bedroll_south": [
+  2382,
+  2,
+  57,
+  112
+ ],
+ "BedrollDouble_east": [
+  2443,
+  2,
+  112,
+  109
+ ],
+ "BedrollDouble_north": [
+  2559,
+  2,
+  112,
+  112
+ ],
+ "BedrollDouble_south": [
+  2675,
+  2,
+  112,
+  112
+ ],
+ "DoubleBed_east": [
+  2791,
+  2,
+  112,
+  112
+ ],
+ "DoubleBed_north": [
+  2907,
+  2,
+  112,
+  112
+ ],
+ "DoubleBed_south": [
+  3023,
+  2,
+  112,
+  112
+ ],
+ "HospitalBed_east": [
+  3139,
+  2,
+  112,
+  68
+ ],
+ "HospitalBed_north": [
+  3255,
+  2,
+  65,
+  112
+ ],
+ "HospitalBed_south": [
+  3324,
+  2,
+  65,
+  112
+ ],
+ "RoyalBed_east": [
+  3393,
+  2,
+  112,
+  112
+ ],
+ "RoyalBed_north": [
+  3509,
+  2,
+  112,
+  112
+ ],
+ "RoyalBed_south": [
+  3625,
+  2,
+  112,
+  112
+ ],
+ "Bookcase_Bookend_east": [
+  3741,
+  2,
+  62,
+  25
+ ],
+ "Bookcase_Bookend_north": [
+  3807,
+  2,
+  112,
+  21
+ ],
+ "Bookcase_east": [
+  3923,
+  2,
+  53,
+  112
+ ],
+ "Bookcase_north": [
+  3980,
+  2,
+  112,
+  67
+ ],
+ "Bookcase_south": [
+  2,
+  118,
+  112,
+  67
+ ],
+ "BookcaseSmall_Bookend_east": [
+  118,
+  118,
+  61,
+  24
+ ],
+ "BookcaseSmall_Bookend_north": [
+  183,
+  118,
+  61,
+  23
+ ],
+ "BookcaseSmall_east": [
+  248,
+  118,
+  65,
+  83
+ ],
+ "BookcaseSmall_north": [
+  317,
+  118,
+  66,
+  75
+ ],
+ "BookcaseSmall_south": [
+  387,
+  118,
+  66,
+  75
+ ],
+ "Column": [
+  457,
+  118,
+  36,
+  112
+ ],
+ "Couch_east": [
+  497,
+  118,
+  55,
+  112
+ ],
+ "Couch_north": [
+  556,
+  118,
+  112,
+  45
+ ],
+ "Couch_south": [
+  672,
+  118,
+  112,
+  61
+ ],
+ "DiningChair_east": [
+  788,
+  118,
+  52,
+  60
+ ],
+ "DiningChair_north": [
+  844,
+  118,
+  42,
+  49
+ ],
+ "DiningChair_south": [
+  890,
+  118,
+  42,
+  62
+ ],
+ "Dresser_east": [
+  936,
+  118,
+  56,
+  112
+ ],
+ "Dresser_north": [
+  996,
+  118,
+  112,
+  56
+ ],
+ "Dresser_south": [
+  1112,
+  118,
+  112,
+  56
+ ],
+ "EndTable_east": [
+  1228,
+  118,
+  34,
+  64
+ ],
+ "EndTable_north": [
+  1266,
+  118,
+  47,
+  61
+ ],
+ "EndTable_south": [
+  1317,
+  118,
+  47,
+  61
+ ],
+ "FloodLight": [
+  1368,
+  118,
+  106,
+  112
+ ],
+ "GrandStele": [
+  1478,
+  118,
+  112,
+  112
+ ],
+ "LampStanding": [
+  1594,
+  118,
+  34,
+  47
+ ],
+ "PenMarker": [
+  1632,
+  118,
+  48,
+  76
+ ],
+ "PlantPot": [
+  1684,
+  118,
+  38,
+  49
+ ],
+ "Shelf_east": [
+  1726,
+  118,
+  53,
+  112
+ ],
+ "Shelf_north": [
+  1783,
+  118,
+  112,
+  65
+ ],
+ "Shelf_south": [
+  1899,
+  118,
+  112,
+  65
+ ],
+ "ShelfSmall_east": [
+  2015,
+  118,
+  66,
+  79
+ ],
+ "ShelfSmall_north": [
+  2085,
+  118,
+  66,
+  75
+ ],
+ "ShelfSmall_south": [
+  2155,
+  118,
+  66,
+  75
+ ],
+ "LargeSteleA": [
+  2225,
+  118,
+  96,
+  112
+ ],
+ "LargeSteleB": [
+  2325,
+  118,
+  80,
+  112
+ ],
+ "LargeSteleC": [
+  2409,
+  118,
+  96,
+  112
+ ],
+ "LargeSteleD": [
+  2509,
+  118,
+  78,
+  112
+ ],
+ "LargeSteleE": [
+  2591,
+  118,
+  78,
+  112
+ ],
+ "LargeSteleF": [
+  2673,
+  118,
+  92,
+  112
+ ],
+ "Stool_east": [
+  2769,
+  118,
+  32,
+  55
+ ],
+ "Stool_north": [
+  2805,
+  118,
+  47,
+  46
+ ],
+ "Table1x2_east": [
+  2856,
+  118,
+  112,
+  69
+ ],
+ "Table1x2_north": [
+  2972,
+  118,
+  50,
+  112
+ ],
+ "Table2x2_north": [
+  3026,
+  118,
+  100,
+  112
+ ],
+ "Table2x4_east": [
+  3130,
+  118,
+  112,
+  63
+ ],
+ "Table2x4_north": [
+  3246,
+  118,
+  53,
+  112
+ ],
+ "Table3x3_north": [
+  3303,
+  118,
+  104,
+  112
+ ],
+ "WallLamp_east": [
+  3411,
+  118,
+  16,
+  37
+ ],
+ "WallLamp_north": [
+  3431,
+  118,
+  36,
+  17
+ ],
+ "WallLamp_south": [
+  3471,
+  118,
+  34,
+  8
+ ],
+ "BilliardsTable_east": [
+  3509,
+  118,
+  112,
+  85
+ ],
+ "BilliardsTable_north": [
+  3625,
+  118,
+  69,
+  112
+ ],
+ "ChessTable": [
+  3698,
+  118,
+  51,
+  64
+ ],
+ "FlatscreenTelevision_east": [
+  3753,
+  118,
+  40,
+  112
+ ],
+ "FlatscreenTelevision_north": [
+  3797,
+  118,
+  112,
+  57
+ ],
+ "FlatscreenTelevision_south": [
+  3913,
+  118,
+  112,
+  57
+ ],
+ "GameOfUr_east": [
+  4029,
+  118,
+  25,
+  62
+ ],
+ "GameOfUr_north": [
+  2,
+  234,
+  60,
+  29
+ ],
+ "GameOfUr_south": [
+  66,
+  234,
+  60,
+  29
+ ],
+ "GameOfUr_west": [
+  130,
+  234,
+  25,
+  62
+ ],
+ "HoopstoneRing": [
+  159,
+  234,
+  33,
+  64
+ ],
+ "HorseshoesPin": [
+  196,
+  234,
+  20,
+  41
+ ],
+ "MegascreenTelevision_east": [
+  220,
+  234,
+  12,
+  112
+ ],
+ "MegascreenTelevision_north": [
+  236,
+  234,
+  112,
+  37
+ ],
+ "MegascreenTelevision_south": [
+  352,
+  234,
+  112,
+  37
+ ],
+ "PokerTable": [
+  468,
+  234,
+  100,
+  112
+ ],
+ "Telescope": [
+  572,
+  234,
+  54,
+  63
+ ],
+ "TubeTelevision_east": [
+  630,
+  234,
+  47,
+  61
+ ],
+ "TubeTelevision_north": [
+  681,
+  234,
+  55,
+  58
+ ],
+ "TubeTelevision_south": [
+  740,
+  234,
+  55,
+  64
+ ],
+ "AncientTerminal_east": [
+  799,
+  234,
+  64,
+  64
+ ],
+ "AncientTerminal_north": [
+  867,
+  234,
+  64,
+  64
+ ],
+ "AncientTerminal_south": [
+  935,
+  234,
+  64,
+  64
+ ],
+ "AnimalBed": [
+  1003,
+  234,
+  111,
+  112
+ ],
+ "AnimalSleepBox": [
+  1118,
+  234,
+  58,
+  58
+ ],
+ "Campfire": [
+  1180,
+  234,
+  59,
+  40
+ ],
+ "CaravanHitchingPin": [
+  1243,
+  234,
+  34,
+  32
+ ],
+ "CaveExit": [
+  1281,
+  234,
+  112,
+  100
+ ],
+ "CaveExit_Rope": [
+  1397,
+  234,
+  11,
+  112
+ ],
+ "CommsConsole_east": [
+  1412,
+  234,
+  62,
+  112
+ ],
+ "CommsConsole_north": [
+  1478,
+  234,
+  112,
+  72
+ ],
+ "CommsConsole_south": [
+  1594,
+  234,
+  112,
+  101
+ ],
+ "CrashedShuttle": [
+  1710,
+  234,
+  112,
+  65
+ ],
+ "DropBeacon": [
+  1826,
+  234,
+  52,
+  60
+ ],
+ "EggBox": [
+  1882,
+  234,
+  58,
+  57
+ ],
+ "FirefoamPopper": [
+  1944,
+  234,
+  41,
+  56
+ ],
+ "GraveEmpty_east": [
+  1989,
+  234,
+  112,
+  59
+ ],
+ "GraveEmpty_north": [
+  2105,
+  234,
+  61,
+  112
+ ],
+ "GraveEmpty_south": [
+  2170,
+  234,
+  62,
+  112
+ ],
+ "GraveFull_east": [
+  2236,
+  234,
+  112,
+  63
+ ],
+ "GraveFull_north": [
+  2352,
+  234,
+  63,
+  112
+ ],
+ "GraveFull_south": [
+  2419,
+  234,
+  67,
+  112
+ ],
+ "GroundPenetratingScanner": [
+  2490,
+  234,
+  112,
+  109
+ ],
+ "LongRangeMineralScanner_north": [
+  2606,
+  234,
+  101,
+  112
+ ],
+ "LongRangeMineralScanner_south": [
+  2711,
+  234,
+  103,
+  112
+ ],
+ "LongRangeMineralScanner_west": [
+  2818,
+  234,
+  101,
+  112
+ ],
+ "MoisturePump": [
+  2923,
+  234,
+  64,
+  64
+ ],
+ "MultiAnalyzer": [
+  2991,
+  234,
+  100,
+  112
+ ],
+ "PassiveCooler": [
+  3095,
+  234,
+  64,
+  64
+ ],
+ "PodLauncher_east": [
+  3163,
+  234,
+  112,
+  69
+ ],
+ "PodLauncher_north": [
+  3279,
+  234,
+  66,
+  112
+ ],
+ "PodLauncher_south": [
+  3349,
+  234,
+  66,
+  112
+ ],
+ "PodLauncher_west": [
+  3419,
+  234,
+  112,
+  74
+ ],
+ "Sarcophagus_east": [
+  3535,
+  234,
+  112,
+  61
+ ],
+ "Sarcophagus_north": [
+  3651,
+  234,
+  55,
+  112
+ ],
+ "SarcophagusFull_east": [
+  3710,
+  234,
+  112,
+  83
+ ],
+ "SarcophagusFull_north": [
+  3826,
+  234,
+  83,
+  112
+ ],
+ "Shuttle": [
+  3913,
+  234,
+  112,
+  55
+ ],
+ "Cooler_east": [
+  4029,
+  234,
+  64,
+  64
+ ],
+ "Cooler_north": [
+  2,
+  350,
+  64,
+  64
+ ],
+ "Cooler_south": [
+  70,
+  350,
+  64,
+  64
+ ],
+ "Heater": [
+  138,
+  350,
+  33,
+  63
+ ],
+ "Vent_east": [
+  175,
+  350,
+  64,
+  64
+ ],
+ "Vent_north": [
+  243,
+  350,
+  64,
+  64
+ ],
+ "ToolCabinet_east": [
+  311,
+  350,
+  56,
+  112
+ ],
+ "ToolCabinet_north": [
+  371,
+  350,
+  112,
+  56
+ ],
+ "TorchLamp": [
+  487,
+  350,
+  15,
+  39
+ ],
+ "Urn": [
+  506,
+  350,
+  46,
+  64
+ ],
+ "VitalsMonitor_north": [
+  556,
+  350,
+  55,
+  64
+ ],
+ "VitalsMonitor_south": [
+  615,
+  350,
+  55,
+  64
+ ],
+ "VitalsMonitor_west": [
+  674,
+  350,
+  46,
+  64
+ ],
+ "WallTorch_east": [
+  724,
+  350,
+  17,
+  25
+ ],
+ "WallTorch_north": [
+  745,
+  350,
+  16,
+  26
+ ],
+ "WallTorch_south": [
+  765,
+  350,
+  16,
+  10
+ ],
+ "CocoonMegascarabA": [
+  785,
+  350,
+  59,
+  44
+ ],
+ "CocoonMegascarabB": [
+  848,
+  350,
+  59,
+  51
+ ],
+ "CocoonMegascarabC": [
+  911,
+  350,
+  60,
+  54
+ ],
+ "CocoonMegaspiderA": [
+  975,
+  350,
+  92,
+  88
+ ],
+ "CocoonMegaspiderB": [
+  1071,
+  350,
+  106,
+  97
+ ],
+ "CocoonMegaspiderC": [
+  1181,
+  350,
+  103,
+  94
+ ],
+ "CocoonSpelopedeA": [
+  1288,
+  350,
+  64,
+  61
+ ],
+ "CocoonSpelopedeB": [
+  1356,
+  350,
+  64,
+  64
+ ],
+ "CocoonSpelopedeC": [
+  1424,
+  350,
+  60,
+  60
+ ],
+ "CollapsedRocks": [
+  1488,
+  350,
+  84,
+  83
+ ],
+ "GlowPod": [
+  1576,
+  350,
+  35,
+  48
+ ],
+ "HiveA": [
+  1615,
+  350,
+  112,
+  108
+ ],
+ "HiveB": [
+  1731,
+  350,
+  109,
+  112
+ ],
+ "HiveC": [
+  1844,
+  350,
+  112,
+  102
+ ],
+ "SteamGeyser": [
+  1960,
+  350,
+  112,
+  112
+ ],
+ "OrnateDoor2x1_Mover": [
+  2076,
+  350,
+  64,
+  62
+ ],
+ "OrnateDoor2x1_Support_east": [
+  2144,
+  350,
+  15,
+  112
+ ],
+ "OrnateDoor2x1_Support_south": [
+  2163,
+  350,
+  112,
+  50
+ ],
+ "OrnateDoor2x1_Top_east": [
+  2279,
+  350,
+  24,
+  112
+ ],
+ "OrnateDoor2x1_Top_south": [
+  2307,
+  350,
+  112,
+  46
+ ],
+ "Battery_east": [
+  2423,
+  350,
+  112,
+  63
+ ],
+ "Battery_north": [
+  2539,
+  350,
+  52,
+  112
+ ],
+ "ChemfuelPoweredGenerator": [
+  2595,
+  350,
+  112,
+  112
+ ],
+ "GeothermalPlant": [
+  2711,
+  350,
+  112,
+  112
+ ],
+ "PowerSwitch": [
+  2827,
+  350,
+  64,
+  64
+ ],
+ "SolarCollector": [
+  2895,
+  350,
+  112,
+  112
+ ],
+ "WatermillGeneratorBlades": [
+  3011,
+  350,
+  112,
+  52
+ ],
+ "WatermillGeneratorBody_east": [
+  3127,
+  350,
+  112,
+  85
+ ],
+ "WatermillGeneratorBody_north": [
+  3243,
+  350,
+  94,
+  112
+ ],
+ "WatermillGeneratorBody_south": [
+  3341,
+  350,
+  94,
+  112
+ ],
+ "WindTurbineBlades": [
+  3439,
+  350,
+  110,
+  26
+ ],
+ "WindTurbineBody_east": [
+  3553,
+  350,
+  56,
+  112
+ ],
+ "WindTurbineBody_north": [
+  3613,
+  350,
+  112,
+  56
+ ],
+ "WindTurbineBody_south": [
+  3729,
+  350,
+  112,
+  56
+ ],
+ "WoodFiredGenerator": [
+  3845,
+  350,
+  112,
+  112
+ ],
+ "Crematorium_east": [
+  3961,
+  350,
+  73,
+  112
+ ],
+ "Crematorium_north": [
+  2,
+  466,
+  112,
+  74
+ ],
+ "Crematorium_south": [
+  118,
+  466,
+  112,
+  74
+ ],
+ "DeepDrill": [
+  234,
+  466,
+  46,
+  76
+ ],
+ "ElectricSmelter_east": [
+  284,
+  466,
+  36,
+  112
+ ],
+ "ElectricSmelter_north": [
+  324,
+  466,
+  112,
+  43
+ ],
+ "ElectricSmelter_south": [
+  440,
+  466,
+  112,
+  43
+ ],
+ "FabricationBench_east": [
+  556,
+  466,
+  44,
+  112
+ ],
+ "FabricationBench_north": [
+  604,
+  466,
+  112,
+  51
+ ],
+ "FabricationBench_south": [
+  720,
+  466,
+  112,
+  50
+ ],
+ "FermentingBarrel_east": [
+  836,
+  466,
+  64,
+  64
+ ],
+ "FermentingBarrel_north": [
+  904,
+  466,
+  64,
+  56
+ ],
+ "Hopper_east": [
+  972,
+  466,
+  64,
+  64
+ ],
+ "Hopper_north": [
+  1040,
+  466,
+  56,
+  64
+ ],
+ "Hopper_south": [
+  1100,
+  466,
+  64,
+  64
+ ],
+ "HydroponicsBasin_east": [
+  1168,
+  466,
+  112,
+  28
+ ],
+ "HydroponicsBasin_north": [
+  1284,
+  466,
+  28,
+  112
+ ],
+ "LampSun": [
+  1316,
+  466,
+  37,
+  50
+ ],
+ "NutrientDispenser_east": [
+  1357,
+  466,
+  112,
+  84
+ ],
+ "NutrientDispenser_north": [
+  1473,
+  466,
+  84,
+  112
+ ],
+ "NutrientDispenser_south": [
+  1561,
+  466,
+  84,
+  112
+ ],
+ "Refinery_east": [
+  1649,
+  466,
+  75,
+  112
+ ],
+ "Refinery_north": [
+  1728,
+  466,
+  112,
+  75
+ ],
+ "Refinery_south": [
+  1844,
+  466,
+  112,
+  75
+ ],
+ "ResearchBenchHiTech_east": [
+  1960,
+  466,
+  44,
+  112
+ ],
+ "ResearchBenchHiTech_north": [
+  2008,
+  466,
+  112,
+  48
+ ],
+ "ResearchBenchHiTech_south": [
+  2124,
+  466,
+  112,
+  48
+ ],
+ "ResearchBenchSimple_east": [
+  2240,
+  466,
+  71,
+  112
+ ],
+ "ResearchBenchSimple_north": [
+  2315,
+  466,
+  112,
+  85
+ ],
+ "ResearchBenchSimple_south": [
+  2431,
+  466,
+  112,
+  81
+ ],
+ "TableBrewery_east": [
+  2547,
+  466,
+  41,
+  112
+ ],
+ "TableBrewery_north": [
+  2592,
+  466,
+  112,
+  48
+ ],
+ "TableBrewery_south": [
+  2708,
+  466,
+  112,
+  48
+ ],
+ "TableButcher_east": [
+  2824,
+  466,
+  36,
+  112
+ ],
+ "TableButcher_north": [
+  2864,
+  466,
+  112,
+  43
+ ],
+ "TableButcher_south": [
+  2980,
+  466,
+  112,
+  43
+ ],
+ "TableDrugLab_east": [
+  3096,
+  466,
+  37,
+  112
+ ],
+ "TableDrugLab_north": [
+  3137,
+  466,
+  112,
+  50
+ ],
+ "TableDrugLab_south": [
+  3253,
+  466,
+  112,
+  54
+ ],
+ "TableMachining_east": [
+  3369,
+  466,
+  36,
+  112
+ ],
+ "TableMachining_north": [
+  3409,
+  466,
+  112,
+  43
+ ],
+ "TableMachining_south": [
+  3525,
+  466,
+  112,
+  43
+ ],
+ "TableSculpting_east": [
+  3641,
+  466,
+  41,
+  112
+ ],
+ "TableSculpting_north": [
+  3686,
+  466,
+  112,
+  48
+ ],
+ "TableSculpting_south": [
+  3802,
+  466,
+  112,
+  41
+ ],
+ "TableSmithingElectric_east": [
+  3918,
+  466,
+  37,
+  112
+ ],
+ "TableSmithingElectric_north": [
+  3959,
+  466,
+  112,
+  47
+ ],
+ "TableSmithingElectric_south": [
+  2,
+  582,
+  112,
+  40
+ ],
+ "TableSmithingFueled_east": [
+  118,
+  582,
+  38,
+  112
+ ],
+ "TableSmithingFueled_north": [
+  160,
+  582,
+  112,
+  45
+ ],
+ "TableSmithingFueled_south": [
+  276,
+  582,
+  112,
+  45
+ ],
+ "TableStonecutter_east": [
+  392,
+  582,
+  37,
+  112
+ ],
+ "TableStonecutter_north": [
+  433,
+  582,
+  112,
+  42
+ ],
+ "TableStonecutter_south": [
+  549,
+  582,
+  112,
+  46
+ ],
+ "TableStoveElectric_east": [
+  665,
+  582,
+  37,
+  112
+ ],
+ "TableStoveElectric_north": [
+  706,
+  582,
+  112,
+  45
+ ],
+ "TableStoveElectric_south": [
+  822,
+  582,
+  112,
+  45
+ ],
+ "TableStoveFueled_east": [
+  938,
+  582,
+  38,
+  112
+ ],
+ "TableStoveFueled_north": [
+  980,
+  582,
+  112,
+  45
+ ],
+ "TableStoveFueled_south": [
+  1096,
+  582,
+  112,
+  44
+ ],
+ "TableTailorElectric_east": [
+  1212,
+  582,
+  36,
+  112
+ ],
+ "TableTailorElectric_north": [
+  1252,
+  582,
+  112,
+  43
+ ],
+ "TableTailorElectric_south": [
+  1368,
+  582,
+  112,
+  47
+ ],
+ "TableTailorHand_east": [
+  1484,
+  582,
+  36,
+  112
+ ],
+ "TableTailorHand_north": [
+  1524,
+  582,
+  112,
+  43
+ ],
+ "TableTailorHand_south": [
+  1640,
+  582,
+  112,
+  43
+ ],
+ "AirConditioner": [
+  1756,
+  582,
+  64,
+  64
+ ],
+ "AncientATM": [
+  1824,
+  582,
+  48,
+  64
+ ],
+ "AncientBarrelA": [
+  1876,
+  582,
+  42,
+  62
+ ],
+ "AncientBarrelB": [
+  1922,
+  582,
+  42,
+  62
+ ],
+ "AncientBarrelC": [
+  1968,
+  582,
+  46,
+  64
+ ],
+ "AncientBarrelD": [
+  2018,
+  582,
+  42,
+  62
+ ],
+ "AncientBarrelE": [
+  2064,
+  582,
+  60,
+  58
+ ],
+ "AncientBasicRecharger_east": [
+  2128,
+  582,
+  42,
+  112
+ ],
+ "AncientBasicRecharger_north": [
+  2174,
+  582,
+  112,
+  43
+ ],
+ "AncientBasicRecharger_south": [
+  2290,
+  582,
+  112,
+  38
+ ],
+ "AncientBed_east": [
+  2406,
+  582,
+  112,
+  70
+ ],
+ "AncientBed_north": [
+  2522,
+  582,
+  58,
+  112
+ ],
+ "AncientBed_south": [
+  2584,
+  582,
+  58,
+  112
+ ],
+ "AncientBustedShipBeacon": [
+  2646,
+  582,
+  44,
+  44
+ ],
+ "AncientConcreteBarrierA": [
+  2694,
+  582,
+  64,
+  64
+ ],
+ "AncientConcreteBarrierB": [
+  2762,
+  582,
+  64,
+  64
+ ],
+ "AncientContainer_east": [
+  2830,
+  582,
+  112,
+  62
+ ],
+ "AncientContainer_south": [
+  2946,
+  582,
+  51,
+  112
+ ],
+ "CrateA": [
+  3001,
+  582,
+  64,
+  64
+ ],
+ "CrateB": [
+  3069,
+  582,
+  64,
+  63
+ ],
+ "CrateC": [
+  3137,
+  582,
+  64,
+  64
+ ],
+ "AncientCryptosleepPod_east": [
+  3205,
+  582,
+  112,
+  55
+ ],
+ "AncientCryptosleepPod_north": [
+  3321,
+  582,
+  57,
+  112
+ ],
+ "AncientCryptosleepPod_south": [
+  3382,
+  582,
+  57,
+  112
+ ],
+ "AncientDisplayBank_east": [
+  3443,
+  582,
+  34,
+  112
+ ],
+ "AncientDisplayBank_north": [
+  3481,
+  582,
+  112,
+  44
+ ],
+ "AncientDisplayBank_south": [
+  3597,
+  582,
+  112,
+  44
+ ],
+ "AncientDropshipEngine": [
+  3713,
+  582,
+  112,
+  75
+ ],
+ "AncientEquipmentBlocks_east": [
+  3829,
+  582,
+  56,
+  112
+ ],
+ "AncientEquipmentBlocks_north": [
+  3889,
+  582,
+  112,
+  56
+ ],
+ "AncientUnstableFuelNodeA": [
+  4005,
+  582,
+  55,
+  64
+ ],
+ "AncientUnstableFuelNodeB": [
+  2,
+  698,
+  55,
+  56
+ ],
+ "AncientUnstableFuelNodeC": [
+  61,
+  698,
+  55,
+  64
+ ],
+ "AncientGeneratorA": [
+  120,
+  698,
+  112,
+  112
+ ],
+ "AncientGeneratorB": [
+  236,
+  698,
+  109,
+  112
+ ],
+ "AncientHermeticCrate_east": [
+  349,
+  698,
+  112,
+  56
+ ],
+ "AncientHermeticCrate_north": [
+  465,
+  698,
+  57,
+  112
+ ],
+ "AncientHermeticCrate_south": [
+  526,
+  698,
+  56,
+  112
+ ],
+ "AncientHermeticCrateOpen_east": [
+  586,
+  698,
+  112,
+  56
+ ],
+ "AncientHermeticCrateOpen_north": [
+  702,
+  698,
+  57,
+  112
+ ],
+ "AncientHermeticCrateOpen_south": [
+  763,
+  698,
+  56,
+  112
+ ],
+ "AncientHydrant": [
+  823,
+  698,
+  40,
+  58
+ ],
+ "AncientLamp": [
+  867,
+  698,
+  36,
+  49
+ ],
+ "AncientLamppostA": [
+  907,
+  698,
+  51,
+  102
+ ],
+ "AncientLamppostB": [
+  962,
+  698,
+  51,
+  99
+ ],
+ "AncientLamppostC": [
+  1017,
+  698,
+  51,
+  90
+ ],
+ "AncientLargeMechGestator": [
+  1072,
+  698,
+  112,
+  87
+ ],
+ "AncientLargeMechGestator_east": [
+  1188,
+  698,
+  87,
+  112
+ ],
+ "AncientLargeMechGestator_north": [
+  1279,
+  698,
+  112,
+  89
+ ],
+ "AncientLargeMechGestator_south": [
+  1395,
+  698,
+  112,
+  87
+ ],
+ "AncientLockerBank_east": [
+  1511,
+  698,
+  25,
+  112
+ ],
+ "AncientLockerBank_north": [
+  1540,
+  698,
+  112,
+  44
+ ],
+ "AncientLockerBank_south": [
+  1656,
+  698,
+  112,
+  44
+ ],
+ "AncientMachine_east": [
+  1772,
+  698,
+  67,
+  112
+ ],
+ "AncientMachine_south": [
+  1843,
+  698,
+  112,
+  67
+ ],
+ "AncientMechDetritusA": [
+  1959,
+  698,
+  62,
+  54
+ ],
+ "AncientMechDetritusB": [
+  2025,
+  698,
+  62,
+  55
+ ],
+ "AncientMechDetritusC": [
+  2091,
+  698,
+  59,
+  56
+ ],
+ "AncientMechDetritusD": [
+  2154,
+  698,
+  63,
+  64
+ ],
+ "AncientMechDetritusE": [
+  2221,
+  698,
+  60,
+  39
+ ],
+ "AncientMechDetritusF": [
+  2285,
+  698,
+  60,
+  61
+ ],
+ "AncientMechDetritusG": [
+  2349,
+  698,
+  56,
+  59
+ ],
+ "AncientMechDetritusH": [
+  2409,
+  698,
+  62,
+  62
+ ],
+ "AncientMechDetritusI": [
+  2475,
+  698,
+  57,
+  58
+ ],
+ "AncientMechDetritusJ": [
+  2536,
+  698,
+  61,
+  60
+ ],
+ "AncientMechDetritusK": [
+  2601,
+  698,
+  62,
+  61
+ ],
+ "AncientMechDetritusL": [
+  2667,
+  698,
+  52,
+  58
+ ],
+ "AncientMechDetritusM": [
+  2723,
+  698,
+  51,
+  48
+ ],
+ "AncientMechDetritusN": [
+  2778,
+  698,
+  64,
+  63
+ ],
+ "AncientMechDetritusO": [
+  2846,
+  698,
+  64,
+  50
+ ],
+ "AncientMechDetritusP": [
+  2914,
+  698,
+  64,
+  62
+ ],
+ "AncientMechDetritusQ": [
+  2982,
+  698,
+  64,
+  48
+ ],
+ "AncientMechDetritusR": [
+  3050,
+  698,
+  59,
+  49
+ ],
+ "AncientMechDetritusS": [
+  3113,
+  698,
+  59,
+  56
+ ],
+ "AncientMechDetritusT": [
+  3176,
+  698,
+  64,
+  64
+ ],
+ "AncientMechGestator_east": [
+  3244,
+  698,
+  75,
+  112
+ ],
+ "AncientMechGestator_north": [
+  3323,
+  698,
+  112,
+  76
+ ],
+ "AncientMechGestator_south": [
+  3439,
+  698,
+  112,
+  79
+ ],
+ "AncientMegacannonBarrel_east": [
+  3555,
+  698,
+  112,
+  49
+ ],
+ "AncientMegacannonBarrel_north": [
+  3671,
+  698,
+  45,
+  112
+ ],
+ "AncientMegacannonBarrel_south": [
+  3720,
+  698,
+  50,
+  112
+ ],
+ "AncientMegacannonTripodA": [
+  3774,
+  698,
+  112,
+  112
+ ],
+ "AncientMegacannonTripodB": [
+  3890,
+  698,
+  112,
+  111
+ ],
+ "AncientMegacannonTripodC": [
+  2,
+  814,
+  111,
+  112
+ ],
+ "AncientMicrowave": [
+  117,
+  814,
+  60,
+  64
+ ],
+ "AncientMilitaryCrateA": [
+  181,
+  814,
+  52,
+  60
+ ],
+ "AncientMilitaryCrateB": [
+  237,
+  814,
+  62,
+  54
+ ],
+ "AncientMilitaryCrateC": [
+  303,
+  814,
+  63,
+  62
+ ],
+ "AncientMilitaryCrateD": [
+  370,
+  814,
+  62,
+  62
+ ],
+ "AncientMilitaryCrateE": [
+  436,
+  814,
+  112,
+  111
+ ],
+ "AncientMilitaryCrateF": [
+  552,
+  814,
+  112,
+  111
+ ],
+ "AncientMilitaryCrateG": [
+  668,
+  814,
+  112,
+  111
+ ],
+ "AncientOperatingTable_east": [
+  784,
+  814,
+  110,
+  64
+ ],
+ "AncientOperatingTable_north": [
+  898,
+  814,
+  58,
+  112
+ ],
+ "AncientOperatingTable_south": [
+  960,
+  814,
+  58,
+  112
+ ],
+ "AncientOven_east": [
+  1022,
+  814,
+  112,
+  112
+ ],
+ "AncientOven_north": [
+  1138,
+  814,
+  112,
+  112
+ ],
+ "AncientOven_south": [
+  1254,
+  814,
+  112,
+  112
+ ],
+ "AncientPipesA": [
+  1370,
+  814,
+  59,
+  63
+ ],
+ "AncientPipesB": [
+  1433,
+  814,
+  56,
+  62
+ ],
+ "AncientPipesC": [
+  1493,
+  814,
+  52,
+  62
+ ],
+ "AncientRazorWireA": [
+  1549,
+  814,
+  57,
+  61
+ ],
+ "AncientRazorWireB": [
+  1610,
+  814,
+  63,
+  62
+ ],
+ "AncientRazorWireC": [
+  1677,
+  814,
+  64,
+  59
+ ],
+ "AncientRazorWireD": [
+  1745,
+  814,
+  63,
+  48
+ ],
+ "AncientRazorWireE": [
+  1812,
+  814,
+  60,
+  46
+ ],
+ "AncientRustedDropship": [
+  1876,
+  814,
+  112,
+  90
+ ],
+ "AncientSecurityTurretA": [
+  1992,
+  814,
+  61,
+  63
+ ],
+ "AncientSecurityTurretB": [
+  2057,
+  814,
+  64,
+  54
+ ],
+ "AncientSecurityTurretC": [
+  2125,
+  814,
+  61,
+  62
+ ],
+ "AncientSecurityTurretD": [
+  2190,
+  814,
+  61,
+  59
+ ],
+ "AncientSpacerCrateA": [
+  2255,
+  814,
+  106,
+  112
+ ],
+ "AncientSpacerCrateB": [
+  2365,
+  814,
+  109,
+  112
+ ],
+ "AncientSpacerCrateC": [
+  2478,
+  814,
+  110,
+  112
+ ],
+ "AncientStandardRecharger_east": [
+  2592,
+  814,
+  87,
+  112
+ ],
+ "AncientStandardRecharger_north": [
+  2683,
+  814,
+  112,
+  85
+ ],
+ "AncientStandardRecharger_south": [
+  2799,
+  814,
+  112,
+  80
+ ],
+ "AncientStorageCylinder_east": [
+  2915,
+  814,
+  56,
+  112
+ ],
+ "AncientStorageCylinder_south": [
+  2975,
+  814,
+  112,
+  56
+ ],
+ "AncientSystemRack_east": [
+  3091,
+  814,
+  112,
+  37
+ ],
+ "AncientSystemRack_north": [
+  3207,
+  814,
+  37,
+  112
+ ],
+ "AncientTankTrapA": [
+  3248,
+  814,
+  106,
+  112
+ ],
+ "AncientTankTrapB": [
+  3358,
+  814,
+  112,
+  99
+ ],
+ "AncientTankTrapC": [
+  3474,
+  814,
+  111,
+  112
+ ],
+ "AncientToilet_east": [
+  3589,
+  814,
+  97,
+  112
+ ],
+ "AncientToilet_north": [
+  3690,
+  814,
+  83,
+  112
+ ],
+ "AncientToilet_south": [
+  3777,
+  814,
+  61,
+  112
+ ],
+ "AncientWarspiderRemains": [
+  3842,
+  814,
+  111,
+  112
+ ],
+ "AncientWarsprinterRemains": [
+  3957,
+  814,
+  112,
+  68
+ ],
+ "AncientWarwalkerClaw_east": [
+  2,
+  930,
+  112,
+  58
+ ],
+ "AncientWarwalkerClaw_south": [
+  118,
+  930,
+  59,
+  112
+ ],
+ "AncientWarwalkerFoot": [
+  181,
+  930,
+  110,
+  112
+ ],
+ "AncientWarwalkerLeg_east": [
+  295,
+  930,
+  112,
+  59
+ ],
+ "AncientWarwalkerLeg_south": [
+  411,
+  930,
+  56,
+  112
+ ],
+ "AncientWarwalkerShell": [
+  471,
+  930,
+  112,
+  66
+ ],
+ "AncientWarwalkerTorso_east": [
+  587,
+  930,
+  112,
+  74
+ ],
+ "AncientWarwalkerTorso_north": [
+  703,
+  930,
+  75,
+  112
+ ],
+ "AncientWarwalkerTorso_south": [
+  782,
+  930,
+  75,
+  112
+ ],
+ "AncientWashingMachine": [
+  861,
+  930,
+  55,
+  62
+ ],
+ "ConcreteBarrier": [
+  920,
+  930,
+  64,
+  64
+ ],
+ "CrateLarge": [
+  988,
+  930,
+  64,
+  64
+ ],
+ "CrateLong": [
+  1056,
+  930,
+  64,
+  50
+ ],
+ "CrateSmall": [
+  1124,
+  930,
+  40,
+  53
+ ],
+ "DestroyedMechDropBeaconA": [
+  1168,
+  930,
+  64,
+  64
+ ],
+ "DestroyedMechDropBeaconB": [
+  1236,
+  930,
+  64,
+  64
+ ],
+ "DestroyedMechDropBeaconC": [
+  1304,
+  930,
+  64,
+  64
+ ],
+ "Fridge": [
+  1372,
+  930,
+  54,
+  64
+ ],
+ "GiantWheelA": [
+  1430,
+  930,
+  103,
+  112
+ ],
+ "GiantWheelB": [
+  1537,
+  930,
+  108,
+  112
+ ],
+ "GiantWheelC": [
+  1649,
+  930,
+  103,
+  112
+ ],
+ "GiantWheelD": [
+  1756,
+  930,
+  107,
+  112
+ ],
+ "GiantWheelE": [
+  1867,
+  930,
+  104,
+  112
+ ],
+ "GiantWheelF": [
+  1975,
+  930,
+  102,
+  112
+ ],
+ "JetEngine": [
+  2081,
+  930,
+  112,
+  74
+ ],
+ "KitchenSink": [
+  2197,
+  930,
+  64,
+  64
+ ],
+ "LargeEngineBlock": [
+  2265,
+  930,
+  112,
+  58
+ ],
+ "PipelineSection": [
+  2381,
+  930,
+  112,
+  55
+ ],
+ "PodCar": [
+  2497,
+  930,
+  112,
+  70
+ ],
+ "Postbox": [
+  2613,
+  930,
+  52,
+  64
+ ],
+ "RuinedAPC": [
+  2669,
+  930,
+  112,
+  68
+ ],
+ "RuinedTank": [
+  2785,
+  930,
+  112,
+  67
+ ],
+ "RustedCarA_east": [
+  2901,
+  930,
+  112,
+  57
+ ],
+ "RustedCarA_north": [
+  3017,
+  930,
+  55,
+  112
+ ],
+ "RustedCarA_south": [
+  3076,
+  930,
+  57,
+  112
+ ],
+ "RustedCarB_east": [
+  3137,
+  930,
+  112,
+  56
+ ],
+ "RustedCarB_north": [
+  3253,
+  930,
+  56,
+  112
+ ],
+ "RustedCarB_south": [
+  3313,
+  930,
+  55,
+  112
+ ],
+ "RustedCarC_east": [
+  3372,
+  930,
+  112,
+  59
+ ],
+ "RustedCarC_north": [
+  3488,
+  930,
+  53,
+  112
+ ],
+ "RustedCarC_south": [
+  3545,
+  930,
+  55,
+  112
+ ],
+ "RustedCarD_east": [
+  3604,
+  930,
+  112,
+  55
+ ],
+ "RustedCarD_north": [
+  3720,
+  930,
+  52,
+  112
+ ],
+ "RustedCarD_south": [
+  3776,
+  930,
+  55,
+  112
+ ],
+ "RustedCarE_east": [
+  3835,
+  930,
+  112,
+  56
+ ],
+ "RustedCarE_north": [
+  3951,
+  930,
+  54,
+  112
+ ],
+ "RustedCarE_south": [
+  4009,
+  930,
+  55,
+  112
+ ],
+ "RustedEngineBlockA": [
+  2,
+  1046,
+  64,
+  64
+ ],
+ "RustedEngineBlockB": [
+  70,
+  1046,
+  59,
+  64
+ ],
+ "RustedEngineBlockC": [
+  133,
+  1046,
+  62,
+  59
+ ],
+ "RustedMilitaryJeep_east": [
+  199,
+  1046,
+  112,
+  63
+ ],
+ "RustedMilitaryJeep_north": [
+  315,
+  1046,
+  64,
+  112
+ ],
+ "RustedMilitaryJeep_south": [
+  383,
+  1046,
+  67,
+  112
+ ],
+ "RustedTruck_east": [
+  454,
+  1046,
+  112,
+  57
+ ],
+ "RustedTruck_north": [
+  570,
+  1046,
+  58,
+  112
+ ],
+ "RustedTruck_south": [
+  632,
+  1046,
+  54,
+  112
+ ],
+ "RustedWashingMachineA": [
+  690,
+  1046,
+  112,
+  112
+ ],
+ "RustedWashingMachineB": [
+  806,
+  1046,
+  112,
+  112
+ ],
+ "ShoppingCartA": [
+  922,
+  1046,
+  64,
+  44
+ ],
+ "ShoppingCartB": [
+  990,
+  1046,
+  60,
+  62
+ ],
+ "ShoppingCartC": [
+  1054,
+  1046,
+  64,
+  57
+ ],
+ "ShoppingCartD": [
+  1122,
+  1046,
+  64,
+  58
+ ],
+ "ShoppingCartE": [
+  1190,
+  1046,
+  64,
+  42
+ ],
+ "Stove_east": [
+  1258,
+  1046,
+  112,
+  112
+ ],
+ "Stove_north": [
+  1374,
+  1046,
+  112,
+  112
+ ],
+ "Stove_south": [
+  1490,
+  1046,
+  112,
+  112
+ ],
+ "VendingMachine": [
+  1606,
+  1046,
+  54,
+  64
+ ],
+ "WheelA": [
+  1664,
+  1046,
+  54,
+  59
+ ],
+ "WheelB": [
+  1722,
+  1046,
+  54,
+  60
+ ],
+ "WheelC": [
+  1780,
+  1046,
+  54,
+  59
+ ],
+ "WheelD": [
+  1838,
+  1046,
+  56,
+  59
+ ],
+ "WheelE": [
+  1898,
+  1046,
+  62,
+  64
+ ],
+ "WheelF": [
+  1964,
+  1046,
+  57,
+  61
+ ],
+ "IEDAntigrainWarhead": [
+  2025,
+  1046,
+  54,
+  36
+ ],
+ "IEDEMP": [
+  2083,
+  1046,
+  54,
+  30
+ ],
+ "IEDFirefoam": [
+  2141,
+  1046,
+  52,
+  25
+ ],
+ "IEDHighExplosive": [
+  2197,
+  1046,
+  54,
+  30
+ ],
+ "IEDIncendiary": [
+  2255,
+  1046,
+  52,
+  25
+ ],
+ "IEDSmoke": [
+  2311,
+  1046,
+  52,
+  31
+ ],
+ "TrapSpikeArmed": [
+  2367,
+  1046,
+  64,
+  64
+ ],
+ "TurretAutocannon_Top": [
+  2435,
+  1046,
+  112,
+  66
+ ],
+ "TurretHeavy_Base": [
+  2551,
+  1046,
+  112,
+  112
+ ],
+ "TurretMini_Base": [
+  2667,
+  1046,
+  75,
+  72
+ ],
+ "TurretMini_Top": [
+  2746,
+  1046,
+  53,
+  15
+ ],
+ "TurretMortar_Base": [
+  2803,
+  1046,
+  76,
+  79
+ ],
+ "TurretMortar_Top": [
+  2883,
+  1046,
+  50,
+  35
+ ],
+ "TurretRocketEmpty_Top": [
+  2937,
+  1046,
+  84,
+  112
+ ],
+ "TurretRocketFull_Top": [
+  3025,
+  1046,
+  96,
+  112
+ ],
+ "TurretSniper_Top": [
+  3125,
+  1046,
+  112,
+  30
+ ],
+ "InfiniteChemreactor": [
+  3241,
+  1046,
+  88,
+  112
+ ],
+ "PsychicEmanator": [
+  3333,
+  1046,
+  48,
+  81
+ ],
+ "VanometricPowerCell_east": [
+  3385,
+  1046,
+  112,
+  66
+ ],
+ "VanometricPowerCell_north": [
+  3501,
+  1046,
+  53,
+  112
+ ],
+ "Novel": [
+  3558,
+  1046,
+  36,
+  52
+ ],
+ "Novel_Open_east": [
+  3598,
+  1046,
+  57,
+  54
+ ],
+ "Novel_Open_north": [
+  3659,
+  1046,
+  56,
+  44
+ ],
+ "Novel_Open_south": [
+  3719,
+  1046,
+  55,
+  48
+ ],
+ "Novel_Vertical_east": [
+  3778,
+  1046,
+  23,
+  36
+ ],
+ "Novel_Vertical_north": [
+  3805,
+  1046,
+  16,
+  47
+ ],
+ "Novel_Vertical_south": [
+  3825,
+  1046,
+  10,
+  46
+ ],
+ "Schematic": [
+  3839,
+  1046,
+  38,
+  58
+ ],
+ "Schematic_Open_east": [
+  3881,
+  1046,
+  53,
+  61
+ ],
+ "Schematic_Open_north": [
+  3938,
+  1046,
+  60,
+  40
+ ],
+ "Schematic_Open_south": [
+  4002,
+  1046,
+  56,
+  43
+ ],
+ "Schematic_Vertical_east": [
+  4062,
+  1046,
+  29,
+  34
+ ],
+ "Schematic_Vertical_north": [
+  2,
+  1162,
+  16,
+  48
+ ],
+ "Schematic_Vertical_south": [
+  22,
+  1162,
+  16,
+  48
+ ],
+ "Textbook": [
+  42,
+  1162,
+  40,
+  56
+ ],
+ "Textbook_Open_east": [
+  86,
+  1162,
+  62,
+  58
+ ],
+ "Textbook_Open_north": [
+  152,
+  1162,
+  60,
+  43
+ ],
+ "Textbook_Open_south": [
+  216,
+  1162,
+  60,
+  48
+ ],
+ "Textbook_Vertical_east": [
+  280,
+  1162,
+  26,
+  34
+ ],
+ "Textbook_Vertical_north": [
+  310,
+  1162,
+  13,
+  46
+ ],
+ "Textbook_Vertical_south": [
+  327,
+  1162,
+  10,
+  46
+ ],
+ "MetalDebrisA": [
+  341,
+  1162,
+  64,
+  58
+ ],
+ "MetalDebrisB": [
+  409,
+  1162,
+  63,
+  56
+ ],
+ "MetalDebrisC": [
+  476,
+  1162,
+  52,
+  62
+ ],
+ "RockLowA": [
+  532,
+  1162,
+  59,
+  51
+ ],
+ "RockLowB": [
+  595,
+  1162,
+  60,
+  56
+ ],
+ "RockLowC": [
+  659,
+  1162,
+  53,
+  63
+ ],
+ "Ambrosia_a": [
+  716,
+  1162,
+  81,
+  75
+ ],
+ "Ambrosia_b": [
+  801,
+  1162,
+  112,
+  95
+ ],
+ "Beer_a": [
+  917,
+  1162,
+  14,
+  41
+ ],
+ "Beer_b": [
+  935,
+  1162,
+  50,
+  47
+ ],
+ "GoJuice_a": [
+  989,
+  1162,
+  16,
+  34
+ ],
+ "GoJuice_b": [
+  1009,
+  1162,
+  54,
+  46
+ ],
+ "Joint_a": [
+  1067,
+  1162,
+  43,
+  16
+ ],
+ "Joint_b": [
+  1114,
+  1162,
+  47,
+  30
+ ],
+ "Joint_c": [
+  1165,
+  1162,
+  53,
+  52
+ ],
+ "Luciferium_a": [
+  1222,
+  1162,
+  47,
+  30
+ ],
+ "Luciferium_b": [
+  1273,
+  1162,
+  52,
+  33
+ ],
+ "Penoxycyline_a": [
+  1329,
+  1162,
+  52,
+  33
+ ],
+ "Penoxycyline_b": [
+  1385,
+  1162,
+  52,
+  37
+ ],
+ "Tea_a": [
+  1441,
+  1162,
+  20,
+  28
+ ],
+ "Tea_b": [
+  1465,
+  1162,
+  38,
+  40
+ ],
+ "Tea_c": [
+  1507,
+  1162,
+  64,
+  48
+ ],
+ "WakeUp_a": [
+  1575,
+  1162,
+  47,
+  30
+ ],
+ "WakeUp_b": [
+  1626,
+  1162,
+  52,
+  33
+ ],
+ "Yayo_a": [
+  1682,
+  1162,
+  41,
+  23
+ ],
+ "Yayo_b": [
+  1727,
+  1162,
+  44,
+  36
+ ],
+ "Yayo_c": [
+  1775,
+  1162,
+  64,
+  51
+ ],
+ "Dye_a": [
+  1843,
+  1162,
+  40,
+  23
+ ],
+ "Dye_b": [
+  1887,
+  1162,
+  60,
+  34
+ ],
+ "Dye_c": [
+  1951,
+  1162,
+  64,
+  47
+ ],
+ "HealthItem": [
+  2019,
+  1162,
+  63,
+  41
+ ],
+ "Fine_a": [
+  2086,
+  1162,
+  112,
+  79
+ ],
+ "Fine_b": [
+  2202,
+  1162,
+  112,
+  91
+ ],
+ "Fine_c": [
+  2318,
+  1162,
+  112,
+  102
+ ],
+ "Fine_m_a": [
+  2434,
+  1162,
+  112,
+  79
+ ],
+ "Fine_m_b": [
+  2550,
+  1162,
+  112,
+  90
+ ],
+ "Fine_m_c": [
+  2666,
+  1162,
+  112,
+  102
+ ],
+ "Fine_v_a": [
+  2782,
+  1162,
+  112,
+  79
+ ],
+ "Fine_v_b": [
+  2898,
+  1162,
+  112,
+  91
+ ],
+ "Fine_v_c": [
+  3014,
+  1162,
+  112,
+  102
+ ],
+ "FineMeat_a": [
+  3130,
+  1162,
+  112,
+  112
+ ],
+ "FineMeat_b": [
+  3246,
+  1162,
+  112,
+  112
+ ],
+ "FineMeat_c": [
+  3362,
+  1162,
+  112,
+  112
+ ],
+ "FineVeg_a": [
+  3478,
+  1162,
+  112,
+  112
+ ],
+ "FineVeg_b": [
+  3594,
+  1162,
+  112,
+  112
+ ],
+ "FineVeg_c": [
+  3710,
+  1162,
+  112,
+  112
+ ],
+ "Lavish_a": [
+  3826,
+  1162,
+  112,
+  79
+ ],
+ "Lavish_b": [
+  3942,
+  1162,
+  112,
+  91
+ ],
+ "Lavish_c": [
+  2,
+  1278,
+  112,
+  102
+ ],
+ "Lavish_m_a": [
+  118,
+  1278,
+  112,
+  79
+ ],
+ "Lavish_m_b": [
+  234,
+  1278,
+  112,
+  91
+ ],
+ "Lavish_m_c": [
+  350,
+  1278,
+  112,
+  102
+ ],
+ "Lavish_v_a": [
+  466,
+  1278,
+  112,
+  79
+ ],
+ "Lavish_v_b": [
+  582,
+  1278,
+  112,
+  91
+ ],
+ "Lavish_v_c": [
+  698,
+  1278,
+  112,
+  102
+ ],
+ "LavishMeat_a": [
+  814,
+  1278,
+  112,
+  112
+ ],
+ "LavishMeat_b": [
+  930,
+  1278,
+  112,
+  112
+ ],
+ "LavishMeat_c": [
+  1046,
+  1278,
+  112,
+  112
+ ],
+ "LavishVeg_a": [
+  1162,
+  1278,
+  112,
+  112
+ ],
+ "LavishVeg_b": [
+  1278,
+  1278,
+  112,
+  112
+ ],
+ "LavishVeg_c": [
+  1394,
+  1278,
+  112,
+  112
+ ],
+ "NutrientPaste_a": [
+  1510,
+  1278,
+  112,
+  79
+ ],
+ "NutrientPaste_b": [
+  1626,
+  1278,
+  112,
+  91
+ ],
+ "NutrientPaste_c": [
+  1742,
+  1278,
+  112,
+  103
+ ],
+ "NutrientPaste_m_a": [
+  1858,
+  1278,
+  112,
+  79
+ ],
+ "NutrientPaste_m_b": [
+  1974,
+  1278,
+  112,
+  91
+ ],
+ "NutrientPaste_m_c": [
+  2090,
+  1278,
+  112,
+  103
+ ],
+ "NutrientPaste_v_a": [
+  2206,
+  1278,
+  112,
+  79
+ ],
+ "NutrientPaste_v_b": [
+  2322,
+  1278,
+  112,
+  91
+ ],
+ "NutrientPaste_v_c": [
+  2438,
+  1278,
+  112,
+  103
+ ],
+ "Simple_a": [
+  2554,
+  1278,
+  112,
+  80
+ ],
+ "Simple_b": [
+  2670,
+  1278,
+  112,
+  87
+ ],
+ "Simple_c": [
+  2786,
+  1278,
+  112,
+  104
+ ],
+ "Simple_m_a": [
+  2902,
+  1278,
+  56,
+  40
+ ],
+ "Simple_m_b": [
+  2962,
+  1278,
+  56,
+  46
+ ],
+ "Simple_m_c": [
+  3022,
+  1278,
+  56,
+  52
+ ],
+ "Simple_v_a": [
+  3082,
+  1278,
+  56,
+  40
+ ],
+ "Simple_v_b": [
+  3142,
+  1278,
+  56,
+  47
+ ],
+ "Simple_v_c": [
+  3202,
+  1278,
+  56,
+  52
+ ],
+ "SurvivalPack_a": [
+  3262,
+  1278,
+  112,
+  80
+ ],
+ "SurvivalPack_b": [
+  3378,
+  1278,
+  112,
+  89
+ ],
+ "SurvivalPack_c": [
+  3494,
+  1278,
+  112,
+  101
+ ],
+ "SurvivalPack_m_a": [
+  3610,
+  1278,
+  50,
+  34
+ ],
+ "SurvivalPack_m_b": [
+  3664,
+  1278,
+  53,
+  39
+ ],
+ "SurvivalPack_m_c": [
+  3721,
+  1278,
+  53,
+  46
+ ],
+ "SurvivalPack_v_a": [
+  3778,
+  1278,
+  50,
+  34
+ ],
+ "SurvivalPack_v_b": [
+  3832,
+  1278,
+  50,
+  39
+ ],
+ "SurvivalPack_v_c": [
+  3886,
+  1278,
+  50,
+  45
+ ],
+ "EggSmall_a": [
+  3940,
+  1278,
+  15,
+  17
+ ],
+ "EggSmall_b": [
+  3959,
+  1278,
+  40,
+  38
+ ],
+ "EggOval_a": [
+  4003,
+  1278,
+  16,
+  24
+ ],
+ "EggOval_b": [
+  4023,
+  1278,
+  49,
+  43
+ ],
+ "EggRound_a": [
+  4076,
+  1278,
+  16,
+  18
+ ],
+ "EggRound_b": [
+  2,
+  1394,
+  48,
+  42
+ ],
+ "InsectJelly_a": [
+  54,
+  1394,
+  28,
+  29
+ ],
+ "InsectJelly_b": [
+  86,
+  1394,
+  41,
+  44
+ ],
+ "InsectJelly_c": [
+  131,
+  1394,
+  64,
+  61
+ ],
+ "Chemfuel": [
+  199,
+  1394,
+  50,
+  62
+ ],
+ "Chocolate_a": [
+  253,
+  1394,
+  32,
+  22
+ ],
+ "Chocolate_b": [
+  289,
+  1394,
+  52,
+  33
+ ],
+ "Chocolate_c": [
+  345,
+  1394,
+  64,
+  55
+ ],
+ "Cloth_a": [
+  413,
+  1394,
+  39,
+  23
+ ],
+ "Cloth_b": [
+  456,
+  1394,
+  54,
+  49
+ ],
+ "Cloth_c": [
+  514,
+  1394,
+  64,
+  64
+ ],
+ "ComponentIndustrial": [
+  582,
+  1394,
+  63,
+  61
+ ],
+ "ComponentSpacer": [
+  649,
+  1394,
+  56,
+  58
+ ],
+ "Devilstrand_a": [
+  709,
+  1394,
+  34,
+  22
+ ],
+ "Devilstrand_b": [
+  747,
+  1394,
+  64,
+  57
+ ],
+ "Devilstrand_c": [
+  815,
+  1394,
+  64,
+  64
+ ],
+ "Gold_a": [
+  883,
+  1394,
+  29,
+  25
+ ],
+ "Gold_b": [
+  916,
+  1394,
+  49,
+  41
+ ],
+ "Gold_c": [
+  969,
+  1394,
+  62,
+  49
+ ],
+ "Hyperweave_a": [
+  1035,
+  1394,
+  34,
+  26
+ ],
+ "Hyperweave_b": [
+  1073,
+  1394,
+  50,
+  45
+ ],
+ "Hyperweave_c": [
+  1127,
+  1394,
+  63,
+  55
+ ],
+ "Jade_a": [
+  1194,
+  1394,
+  42,
+  30
+ ],
+ "Jade_b": [
+  1240,
+  1394,
+  54,
+  46
+ ],
+ "Jade_c": [
+  1298,
+  1394,
+  57,
+  59
+ ],
+ "Kibble": [
+  1359,
+  1394,
+  64,
+  46
+ ],
+ "Leather_a": [
+  1427,
+  1394,
+  35,
+  23
+ ],
+ "Leather_b": [
+  1466,
+  1394,
+  61,
+  59
+ ],
+ "Meat_Big_a": [
+  1531,
+  1394,
+  46,
+  25
+ ],
+ "Meat_Big_b": [
+  1581,
+  1394,
+  47,
+  45
+ ],
+ "Meat_Big_c": [
+  1632,
+  1394,
+  61,
+  57
+ ],
+ "Meat_Human_a": [
+  1697,
+  1394,
+  29,
+  27
+ ],
+ "Meat_Human_b": [
+  1730,
+  1394,
+  52,
+  41
+ ],
+ "Meat_Human_c": [
+  1786,
+  1394,
+  59,
+  52
+ ],
+ "Meat_Insect_a": [
+  1849,
+  1394,
+  26,
+  27
+ ],
+ "Meat_Insect_b": [
+  1879,
+  1394,
+  52,
+  39
+ ],
+ "Meat_Insect_c": [
+  1935,
+  1394,
+  64,
+  44
+ ],
+ "Meat_Small_a": [
+  2003,
+  1394,
+  35,
+  24
+ ],
+ "Meat_Small_b": [
+  2042,
+  1394,
+  57,
+  44
+ ],
+ "Meat_Small_c": [
+  2103,
+  1394,
+  64,
+  51
+ ],
+ "MedicineHerbal_a": [
+  2171,
+  1394,
+  64,
+  46
+ ],
+ "MedicineHerbal_b": [
+  2239,
+  1394,
+  64,
+  55
+ ],
+ "MedicineHerbal_c": [
+  2307,
+  1394,
+  64,
+  64
+ ],
+ "MedicineIndustrial_a": [
+  2375,
+  1394,
+  50,
+  40
+ ],
+ "MedicineIndustrial_b": [
+  2429,
+  1394,
+  50,
+  48
+ ],
+ "MedicineIndustrial_c": [
+  2483,
+  1394,
+  50,
+  58
+ ],
+ "MedicineUltratech_a": [
+  2537,
+  1394,
+  50,
+  40
+ ],
+ "MedicineUltratech_b": [
+  2591,
+  1394,
+  50,
+  49
+ ],
+ "MedicineUltratech_c": [
+  2645,
+  1394,
+  50,
+  58
+ ],
+ "Milk": [
+  2699,
+  1394,
+  49,
+  50
+ ],
+ "Neutroamine_a": [
+  2752,
+  1394,
+  25,
+  54
+ ],
+ "Neutroamine_b": [
+  2781,
+  1394,
+  44,
+  59
+ ],
+ "Neutroamine_c": [
+  2829,
+  1394,
+  62,
+  59
+ ],
+ "Pemmican_a": [
+  2895,
+  1394,
+  34,
+  26
+ ],
+ "Pemmican_b": [
+  2933,
+  1394,
+  51,
+  43
+ ],
+ "Pemmican_c": [
+  2988,
+  1394,
+  56,
+  58
+ ],
+ "AgaveFruit": [
+  3048,
+  1394,
+  56,
+  57
+ ],
+ "Berries": [
+  3108,
+  1394,
+  56,
+  40
+ ],
+ "Corn": [
+  3168,
+  1394,
+  56,
+  53
+ ],
+ "Hay_a": [
+  3228,
+  1394,
+  35,
+  48
+ ],
+ "Hay_b": [
+  3267,
+  1394,
+  57,
+  57
+ ],
+ "Hay_c": [
+  3328,
+  1394,
+  64,
+  63
+ ],
+ "Hops": [
+  3396,
+  1394,
+  56,
+  48
+ ],
+ "Potatoes": [
+  3456,
+  1394,
+  56,
+  48
+ ],
+ "PsychoidLeaves": [
+  3516,
+  1394,
+  61,
+  60
+ ],
+ "RawFungus": [
+  3581,
+  1394,
+  59,
+  51
+ ],
+ "Rice": [
+  3644,
+  1394,
+  56,
+  47
+ ],
+ "SmokeleafLeaves": [
+  3704,
+  1394,
+  59,
+  64
+ ],
+ "Plasteel_a": [
+  3767,
+  1394,
+  24,
+  39
+ ],
+ "Plasteel_b": [
+  3795,
+  1394,
+  45,
+  53
+ ],
+ "Plasteel_c": [
+  3844,
+  1394,
+  59,
+  58
+ ],
+ "ReinforcedBarrel": [
+  3907,
+  1394,
+  53,
+  52
+ ],
+ "Shell_Antigrain_a": [
+  3964,
+  1394,
+  44,
+  46
+ ],
+ "Shell_Antigrain_b": [
+  4012,
+  1394,
+  50,
+  57
+ ],
+ "Shell_Antigrain_c": [
+  2,
+  1462,
+  62,
+  62
+ ],
+ "Shell_EMP_a": [
+  68,
+  1462,
+  44,
+  47
+ ],
+ "Shell_EMP_b": [
+  116,
+  1462,
+  50,
+  59
+ ],
+ "Shell_EMP_c": [
+  170,
+  1462,
+  62,
+  63
+ ],
+ "Shell_Firefoam_a": [
+  236,
+  1462,
+  42,
+  43
+ ],
+ "Shell_Firefoam_b": [
+  282,
+  1462,
+  46,
+  56
+ ],
+ "Shell_Firefoam_c": [
+  332,
+  1462,
+  59,
+  60
+ ],
+ "Shell_HighExplosive_a": [
+  395,
+  1462,
+  44,
+  46
+ ],
+ "Shell_HighExplosive_b": [
+  443,
+  1462,
+  50,
+  57
+ ],
+ "Shell_HighExplosive_c": [
+  497,
+  1462,
+  62,
+  62
+ ],
+ "Shell_Incendiary_a": [
+  563,
+  1462,
+  41,
+  40
+ ],
+ "Shell_Incendiary_b": [
+  608,
+  1462,
+  44,
+  52
+ ],
+ "Shell_Incendiary_c": [
+  656,
+  1462,
+  58,
+  56
+ ],
+ "Shell_Smoke_a": [
+  718,
+  1462,
+  41,
+  40
+ ],
+ "Shell_Smoke_b": [
+  763,
+  1462,
+  44,
+  52
+ ],
+ "Shell_Smoke_c": [
+  811,
+  1462,
+  58,
+  56
+ ],
+ "Silver_a": [
+  873,
+  1462,
+  20,
+  16
+ ],
+ "Silver_b": [
+  897,
+  1462,
+  48,
+  29
+ ],
+ "Silver_c": [
+  949,
+  1462,
+  63,
+  38
+ ],
+ "Steel_a": [
+  1016,
+  1462,
+  36,
+  32
+ ],
+ "Steel_b": [
+  1056,
+  1462,
+  57,
+  43
+ ],
+ "Steel_c": [
+  1117,
+  1462,
+  60,
+  59
+ ],
+ "StoneBlocks_a": [
+  1181,
+  1462,
+  40,
+  34
+ ],
+ "StoneBlocks_b": [
+  1225,
+  1462,
+  63,
+  39
+ ],
+ "StoneBlocks_c": [
+  1292,
+  1462,
+  61,
+  48
+ ],
+ "Synthread_a": [
+  1357,
+  1462,
+  34,
+  29
+ ],
+ "Synthread_b": [
+  1395,
+  1462,
+  58,
+  42
+ ],
+ "Synthread_c": [
+  1457,
+  1462,
+  64,
+  64
+ ],
+ "Uranium_a": [
+  1525,
+  1462,
+  28,
+  25
+ ],
+ "Uranium_b": [
+  1557,
+  1462,
+  44,
+  42
+ ],
+ "Uranium_c": [
+  1605,
+  1462,
+  51,
+  56
+ ],
+ "WoodLog_a": [
+  1660,
+  1462,
+  36,
+  36
+ ],
+ "WoodLog_b": [
+  1700,
+  1462,
+  64,
+  49
+ ],
+ "WoodLog_c": [
+  1768,
+  1462,
+  64,
+  62
+ ],
+ "Wool": [
+  1836,
+  1462,
+  60,
+  50
+ ],
+ "Wort": [
+  1900,
+  1462,
+  49,
+  50
+ ],
+ "AgariluxA": [
+  1953,
+  1462,
+  112,
+  109
+ ],
+ "AgariluxB": [
+  2069,
+  1462,
+  112,
+  111
+ ],
+ "AgaveA": [
+  2185,
+  1462,
+  64,
+  64
+ ],
+ "AgaveB": [
+  2253,
+  1462,
+  60,
+  64
+ ],
+ "AlocasiaA": [
+  2317,
+  1462,
+  112,
+  99
+ ],
+ "AlocasiaB": [
+  2433,
+  1462,
+  112,
+  92
+ ],
+ "Alocasia_Leafless": [
+  2549,
+  1462,
+  112,
+  100
+ ],
+ "Ambrosia": [
+  2665,
+  1462,
+  112,
+  75
+ ],
+ "Ambrosia_Leafless": [
+  2781,
+  1462,
+  112,
+  84
+ ],
+ "AstragalusA": [
+  2897,
+  1462,
+  45,
+  34
+ ],
+ "AstragalusB": [
+  2946,
+  1462,
+  28,
+  49
+ ],
+ "AstragalusC": [
+  2978,
+  1462,
+  28,
+  32
+ ],
+ "BerryBushA": [
+  3010,
+  1462,
+  112,
+  86
+ ],
+ "BerryBushImmatureA": [
+  3126,
+  1462,
+  112,
+  96
+ ],
+ "BerryBushLeaflessA": [
+  3242,
+  1462,
+  112,
+  96
+ ],
+ "SnowyBerryBush": [
+  3358,
+  1462,
+  56,
+  32
+ ],
+ "Blight": [
+  3418,
+  1462,
+  57,
+  57
+ ],
+ "BramblesA": [
+  3479,
+  1462,
+  98,
+  83
+ ],
+ "BramblesB": [
+  3581,
+  1462,
+  108,
+  92
+ ],
+ "Brambles_LeaflessA": [
+  3693,
+  1462,
+  98,
+  83
+ ],
+ "Brambles_LeaflessB": [
+  3795,
+  1462,
+  106,
+  90
+ ],
+ "SnowyBrambles_LeaflessA": [
+  3905,
+  1462,
+  112,
+  69
+ ],
+ "SnowyBrambles_LeaflessB": [
+  2,
+  1577,
+  107,
+  69
+ ],
+ "BryoluxA": [
+  113,
+  1577,
+  82,
+  69
+ ],
+ "BryoluxB": [
+  199,
+  1577,
+  72,
+  85
+ ],
+ "BryoluxC": [
+  275,
+  1577,
+  83,
+  74
+ ],
+ "BurnedTreeA": [
+  362,
+  1577,
+  32,
+  51
+ ],
+ "BurnedTreeB": [
+  398,
+  1577,
+  33,
+  96
+ ],
+ "BushA": [
+  435,
+  1577,
+  64,
+  53
+ ],
+ "BushB": [
+  503,
+  1577,
+  64,
+  56
+ ],
+ "Bush_LeaflessA": [
+  571,
+  1577,
+  64,
+  56
+ ],
+ "Bush_LeaflessB": [
+  639,
+  1577,
+  64,
+  56
+ ],
+ "SnowyBush_LeaflessA": [
+  707,
+  1577,
+  64,
+  40
+ ],
+ "SnowyBush_LeaflessB": [
+  775,
+  1577,
+  62,
+  37
+ ],
+ "ChokevineA": [
+  841,
+  1577,
+  100,
+  90
+ ],
+ "ChokevineB": [
+  945,
+  1577,
+  100,
+  87
+ ],
+ "Chokevine_LeaflessA": [
+  1049,
+  1577,
+  100,
+  87
+ ],
+ "CliviaA": [
+  1153,
+  1577,
+  112,
+  99
+ ],
+ "CliviaB": [
+  1269,
+  1577,
+  112,
+  102
+ ],
+ "CornPlantA": [
+  1385,
+  1577,
+  37,
+  64
+ ],
+ "CornPlantB": [
+  1426,
+  1577,
+  36,
+  64
+ ],
+ "CottonPlantA": [
+  1466,
+  1577,
+  56,
+  64
+ ],
+ "CottonPlantB": [
+  1526,
+  1577,
+  58,
+  61
+ ],
+ "CottonPlant": [
+  1588,
+  1577,
+  53,
+  64
+ ],
+ "Dandelion": [
+  1645,
+  1577,
+  23,
+  29
+ ],
+ "DandelionB": [
+  1672,
+  1577,
+  15,
+  28
+ ],
+ "DandelionC": [
+  1691,
+  1577,
+  16,
+  28
+ ],
+ "DaylilyA": [
+  1711,
+  1577,
+  64,
+  64
+ ],
+ "DaylilyB": [
+  1779,
+  1577,
+  64,
+  64
+ ],
+ "DevilstrandA": [
+  1847,
+  1577,
+  61,
+  58
+ ],
+ "DevilstrandB": [
+  1912,
+  1577,
+  62,
+  62
+ ],
+ "DevilstrandImmature": [
+  1978,
+  1577,
+  33,
+  46
+ ],
+ "GlowstoolA": [
+  2015,
+  1577,
+  45,
+  51
+ ],
+ "GlowstoolB": [
+  2064,
+  1577,
+  43,
+  49
+ ],
+ "GrassA": [
+  2111,
+  1577,
+  58,
+  64
+ ],
+ "GrassB": [
+  2173,
+  1577,
+  54,
+  64
+ ],
+ "Grass_AnimaA": [
+  2231,
+  1577,
+  56,
+  60
+ ],
+ "Grass_AnimaB": [
+  2291,
+  1577,
+  55,
+  54
+ ],
+ "Grass_AnimaC": [
+  2350,
+  1577,
+  58,
+  54
+ ],
+ "GrassA_Leafless": [
+  2412,
+  1577,
+  53,
+  50
+ ],
+ "HaygrassA": [
+  2469,
+  1577,
+  64,
+  64
+ ],
+ "HaygrassImmature": [
+  2537,
+  1577,
+  52,
+  52
+ ],
+ "HealrootA": [
+  2593,
+  1577,
+  64,
+  61
+ ],
+ "HealrootImmature": [
+  2661,
+  1577,
+  26,
+  45
+ ],
+ "HopsPlantA": [
+  2691,
+  1577,
+  60,
+  64
+ ],
+ "MossA": [
+  2755,
+  1577,
+  62,
+  41
+ ],
+ "MossB": [
+  2821,
+  1577,
+  45,
+  40
+ ],
+ "Moss_LeaflessA": [
+  2870,
+  1577,
+  61,
+  41
+ ],
+ "Moss_LeaflessB": [
+  2935,
+  1577,
+  45,
+  37
+ ],
+ "PincushionCactus": [
+  2984,
+  1577,
+  60,
+  48
+ ],
+ "Plant_Sowing": [
+  3048,
+  1577,
+  39,
+  40
+ ],
+ "PotatoPlant": [
+  3091,
+  1577,
+  64,
+  64
+ ],
+ "PotatoPlantImmature": [
+  3159,
+  1577,
+  64,
+  64
+ ],
+ "PsychoidPlantA": [
+  3227,
+  1577,
+  64,
+  61
+ ],
+ "PsychoidPlantImmature": [
+  3295,
+  1577,
+  48,
+  48
+ ],
+ "RafflesiaA": [
+  3347,
+  1577,
+  112,
+  112
+ ],
+ "RicePlantA": [
+  3463,
+  1577,
+  64,
+  64
+ ],
+ "RicePlantImmature": [
+  3531,
+  1577,
+  48,
+  36
+ ],
+ "RoseA": [
+  3583,
+  1577,
+  59,
+  64
+ ],
+ "SaguaroCactus": [
+  3646,
+  1577,
+  48,
+  64
+ ],
+ "SaguaroCactus_Leafless": [
+  3698,
+  1577,
+  48,
+  64
+ ],
+ "SnowySaguaroCactus": [
+  3750,
+  1577,
+  56,
+  37
+ ],
+ "Seed_Default": [
+  3810,
+  1577,
+  8,
+  8
+ ],
+ "ShrubLowA": [
+  3822,
+  1577,
+  64,
+  60
+ ],
+ "ShrubLowB": [
+  3890,
+  1577,
+  62,
+  64
+ ],
+ "SmokeleafPlantA": [
+  3956,
+  1577,
+  64,
+  64
+ ],
+ "StrawberryPlant": [
+  4024,
+  1577,
+  64,
+  58
+ ],
+ "StumpChoppedA": [
+  2,
+  1693,
+  40,
+  28
+ ],
+ "StumpChoppedB": [
+  46,
+  1693,
+  29,
+  21
+ ],
+ "StumpSmashedA": [
+  79,
+  1693,
+  38,
+  52
+ ],
+ "StumpSmashedB": [
+  121,
+  1693,
+  36,
+  62
+ ],
+ "TimbershroomA": [
+  161,
+  1693,
+  94,
+  112
+ ],
+ "TimbershroomB": [
+  259,
+  1693,
+  92,
+  112
+ ],
+ "TimbershroomC": [
+  355,
+  1693,
+  95,
+  112
+ ],
+ "TinctoriaA": [
+  454,
+  1693,
+  60,
+  62
+ ],
+ "TinctoriaB": [
+  518,
+  1693,
+  60,
+  62
+ ],
+ "TinctoriaC": [
+  582,
+  1693,
+  55,
+  62
+ ],
+ "TinctoriaD": [
+  641,
+  1693,
+  51,
+  58
+ ],
+ "TreeBambooA": [
+  696,
+  1693,
+  107,
+  112
+ ],
+ "TreeBamboo_Leafless": [
+  807,
+  1693,
+  75,
+  112
+ ],
+ "SnowyTreeBamboo_Leafless": [
+  886,
+  1693,
+  90,
+  46
+ ],
+ "TreeBirchA": [
+  980,
+  1693,
+  88,
+  112
+ ],
+ "TreeBirchImmature": [
+  1072,
+  1693,
+  41,
+  61
+ ],
+ "TreeBirchA_Leafless": [
+  1117,
+  1693,
+  47,
+  107
+ ],
+ "TreeBirchLeaflessImmature": [
+  1168,
+  1693,
+  27,
+  50
+ ],
+ "SnowyTreeBirchA_Leafless": [
+  1199,
+  1693,
+  44,
+  51
+ ],
+ "SnowyTreeBirchLeaflessImmature": [
+  1247,
+  1693,
+  26,
+  26
+ ],
+ "TreeCecropiaA": [
+  1277,
+  1693,
+  112,
+  110
+ ],
+ "TreeCecropiaImmature": [
+  1393,
+  1693,
+  57,
+  52
+ ],
+ "TreeCecropiaA_Leafless": [
+  1454,
+  1693,
+  97,
+  112
+ ],
+ "TreeCecropiaLeaflessImmature": [
+  1555,
+  1693,
+  49,
+  48
+ ],
+ "SnowyTreeCecropiaA_Leafless": [
+  1608,
+  1693,
+  98,
+  52
+ ],
+ "SnowyTreeCecropiaLeaflessImmature": [
+  1710,
+  1693,
+  52,
+  22
+ ],
+ "TreeCocoaA": [
+  1766,
+  1693,
+  112,
+  112
+ ],
+ "TreeCocoaImmature": [
+  1882,
+  1693,
+  43,
+  51
+ ],
+ "SnowyTreeCocoaImmature": [
+  1929,
+  1693,
+  53,
+  24
+ ],
+ "SnowyTreeCocoaA": [
+  1986,
+  1693,
+  112,
+  60
+ ],
+ "TreeCypressA": [
+  2102,
+  1693,
+  88,
+  112
+ ],
+ "TreeCypressB": [
+  2194,
+  1693,
+  82,
+  112
+ ],
+ "TreeCypressImmature": [
+  2280,
+  1693,
+  39,
+  58
+ ],
+ "TreeCypress_LeaflessA": [
+  2323,
+  1693,
+  67,
+  112
+ ],
+ "TreeCypressLeaflessImmature": [
+  2394,
+  1693,
+  28,
+  48
+ ],
+ "SnowyTreeCypress_LeaflessA": [
+  2426,
+  1693,
+  68,
+  56
+ ],
+ "SnowyTreeCypressLeaflessImmature": [
+  2498,
+  1693,
+  33,
+  24
+ ],
+ "TreeDragoA": [
+  2535,
+  1693,
+  112,
+  95
+ ],
+ "TreeDragoImmature": [
+  2651,
+  1693,
+  50,
+  49
+ ],
+ "TreeMapleA": [
+  2705,
+  1693,
+  92,
+  112
+ ],
+ "TreeMapleB": [
+  2801,
+  1693,
+  91,
+  112
+ ],
+ "TreeMapleImmature": [
+  2896,
+  1693,
+  34,
+  55
+ ],
+ "TreeMaple_LeaflessA": [
+  2934,
+  1693,
+  89,
+  108
+ ],
+ "TreeMapleLeaflessImmature": [
+  3027,
+  1693,
+  27,
+  52
+ ],
+ "SnowyTreeMaple_LeaflessA": [
+  3058,
+  1693,
+  86,
+  85
+ ],
+ "SnowyTreeMapleLeaflessImmature": [
+  3148,
+  1693,
+  32,
+  34
+ ],
+ "TreeOakA": [
+  3184,
+  1693,
+  99,
+  112
+ ],
+ "TreeOakB": [
+  3287,
+  1693,
+  111,
+  112
+ ],
+ "TreeOakImmature": [
+  3402,
+  1693,
+  51,
+  59
+ ],
+ "TreeOak_LeaflessA": [
+  3457,
+  1693,
+  97,
+  100
+ ],
+ "TreeOak_LeaflessB": [
+  3558,
+  1693,
+  109,
+  112
+ ],
+ "TreeOakLeaflessImmature": [
+  3671,
+  1693,
+  33,
+  48
+ ],
+ "SnowyTreeOak_LeaflessA": [
+  3708,
+  1693,
+  92,
+  45
+ ],
+ "SnowyTreeOak_LeaflessB": [
+  3804,
+  1693,
+  112,
+  51
+ ],
+ "SnowyTreeOakLeaflessImmature": [
+  3920,
+  1693,
+  34,
+  30
+ ],
+ "TreePalmA": [
+  3958,
+  1693,
+  112,
+  109
+ ],
+ "TreePalmImmature": [
+  2,
+  1809,
+  50,
+  62
+ ],
+ "TreePineA": [
+  56,
+  1809,
+  71,
+  112
+ ],
+ "TreePineImmature": [
+  131,
+  1809,
+  40,
+  61
+ ],
+ "SnowyTreePineImmature": [
+  175,
+  1809,
+  41,
+  44
+ ],
+ "SnowyTreePineA": [
+  220,
+  1809,
+  69,
+  97
+ ],
+ "TreePoplarA": [
+  293,
+  1809,
+  60,
+  112
+ ],
+ "TreePoplarImmature": [
+  357,
+  1809,
+  30,
+  64
+ ],
+ "TreePoplar_LeaflessA": [
+  391,
+  1809,
+  47,
+  112
+ ],
+ "TreePoplarLeaflessImmature": [
+  442,
+  1809,
+  14,
+  40
+ ],
+ "SnowyTreePoplar_LeaflessA": [
+  460,
+  1809,
+  50,
+  85
+ ],
+ "SnowyTreePoplarLeaflessImmature": [
+  514,
+  1809,
+  20,
+  22
+ ],
+ "TreeTeakA": [
+  538,
+  1809,
+  101,
+  112
+ ],
+ "TreeTeakB": [
+  643,
+  1809,
+  104,
+  112
+ ],
+ "TreeTeakImmature": [
+  751,
+  1809,
+  49,
+  62
+ ],
+ "TreeWillowA": [
+  804,
+  1809,
+  112,
+  109
+ ],
+ "TreeWillowB": [
+  920,
+  1809,
+  112,
+  105
+ ],
+ "TreeWillowImmature": [
+  1036,
+  1809,
+  42,
+  66
+ ],
+ "TreeWillow_LeaflessA": [
+  1082,
+  1809,
+  109,
+  112
+ ],
+ "TreeWillow_LeaflessB": [
+  1195,
+  1809,
+  112,
+  108
+ ],
+ "TreeWillowLeaflessImmature": [
+  1311,
+  1809,
+  40,
+  65
+ ],
+ "SnowyTreeWillow_LeaflessA": [
+  1355,
+  1809,
+  92,
+  69
+ ],
+ "SnowyTreeWillow_LeaflessB": [
+  1451,
+  1809,
+  108,
+  49
+ ],
+ "SnowyTreeWillowLeaflessImmature": [
+  1563,
+  1809,
+  44,
+  34
+ ]
+}
