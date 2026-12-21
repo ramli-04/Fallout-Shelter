@@ -24,7 +24,6 @@
       "license": "CC0-1.0",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "license_evidence_url": "https://quaternius.itch.io/universal-animation-library",
-      "license_file": "res://assets/licenses/quaternius/universal_animation_library/LICENSE.txt",
       "author": "Quaternius (Gonzalo Furnier credited for animation assistance)",
       "attribution_required": false,
       "commercial_use": true,
@@ -103,7 +102,6 @@
       "license_scope_note": "The package archive and current package page say CC0; the separate current QAL page says raw asset redistribution is restricted. Scope is unresolved for keeping the GLB in ESSAIM source. Per project policy, do not bundle until the publisher clarifies.",
       "license_conflict_url": "https://quaternius.github.io/license.html",
       "status": "NOT_IMPORTED_LICENSE_REVIEW_HOLD",
-      "archive_license_file": "res://assets/licenses/quaternius/universal_animation_library/LICENSE.txt",
       "audit_note": "The file was temporarily imported to inspect the Godot rig/clip count, then removed from assets after the conflicting official terms were found. The original publisher archive remains in ignored .tools/asset-discovery/downloads/ and is not part of the project."
     }
   ]

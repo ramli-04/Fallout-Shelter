@@ -1,4 +1,5 @@
 extends RefCounted
+const Escort = preload("res://scripts/child_escort.gd")
 ## Agreements and observed/communicated positions drive behavior; Director metrics may inspect truth.
 var _social_ref: WeakRef
 var social: RefCounted:
@@ -64,7 +65,7 @@ func receive(a: Dictionary, sender: Dictionary, body: Dictionary, direct: bool=f
 	if a.age>=18 and a.get("riding","")!="" and a.riding!=plan.get("vehicle",""): accepted=false
 	if not a.beliefs.has(plan.destination) or a.beliefs[plan.destination].get("unavailable",false): accepted=false
 	# Children can follow a guardian's reported shelter without gaining its hidden state.
-	if a.age<18: accepted=true
+	if a.age<18: accepted=Escort.rank(a,sender)>=0
 	a.family_disagreement=not accepted
 	if accepted:
 		a.travel_group=a.family_id; a.group_leader=sender.id; a.group_destination=plan.destination
@@ -119,6 +120,7 @@ func move_member(a: Dictionary, seconds: float) -> bool:
 	if a.get("pickup_walk",false): return pickup_walk(a,seconds)
 	if a.get("travel_group","")=="" or not groups.has(a.travel_group): return false
 	var group: Dictionary=groups[a.travel_group]
+	if a.age<18 and Escort.rank(a,social.by_id.get(group.leader_id,{}))<0: return false
 	if a.age<18 and a.get("supervisor","") in social.school.staff:
 		var guardian: Dictionary=social.by_id[group.leader_id]
 		if not social.daily.interiors.can_see(a,guardian): return false
@@ -129,6 +131,7 @@ func move_member(a: Dictionary, seconds: float) -> bool:
 		var visible_car: bool=a.get("indoor_id","")=="" and a.position.distance_to(car.position)<=social.manager.living.observation_radius and social.daily.interiors.corridor_clear(a.position,car.position,-1)
 		if visible_car and car.status in ["ACCIDENT","REMOVED","DESTROYED"]:
 			a.boarding_vehicle=""; a.group_on_foot=true; return false
+		if a.age<18 and Escort.rank(a,social.by_id.get(car.driver,{}))<0: return false
 		if a.id==car.driver: return false
 		if a.get("indoor_id","")!="": social.daily.interiors.exit_building(a,seconds); return true
 		var meeting: Vector2=a.family_meeting
@@ -180,7 +183,7 @@ func pickup_walk(a: Dictionary, seconds: float) -> bool:
 	var known: Dictionary=a.known_locations.get(id,{})
 	if known.is_empty(): a.current_goal="Await pickup location update"; return true
 	var child: Dictionary=social.by_id[id]
-	if a.id not in child.guardians: a.pickup_target=""; a.pickup_walk=false; return false
+	if a.id not in child.guardians or Escort.rank(child,a)<0: a.pickup_target=""; a.pickup_walk=false; return false
 	if social.daily.interiors.can_see(a,child) and a.position.distance_to(child.position)<45:
 		child.supervisor=a.id
 		child.known_locations[a.id]={"position":a.position,"source":"direct observation","timestamp":social.manager.elapsed_seconds,"confidence":1.0}

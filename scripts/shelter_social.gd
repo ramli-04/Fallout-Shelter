@@ -1,4 +1,5 @@
 extends RefCounted
+const Escort = preload("res://scripts/child_escort.gd")
 ## Synthetic social dynamics, not a clinical model. Only the fixed simulation clock advances it.
 const DIMENSIONS := ["trust","friendship","family_attachment","respect","conflict","dependence","cooperation"]
 const EMOTIONS := ["fear","anxiety","stress","morale","loneliness","hope","frustration","sense_of_safety"]
@@ -170,8 +171,7 @@ func supervise(members: Array[Dictionary]) -> void:
 		var adults: Array[Dictionary]=[]
 		for adult in members:
 			if int(adult.get("age",0))<18 or float(adult.health)<35 or int(assigned.get(adult.id,0))>=int(config.caregiver_capacity): continue
-			var parent: bool=adult.id in child.get("guardians",[]) or child.get("relationships",{}).get(adult.id,"")=="parent"
-			if parent or (float(relationship(child,adult).trust)>=float(config.trusted_caregiver) and float(adult.get("empathy",50))>=50): adults.append(adult)
+			if Escort.rank(child,adult)>=0: adults.append(adult)
 		adults.sort_custom(func(a,b):return float(relationship(child,a).family_attachment)>float(relationship(child,b).family_attachment))
 		for adult in adults:
 			if not together(child,adult): continue

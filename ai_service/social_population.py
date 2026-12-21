@@ -74,6 +74,22 @@ def quotas(total, weights):
     for i in np.argsort(-(raw-result), kind='stable')[:total-int(result.sum())]: result[i] += 1
     return result.tolist()
 
+def assign_family_roles(agents):
+    # Preserve explicit parent identities across saves.
+    by_id = {a['id']: a for a in agents}
+    for index, agent in enumerate(agents):
+        agent.setdefault('gender', 'male' if index % 2 else 'female')
+    for child in agents:
+        if child['age'] >= 18:
+            continue
+        parents = list(dict.fromkeys(child['guardians']))
+        father = child.setdefault('father_id', parents[0])
+        mother = child.setdefault('mother_id', next((p for p in parents if p != father), ''))
+        by_id[father]['gender'] = 'male'
+        if mother:
+            by_id[mother]['gender'] = 'female'
+
+
 def generate(config):
     c = validate(config)
     streams = [np.random.default_rng(s) for s in np.random.SeedSequence(c['seed']).spawn(5)]
@@ -168,6 +184,7 @@ def generate(config):
         for a in minors:
             for b in minors:
                 if a!=b: a['relationships'][b['id']]='sibling'
+    assign_family_roles(agents)
     eligible=[a for a in agents if a['age']>=18 and a['model_tier']!='rules']
     if len(eligible)<c['llm_agents']: raise ValueError('Not enough adult agents assigned to LLM provider groups')
     for a in agents: a['llm_enabled']=False

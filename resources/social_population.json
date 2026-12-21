@@ -99,7 +99,8 @@
       "courage": 52.956854973928536,
       "empathy": 57.90245637057316,
       "leadership": 22.49246430781816,
-      "adaptability": 17.573053202100926
+      "adaptability": 17.573053202100926,
+      "gender": "female"
     },
     {
       "id": "A002",
@@ -133,7 +134,8 @@
       "courage": 27.79951056936984,
       "empathy": 61.476656997770164,
       "leadership": 22.849324056446836,
-      "adaptability": 49.15649018104421
+      "adaptability": 49.15649018104421,
+      "gender": "male"
     },
     {
       "id": "A003",
@@ -167,7 +169,8 @@
       "courage": 77.48378737292177,
       "empathy": 66.40592511380568,
       "leadership": 55.76032244462027,
-      "adaptability": 71.5219916034128
+      "adaptability": 71.5219916034128,
+      "gender": "female"
     },
     {
       "id": "A004",
@@ -201,7 +204,8 @@
       "courage": 58.48215998582634,
       "empathy": 64.29766779543122,
       "leadership": 62.02747325061455,
-      "adaptability": 40.87129880448994
+      "adaptability": 40.87129880448994,
+      "gender": "male"
     },
     {
       "id": "A005",
@@ -237,7 +241,8 @@
       "courage": 34.32381736733286,
       "empathy": 35.09989356041352,
       "leadership": 30.372938850615927,
-      "adaptability": 44.89692547770689
+      "adaptability": 44.89692547770689,
+      "gender": "female"
     },
     {
       "id": "A006",
@@ -273,7 +278,8 @@
       "courage": 31.124990237367655,
       "empathy": 44.662729586668796,
       "leadership": 62.238785497600546,
-      "adaptability": 49.162774572198124
+      "adaptability": 49.162774572198124,
+      "gender": "male"
     },
     {
       "id": "A007",
@@ -307,7 +313,8 @@
       "courage": 51.44899632125133,
       "empathy": 39.08901319645594,
       "leadership": 50.69362155702568,
-      "adaptability": 44.10562106479403
+      "adaptability": 44.10562106479403,
+      "gender": "female"
     },
     {
       "id": "A008",
@@ -343,7 +350,8 @@
       "courage": 50.57569820834692,
       "empathy": 53.83847178794977,
       "leadership": 44.79288179532709,
-      "adaptability": 48.45356463954056
+      "adaptability": 48.45356463954056,
+      "gender": "male"
     },
     {
       "id": "A009",
@@ -379,7 +387,8 @@
       "courage": 64.96900876465305,
       "empathy": 48.42894451748344,
       "leadership": 24.17573409053012,
-      "adaptability": 51.06703835064075
+      "adaptability": 51.06703835064075,
+      "gender": "female"
     },
     {
       "id": "A010",
@@ -413,7 +422,8 @@
       "courage": 29.17221234420953,
       "empathy": 20.534206861842115,
       "leadership": 47.350010398963356,
-      "adaptability": 38.90089071343193
+      "adaptability": 38.90089071343193,
+      "gender": "male"
     },
     {
       "id": "A011",
@@ -447,7 +457,8 @@
       "courage": 31.607309520214173,
       "empathy": 35.53780227036821,
       "leadership": 65.48213335652889,
-      "adaptability": 52.766634477970776
+      "adaptability": 52.766634477970776,
+      "gender": "female"
     },
     {
       "id": "A012",
@@ -483,7 +494,8 @@
       "courage": 77.65744886953243,
       "empathy": 81.85169170750302,
       "leadership": 41.588042696679054,
-      "adaptability": 63.77428410295194
+      "adaptability": 63.77428410295194,
+      "gender": "male"
     },
     {
       "id": "A013",
@@ -517,7 +529,8 @@
       "courage": 23.935128241713322,
       "empathy": 55.523637860140965,
       "leadership": 44.22897499705811,
-      "adaptability": 37.35737691815501
+      "adaptability": 37.35737691815501,
+      "gender": "female"
     },
     {
       "id": "A014",
@@ -551,7 +564,8 @@
       "courage": 72.72824861437677,
       "empathy": 52.622800630362676,
       "leadership": 24.854502147044634,
-      "adaptability": 48.6503350827249
+      "adaptability": 48.6503350827249,
+      "gender": "male"
     },
     {
       "id": "A015",
@@ -585,7 +599,8 @@
       "courage": 77.5585072203516,
       "empathy": 37.38652895590427,
       "leadership": 37.54230497332133,
-      "adaptability": 45.42992872201852
+      "adaptability": 45.42992872201852,
+      "gender": "female"
     },
     {
       "id": "A016",
@@ -624,7 +639,10 @@
       "courage": 43.07544121595419,
       "empathy": 53.12538683869634,
       "leadership": 38.72696215199643,
-      "adaptability": 73.04146725243967
+      "adaptability": 73.04146725243967,
+      "gender": "male",
+      "father_id": "A023",
+      "mother_id": ""
     },
     {
       "id": "A017",
@@ -658,7 +676,8 @@
       "courage": 46.064933130331575,
       "empathy": 63.52660504110095,
       "leadership": 69.37396730866337,
-      "adaptability": 32.557449060584716
+      "adaptability": 32.557449060584716,
+      "gender": "female"
     },
     {
       "id": "A018",
@@ -694,7 +713,8 @@
       "courage": 45.43840359337362,
       "empathy": 60.95194374207629,
       "leadership": 69.08468619782015,
-      "adaptability": 49.1081566008854
+      "adaptability": 49.1081566008854,
+      "gender": "male"
     },
     {
       "id": "A019",
@@ -730,7 +750,8 @@
       "courage": 27.511857311459938,
       "empathy": 36.16702322483143,
       "leadership": 75.24363025739443,
-      "adaptability": 40.77981780323936
+      "adaptability": 40.77981780323936,
+      "gender": "female"
     },
     {
       "id": "A020",
@@ -766,7 +787,8 @@
       "courage": 49.74544102281702,
       "empathy": 35.667207379120676,
       "leadership": 58.752862980417596,
-      "adaptability": 44.591621353774094
+      "adaptability": 44.591621353774094,
+      "gender": "male"
     },
     {
       "id": "A021",
@@ -802,7 +824,8 @@
       "courage": 68.61802902554592,
       "empathy": 40.7230038866518,
       "leadership": 61.65069037432398,
-      "adaptability": 54.502402637020865
+      "adaptability": 54.502402637020865,
+      "gender": "female"
     },
     {
       "id": "A022",
@@ -839,7 +862,8 @@
       "courage": 40.89213011773651,
       "empathy": 30.741689002162165,
       "leadership": 100.0,
-      "adaptability": 51.969577425662514
+      "adaptability": 51.969577425662514,
+      "gender": "male"
     },
     {
       "id": "A023",
@@ -876,7 +900,8 @@
       "courage": 43.5626470807769,
       "empathy": 41.667989715088524,
       "leadership": 34.47428090074277,
-      "adaptability": 46.76808981862367
+      "adaptability": 46.76808981862367,
+      "gender": "male"
     },
     {
       "id": "A024",
@@ -912,7 +937,8 @@
       "courage": 36.41985364344947,
       "empathy": 43.85160906567221,
       "leadership": 57.97453676413112,
-      "adaptability": 41.984504791824996
+      "adaptability": 41.984504791824996,
+      "gender": "male"
     },
     {
       "id": "A025",
@@ -948,7 +974,8 @@
       "courage": 58.80480484672845,
       "empathy": 56.89139495751687,
       "leadership": 48.33300138212884,
-      "adaptability": 54.83049779762881
+      "adaptability": 54.83049779762881,
+      "gender": "female"
     },
     {
       "id": "A026",
@@ -989,7 +1016,10 @@
       "courage": 37.96623463943415,
       "empathy": 62.68625851920502,
       "leadership": 52.381936789930016,
-      "adaptability": 33.08086376294761
+      "adaptability": 33.08086376294761,
+      "gender": "male",
+      "father_id": "A028",
+      "mother_id": "A097"
     },
     {
       "id": "A027",
@@ -1027,7 +1057,8 @@
       "courage": 69.65799109982706,
       "empathy": 52.71957514306711,
       "leadership": 44.63650195204964,
-      "adaptability": 71.56040249084508
+      "adaptability": 71.56040249084508,
+      "gender": "male"
     },
     {
       "id": "A028",
@@ -1065,7 +1096,8 @@
       "courage": 59.60583841489344,
       "empathy": 54.11769146481022,
       "leadership": 47.96406577313828,
-      "adaptability": 51.373899409649404
+      "adaptability": 51.373899409649404,
+      "gender": "male"
     },
     {
       "id": "A029",
@@ -1099,7 +1131,8 @@
       "courage": 45.260505930610236,
       "empathy": 59.639950618508564,
       "leadership": 43.165266265329855,
-      "adaptability": 76.98465388880878
+      "adaptability": 76.98465388880878,
+      "gender": "female"
     },
     {
       "id": "A030",
@@ -1138,7 +1171,10 @@
       "courage": 41.88789768290291,
       "empathy": 60.9452773836505,
       "leadership": 64.57178839725469,
-      "adaptability": 64.47773324428982
+      "adaptability": 64.47773324428982,
+      "gender": "male",
+      "father_id": "A022",
+      "mother_id": ""
     },
     {
       "id": "A031",
@@ -1172,7 +1208,8 @@
       "courage": 58.567495942268934,
       "empathy": 38.02036248400608,
       "leadership": 43.43720198878444,
-      "adaptability": 34.43755766759726
+      "adaptability": 34.43755766759726,
+      "gender": "female"
     },
     {
       "id": "A032",
@@ -1206,7 +1243,8 @@
       "courage": 59.287742599798975,
       "empathy": 29.72596341947313,
       "leadership": 62.84343146245993,
-      "adaptability": 39.2863853273312
+      "adaptability": 39.2863853273312,
+      "gender": "male"
     },
     {
       "id": "A033",
@@ -1240,7 +1278,8 @@
       "courage": 49.054284440044626,
       "empathy": 54.27651925474731,
       "leadership": 38.41871198747056,
-      "adaptability": 55.74563143107185
+      "adaptability": 55.74563143107185,
+      "gender": "female"
     },
     {
       "id": "A034",
@@ -1276,7 +1315,8 @@
       "courage": 45.34727869368405,
       "empathy": 59.21349443212719,
       "leadership": 39.184763790905556,
-      "adaptability": 73.92139503677349
+      "adaptability": 73.92139503677349,
+      "gender": "male"
     },
     {
       "id": "A035",
@@ -1315,7 +1355,10 @@
       "courage": 37.18819646777192,
       "empathy": 28.586945288626065,
       "leadership": 29.42128270567116,
-      "adaptability": 36.33872235221769
+      "adaptability": 36.33872235221769,
+      "gender": "female",
+      "father_id": "A022",
+      "mother_id": ""
     },
     {
       "id": "A036",
@@ -1357,7 +1400,10 @@
       "courage": 53.01289776295373,
       "empathy": 74.4521445189396,
       "leadership": 41.63998154424712,
-      "adaptability": 43.72949446593156
+      "adaptability": 43.72949446593156,
+      "gender": "male",
+      "father_id": "A027",
+      "mother_id": "A079"
     },
     {
       "id": "A037",
@@ -1393,7 +1439,8 @@
       "courage": 75.02447452284726,
       "empathy": 21.28197351528145,
       "leadership": 21.558072182504272,
-      "adaptability": 36.982742530187664
+      "adaptability": 36.982742530187664,
+      "gender": "female"
     },
     {
       "id": "A038",
@@ -1427,7 +1474,8 @@
       "courage": 25.474955330583825,
       "empathy": 36.749180595378306,
       "leadership": 27.507273367055575,
-      "adaptability": 58.02349871702967
+      "adaptability": 58.02349871702967,
+      "gender": "male"
     },
     {
       "id": "A039",
@@ -1463,7 +1511,8 @@
       "courage": 57.47472378624894,
       "empathy": 23.681772985342313,
       "leadership": 59.05005035573222,
-      "adaptability": 33.07951632242111
+      "adaptability": 33.07951632242111,
+      "gender": "female"
     },
     {
       "id": "A040",
@@ -1497,7 +1546,8 @@
       "courage": 39.76688973535602,
       "empathy": 56.519346259046664,
       "leadership": 42.24710170649677,
-      "adaptability": 60.73812134534505
+      "adaptability": 60.73812134534505,
+      "gender": "male"
     },
     {
       "id": "A041",
@@ -1534,7 +1584,8 @@
       "courage": 44.740748039540165,
       "empathy": 54.415351930911484,
       "leadership": 46.84071477554532,
-      "adaptability": 66.39089611504465
+      "adaptability": 66.39089611504465,
+      "gender": "female"
     },
     {
       "id": "A042",
@@ -1568,7 +1619,8 @@
       "courage": 40.05999034634203,
       "empathy": 48.16067628624581,
       "leadership": 66.24619212042073,
-      "adaptability": 64.59241372880597
+      "adaptability": 64.59241372880597,
+      "gender": "male"
     },
     {
       "id": "A043",
@@ -1602,7 +1654,8 @@
       "courage": 7.468011877031983,
       "empathy": 48.850460987938646,
       "leadership": 40.1691383793024,
-      "adaptability": 49.22877506288085
+      "adaptability": 49.22877506288085,
+      "gender": "female"
     },
     {
       "id": "A044",
@@ -1638,7 +1691,8 @@
       "courage": 39.66360546175186,
       "empathy": 78.4459819718501,
       "leadership": 51.952044770650794,
-      "adaptability": 62.73905450204877
+      "adaptability": 62.73905450204877,
+      "gender": "male"
     },
     {
       "id": "A045",
@@ -1672,7 +1726,8 @@
       "courage": 68.66022985820915,
       "empathy": 48.9380370382365,
       "leadership": 45.43035389669608,
-      "adaptability": 55.782582860146654
+      "adaptability": 55.782582860146654,
+      "gender": "female"
     },
     {
       "id": "A046",
@@ -1708,7 +1763,8 @@
       "courage": 47.054462782646745,
       "empathy": 35.335659115754034,
       "leadership": 59.24690819860263,
-      "adaptability": 32.16882230534787
+      "adaptability": 32.16882230534787,
+      "gender": "male"
     },
     {
       "id": "A047",
@@ -1744,7 +1800,8 @@
       "courage": 50.51630041716466,
       "empathy": 67.75574310355866,
       "leadership": 33.4194311639898,
-      "adaptability": 49.68741837233219
+      "adaptability": 49.68741837233219,
+      "gender": "female"
     },
     {
       "id": "A048",
@@ -1783,7 +1840,10 @@
       "courage": 32.8272968968951,
       "empathy": 45.44249303670248,
       "leadership": 37.016508370713794,
-      "adaptability": 62.89462369701806
+      "adaptability": 62.89462369701806,
+      "gender": "male",
+      "father_id": "A061",
+      "mother_id": ""
     },
     {
       "id": "A049",
@@ -1819,7 +1879,8 @@
       "courage": 75.87803765324826,
       "empathy": 22.195073441999323,
       "leadership": 72.54844264253806,
-      "adaptability": 47.70089963279761
+      "adaptability": 47.70089963279761,
+      "gender": "female"
     },
     {
       "id": "A050",
@@ -1853,7 +1914,8 @@
       "courage": 43.43300530851627,
       "empathy": 73.48685832138435,
       "leadership": 61.28768929525137,
-      "adaptability": 17.30834432473125
+      "adaptability": 17.30834432473125,
+      "gender": "male"
     },
     {
       "id": "A051",
@@ -1892,7 +1954,10 @@
       "courage": 70.18508181579614,
       "empathy": 45.571407147464086,
       "leadership": 54.39609774008892,
-      "adaptability": 54.55759783115914
+      "adaptability": 54.55759783115914,
+      "gender": "female",
+      "father_id": "A023",
+      "mother_id": ""
     },
     {
       "id": "A052",
@@ -1928,7 +1993,8 @@
       "courage": 52.23276103565352,
       "empathy": 26.92518000426995,
       "leadership": 65.40829653614962,
-      "adaptability": 60.924223868823105
+      "adaptability": 60.924223868823105,
+      "gender": "male"
     },
     {
       "id": "A053",
@@ -1964,7 +2030,8 @@
       "courage": 64.71087847080473,
       "empathy": 59.726267232255715,
       "leadership": 37.05073197321046,
-      "adaptability": 38.30621672404424
+      "adaptability": 38.30621672404424,
+      "gender": "female"
     },
     {
       "id": "A054",
@@ -2000,7 +2067,8 @@
       "courage": 66.99311207091603,
       "empathy": 76.88163075817313,
       "leadership": 40.422396997236596,
-      "adaptability": 32.24300298877755
+      "adaptability": 32.24300298877755,
+      "gender": "male"
     },
     {
       "id": "A055",
@@ -2034,7 +2102,8 @@
       "courage": 48.55895888531282,
       "empathy": 80.5092301133062,
       "leadership": 41.41439122153408,
-      "adaptability": 57.44146252897486
+      "adaptability": 57.44146252897486,
+      "gender": "female"
     },
     {
       "id": "A056",
@@ -2070,7 +2139,8 @@
       "courage": 33.04283012669649,
       "empathy": 52.662367987609535,
       "leadership": 52.07846911760191,
-      "adaptability": 28.036746911951138
+      "adaptability": 28.036746911951138,
+      "gender": "male"
     },
     {
       "id": "A057",
@@ -2104,7 +2174,8 @@
       "courage": 85.0718684195617,
       "empathy": 47.08018850736167,
       "leadership": 58.95845803680798,
-      "adaptability": 36.5586888294629
+      "adaptability": 36.5586888294629,
+      "gender": "female"
     },
     {
       "id": "A058",
@@ -2138,7 +2209,8 @@
       "courage": 35.015770264928136,
       "empathy": 65.44738223080772,
       "leadership": 84.37036967571521,
-      "adaptability": 38.59762022898885
+      "adaptability": 38.59762022898885,
+      "gender": "male"
     },
     {
       "id": "A059",
@@ -2174,7 +2246,8 @@
       "courage": 57.433816790837454,
       "empathy": 70.23267291999262,
       "leadership": 20.48581996380347,
-      "adaptability": 27.19088459117311
+      "adaptability": 27.19088459117311,
+      "gender": "female"
     },
     {
       "id": "A060",
@@ -2210,7 +2283,8 @@
       "courage": 66.0309466640011,
       "empathy": 69.40049271231126,
       "leadership": 69.77361793757619,
-      "adaptability": 64.77593998290578
+      "adaptability": 64.77593998290578,
+      "gender": "male"
     },
     {
       "id": "A061",
@@ -2247,7 +2321,8 @@
       "courage": 31.959223300577488,
       "empathy": 49.33326468182075,
       "leadership": 67.5162898834324,
-      "adaptability": 20.94850511732817
+      "adaptability": 20.94850511732817,
+      "gender": "male"
     },
     {
       "id": "A062",
@@ -2283,7 +2358,8 @@
       "courage": 30.711489755647992,
       "empathy": 59.0729211645187,
       "leadership": 66.9319249863908,
-      "adaptability": 51.936881677837235
+      "adaptability": 51.936881677837235,
+      "gender": "male"
     },
     {
       "id": "A063",
@@ -2319,7 +2395,8 @@
       "courage": 54.27602667612135,
       "empathy": 62.720425625728446,
       "leadership": 47.37440592666692,
-      "adaptability": 32.83262342082275
+      "adaptability": 32.83262342082275,
+      "gender": "female"
     },
     {
       "id": "A064",
@@ -2355,7 +2432,8 @@
       "courage": 57.816569679782184,
       "empathy": 48.99747309864429,
       "leadership": 43.62147020032017,
-      "adaptability": 50.50970096604737
+      "adaptability": 50.50970096604737,
+      "gender": "male"
     },
     {
       "id": "A065",
@@ -2389,7 +2467,8 @@
       "courage": 44.182586766654275,
       "empathy": 63.55086110123146,
       "leadership": 45.331668840740456,
-      "adaptability": 35.030049328994416
+      "adaptability": 35.030049328994416,
+      "gender": "female"
     },
     {
       "id": "A066",
@@ -2425,7 +2504,8 @@
       "courage": 61.397993060063136,
       "empathy": 65.70839194977253,
       "leadership": 53.52296683275799,
-      "adaptability": 17.2916368802454
+      "adaptability": 17.2916368802454,
+      "gender": "male"
     },
     {
       "id": "A067",
@@ -2461,7 +2541,8 @@
       "courage": 15.321254610927499,
       "empathy": 82.15889866884037,
       "leadership": 36.277819664177294,
-      "adaptability": 44.294338410764034
+      "adaptability": 44.294338410764034,
+      "gender": "female"
     },
     {
       "id": "A068",
@@ -2497,7 +2578,8 @@
       "courage": 63.22181924650787,
       "empathy": 26.227629811289077,
       "leadership": 60.93749836147732,
-      "adaptability": 58.721635152369934
+      "adaptability": 58.721635152369934,
+      "gender": "male"
     },
     {
       "id": "A069",
@@ -2531,7 +2613,8 @@
       "courage": 34.839150591618846,
       "empathy": 39.70848517871971,
       "leadership": 58.258268402844315,
-      "adaptability": 55.339314725572386
+      "adaptability": 55.339314725572386,
+      "gender": "female"
     },
     {
       "id": "A070",
@@ -2565,7 +2648,8 @@
       "courage": 66.34295158866239,
       "empathy": 21.479571422573496,
       "leadership": 28.33122745132279,
-      "adaptability": 10.444827705223448
+      "adaptability": 10.444827705223448,
+      "gender": "male"
     },
     {
       "id": "A071",
@@ -2599,7 +2683,8 @@
       "courage": 63.617308983916075,
       "empathy": 47.91718672492447,
       "leadership": 71.83958102792877,
-      "adaptability": 65.82421983983441
+      "adaptability": 65.82421983983441,
+      "gender": "female"
     },
     {
       "id": "A072",
@@ -2633,7 +2718,8 @@
       "courage": 33.953734898931124,
       "empathy": 65.83899398622538,
       "leadership": 37.20548718894645,
-      "adaptability": 32.95169260734793
+      "adaptability": 32.95169260734793,
+      "gender": "male"
     },
     {
       "id": "A073",
@@ -2667,7 +2753,8 @@
       "courage": 81.06722494443916,
       "empathy": 34.30320452208995,
       "leadership": 68.82603863423675,
-      "adaptability": 47.759748181291215
+      "adaptability": 47.759748181291215,
+      "gender": "female"
     },
     {
       "id": "A074",
@@ -2703,7 +2790,8 @@
       "courage": 60.22661768844826,
       "empathy": 82.58243714175917,
       "leadership": 49.911911418945444,
-      "adaptability": 79.06832332857677
+      "adaptability": 79.06832332857677,
+      "gender": "male"
     },
     {
       "id": "A075",
@@ -2742,7 +2830,10 @@
       "courage": 40.977969361882124,
       "empathy": 33.768888637277584,
       "leadership": 36.81855082816193,
-      "adaptability": 31.04663604049871
+      "adaptability": 31.04663604049871,
+      "gender": "female",
+      "father_id": "A061",
+      "mother_id": ""
     },
     {
       "id": "A076",
@@ -2778,7 +2869,8 @@
       "courage": 49.23807275087951,
       "empathy": 60.451945680957074,
       "leadership": 48.10106741514515,
-      "adaptability": 68.68669919855807
+      "adaptability": 68.68669919855807,
+      "gender": "male"
     },
     {
       "id": "A077",
@@ -2814,7 +2906,8 @@
       "courage": 37.635077707749225,
       "empathy": 68.71618800849785,
       "leadership": 48.71815121926673,
-      "adaptability": 45.83293740350604
+      "adaptability": 45.83293740350604,
+      "gender": "female"
     },
     {
       "id": "A078",
@@ -2848,7 +2941,8 @@
       "courage": 70.70473079307331,
       "empathy": 41.07713719350732,
       "leadership": 50.21237976661707,
-      "adaptability": 47.79951427724761
+      "adaptability": 47.79951427724761,
+      "gender": "male"
     },
     {
       "id": "A079",
@@ -2886,7 +2980,8 @@
       "courage": 43.57519494762071,
       "empathy": 31.66276208672103,
       "leadership": 78.16976341668605,
-      "adaptability": 53.50053192980354
+      "adaptability": 53.50053192980354,
+      "gender": "female"
     },
     {
       "id": "A080",
@@ -2920,7 +3015,8 @@
       "courage": 44.47591011091769,
       "empathy": 48.149307865773615,
       "leadership": 32.88746146316346,
-      "adaptability": 64.32539220824587
+      "adaptability": 64.32539220824587,
+      "gender": "male"
     },
     {
       "id": "A081",
@@ -2954,7 +3050,8 @@
       "courage": 68.53914287181047,
       "empathy": 55.818895376845155,
       "leadership": 44.80610837219795,
-      "adaptability": 32.35419225581227
+      "adaptability": 32.35419225581227,
+      "gender": "female"
     },
     {
       "id": "A082",
@@ -2990,7 +3087,8 @@
       "courage": 48.81261696119937,
       "empathy": 44.6656686461894,
       "leadership": 40.807415182620176,
-      "adaptability": 59.90366105076856
+      "adaptability": 59.90366105076856,
+      "gender": "male"
     },
     {
       "id": "A083",
@@ -3024,7 +3122,8 @@
       "courage": 10.018685059950228,
       "empathy": 34.74158262962895,
       "leadership": 65.61431015788955,
-      "adaptability": 15.18443871024201
+      "adaptability": 15.18443871024201,
+      "gender": "female"
     },
     {
       "id": "A084",
@@ -3058,7 +3157,8 @@
       "courage": 41.96523654025023,
       "empathy": 40.01558284810343,
       "leadership": 42.761306596210844,
-      "adaptability": 71.97020336907893
+      "adaptability": 71.97020336907893,
+      "gender": "male"
     },
     {
       "id": "A085",
@@ -3092,7 +3192,8 @@
       "courage": 50.49462331805332,
       "empathy": 40.1174824587652,
       "leadership": 48.64453974969801,
-      "adaptability": 33.783849934916255
+      "adaptability": 33.783849934916255,
+      "gender": "female"
     },
     {
       "id": "A086",
@@ -3126,7 +3227,8 @@
       "courage": 45.014848323004315,
       "empathy": 55.64985907783808,
       "leadership": 74.14161982883023,
-      "adaptability": 38.42956448228858
+      "adaptability": 38.42956448228858,
+      "gender": "male"
     },
     {
       "id": "A087",
@@ -3162,7 +3264,8 @@
       "courage": 28.067650710354847,
       "empathy": 69.15360358971985,
       "leadership": 61.537177216385174,
-      "adaptability": 39.1862423547037
+      "adaptability": 39.1862423547037,
+      "gender": "female"
     },
     {
       "id": "A088",
@@ -3198,7 +3301,8 @@
       "courage": 65.98411582298272,
       "empathy": 34.08456873057852,
       "leadership": 30.51499783732583,
-      "adaptability": 37.89799286650144
+      "adaptability": 37.89799286650144,
+      "gender": "male"
     },
     {
       "id": "A089",
@@ -3240,7 +3344,10 @@
       "courage": 46.907109301901095,
       "empathy": 68.75480690626792,
       "leadership": 39.42160689926182,
-      "adaptability": 44.023480046974974
+      "adaptability": 44.023480046974974,
+      "gender": "female",
+      "father_id": "A027",
+      "mother_id": "A079"
     },
     {
       "id": "A090",
@@ -3276,7 +3383,8 @@
       "courage": 37.823814193706504,
       "empathy": 40.784416279769765,
       "leadership": 25.683357142838986,
-      "adaptability": 37.100946407583116
+      "adaptability": 37.100946407583116,
+      "gender": "male"
     },
     {
       "id": "A091",
@@ -3312,7 +3420,8 @@
       "courage": 63.522180213357004,
       "empathy": 54.55656654607137,
       "leadership": 61.26527058717017,
-      "adaptability": 65.78382421640954
+      "adaptability": 65.78382421640954,
+      "gender": "female"
     },
     {
       "id": "A092",
@@ -3346,7 +3455,8 @@
       "courage": 55.51684605594633,
       "empathy": 65.73378293011007,
       "leadership": 46.44504907968262,
-      "adaptability": 65.62487568160162
+      "adaptability": 65.62487568160162,
+      "gender": "male"
     },
     {
       "id": "A093",
@@ -3387,7 +3497,10 @@
       "courage": 11.86428539511991,
       "empathy": 38.2257048485381,
       "leadership": 35.8093277768246,
-      "adaptability": 77.14868475401624
+      "adaptability": 77.14868475401624,
+      "gender": "female",
+      "father_id": "A028",
+      "mother_id": "A097"
     },
     {
       "id": "A094",
@@ -3423,7 +3536,8 @@
       "courage": 46.93557383816364,
       "empathy": 79.17563554585092,
       "leadership": 8.203155249748157,
-      "adaptability": 45.18553807285075
+      "adaptability": 45.18553807285075,
+      "gender": "male"
     },
     {
       "id": "A095",
@@ -3457,7 +3571,8 @@
       "courage": 48.8750264679076,
       "empathy": 40.43064791419342,
       "leadership": 64.28240047782181,
-      "adaptability": 54.994331111793215
+      "adaptability": 54.994331111793215,
+      "gender": "female"
     },
     {
       "id": "A096",
@@ -3491,7 +3606,8 @@
       "courage": 39.53098195630263,
       "empathy": 65.96582231805088,
       "leadership": 56.48700724131026,
-      "adaptability": 60.012319397837175
+      "adaptability": 60.012319397837175,
+      "gender": "male"
     },
     {
       "id": "A097",
@@ -3529,7 +3645,8 @@
       "courage": 35.37251175115372,
       "empathy": 57.3201882222834,
       "leadership": 38.16795417128277,
-      "adaptability": 6.85546114775013
+      "adaptability": 6.85546114775013,
+      "gender": "female"
     },
     {
       "id": "A098",
@@ -3565,7 +3682,8 @@
       "courage": 57.82218139625266,
       "empathy": 32.98962750940367,
       "leadership": 73.06352892818875,
-      "adaptability": 20.151877861818274
+      "adaptability": 20.151877861818274,
+      "gender": "male"
     },
     {
       "id": "A099",
@@ -3599,7 +3717,8 @@
       "courage": 86.75499967781684,
       "empathy": 41.393147130506605,
       "leadership": 25.09149295032841,
-      "adaptability": 43.22484709243132
+      "adaptability": 43.22484709243132,
+      "gender": "female"
     },
     {
       "id": "A100",
@@ -3635,7 +3754,8 @@
       "courage": 48.62591486367538,
       "empathy": 44.93458095203804,
       "leadership": 66.0048514039066,
-      "adaptability": 27.666175496167476
+      "adaptability": 27.666175496167476,
+      "gender": "male"
     }
   ],
   "families": [

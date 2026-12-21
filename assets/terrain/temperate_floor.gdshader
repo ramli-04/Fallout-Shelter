@@ -13,11 +13,11 @@ vec2 mirrored_uv(vec2 point) {
 void fragment() {
 	vec2 ground = UV * map_size;
 	float density = texture(patches, UV).r;
-	float grass_cover = smoothstep(0.43, 0.55, density);
 	float soil_detail = texture(soil, mirrored_uv(ground / 310.0)).r - 0.5;
 	float grass_detail = texture(moss, mirrored_uv(ground / 270.0)).g - 0.5;
-	vec3 earth = vec3(0.45, 0.39, 0.28) + soil_detail * 0.12;
-	vec3 grass = vec3(0.34, 0.46, 0.24) + grass_detail * 0.12;
-	grass += (density - 0.5) * 0.16;
+	float grass_cover = smoothstep(0.45, 0.71, density + grass_detail * 0.25);
+	vec3 earth = vec3(0.319, 0.191, 0.104) + soil_detail * 0.31;
+	vec3 grass = vec3(0.272, 0.225, 0.089) + grass_detail * 0.25;
+	grass += (density - 0.5) * 0.06;
 	COLOR = vec4(mix(earth, grass, grass_cover), 1.0);
 }

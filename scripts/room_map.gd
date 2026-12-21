@@ -5,273 +5,185 @@ const PLANK := preload("res://assets/terrain/decoded/Wall_Atlas_Planks.png")
 const WOOD := preload("res://assets/terrain/decoded/WoodFloor.png")
 const TILE := preload("res://assets/terrain/decoded/GenericFloorTile.png")
 const STREETS := preload("res://assets/terrain/map_layers/streets.png")
-const VEGETATION := preload("res://assets/terrain/map_layers/vegetation.png")
 const SHADOWS := preload("res://assets/terrain/map_layers/shadows.png")
 const OBJECTS := preload("res://assets/terrain/objects/placeables.png")
 var regions: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/terrain/objects/regions.json"))
 const DOOR := preload("res://assets/terrain/map_layers/door.png")
-const BLOCK_SIZE := Vector2(1280, 900)
-const MAP_SIZE := BLOCK_SIZE * 3
-# Each row lists the lots reserved for green space in three adjacent blocks.
-const PARKS := [
-	[[0, 3], [2], [1, 2]],
-	[[4], [], [0]],
-	[[1], [3, 4], [2, 4]]
-]
-const LOTS := [
-	Rect2(120, 124, 384, 240), Rect2(684, 148, 144, 168),
-	Rect2(880, 140, 288, 240), Rect2(216, 552, 240, 192),
-	Rect2(692, 552, 384, 216)
-]
-# Plans face south. A space leaves the terrain exposed. # wall, + door,
-# . timber floor, : stone aisle, = storage rack, * brick hearth.
-const WAREHOUSES := [
-	[
-		"###############",
-		"#.............#",
-		"#.====.:.====.#",
-		"#......:......#",
-		"#.====.:.====.#",
-		"#......:......#",
-		"#####..:..#####",
-		"    #..:..#    ",
-		"    ###+###    ",
-	], [
-		"#####     #####",
-		"#...#     #...#",
-		"#.=.#######.=.#",
-		"#.=....:....=.#",
-		"#.=.==.:.==.=.#",
-		"#......:......#",
-		"#.====.:.====.#",
-		"#......:......#",
-		"#######+#######",
-	], [
-		"    ###########",
-		"    #.........#",
-		"    #.===.===.#",
-		"#####.........#",
-		"#...#..::::::.#",
-		"#.*.+..:..#####",
-		"#...#..:..#    ",
-		"#...#..:..#    ",
-		"#######+###    ",
-	]
-]
-const FARMHOUSES := [
-	[
-		"######     ",
-		"#...*#     ",
-		"#....######",
-		"#....+....#",
-		"###+##....#",
-		"#.........#",
-		"#.........#",
-		"#.........#",
-		"#####+#####",
-	], [
-		"  #######  ",
-		"  #....*#  ",
-		"###.....###",
-		"#..#...#..#",
-		"#..+...+..#",
-		"#..#...#..#",
-		"####...####",
-		"   #...#   ",
-		"   ##+##   ",
-	]
-]
-const COTTAGES := [
-	["#########", "#*..#...#", "#...+...#", "#...#...#", "###.#...#", "  #.....#", "  ##+####"],
-	["   ######", "   #...*#", "####....#", "#..+....#", "#..#....#", "#..#....#", "####+####"]
-]
-const CABINS := [
-	["#####  ", "#..*#  ", "#...###", "#.....#", "#.....#", "#.....#", "###+###"],
-	["  ###  ", "  #*#  ", "###.###", "#.....#", "#.....#", "#.....#", "###+###"]
-]
-const DIRECTIONS := [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
+const Grid = preload("res://scripts/generation/settlement_grid.gd")
+const PAVERS := preload("res://assets/terrain/decoded/TileStone.png")
+const EARTH := preload("res://assets/terrain/decoded/RoughHewnRock.png")
+const Car = preload("res://scripts/survivor_car.gd")
+const GUNS := {
+	"AssaultRifle": preload("res://assets/terrain/objects/AssaultRifle.png"),
+	"Shotgun": preload("res://assets/terrain/objects/Shotgun.png"),
+	"BoltActionRifle": preload("res://assets/terrain/objects/BoltActionRifle.png"),
+	"HeavySMG": preload("res://assets/terrain/objects/HeavySMG.png"),
+	"Revolver": preload("res://assets/terrain/objects/Revolver.png"),
+	"Autopistol": preload("res://assets/terrain/objects/Autopistol.png")
+}
+var cars: Array[Car] = []
+var active_car: Car
+var car_index := -1
+const TILE_SIZE := 24
+const MAP_SIZE := Vector2.ONE * Grid.SIZE * TILE_SIZE
 const SHADOW_SAMPLE := Rect2(600, 600, 4, 4)
-
+const DIRECTIONS := [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
+@export var map_seed := 0
 @onready var camera: Camera2D = $Camera2D
-
-func _enter_tree() -> void:
-	$TemperateFloor.size = MAP_SIZE
+var grid: Grid
+var obstacles: StaticBody2D
+var object_layers := {}
+const Outbreak = preload("res://scripts/outbreak.gd")
+var outbreak: Outbreak
 
 func _ready() -> void:
-	camera.position = MAP_SIZE * 0.5
-	camera.zoom = Vector2.ONE * 0.68
+	modulate = Color("#d4af89")
+	$TemperateFloor.size = MAP_SIZE
+	var initial := map_seed if map_seed != 0 else randi()
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--seed=") and arg.substr(7).is_valid_int():
+			initial = arg.substr(7).to_int()
+			break
+	generate(initial)
+	camera.position = (Vector2(Grid.CENTER) + Vector2(0.5,1.5)) * TILE_SIZE
+	camera.zoom = Vector2.ONE * minf(get_viewport_rect().size.x / 91.0,get_viewport_rect().size.y / 76.0) / TILE_SIZE
 	get_viewport().size_changed.connect(_clamp_camera)
 	_clamp_camera()
 
-func _draw() -> void:
-	for row in PARKS.size():
-		for col in PARKS[row].size():
-			var origin := Vector2(col, row) * BLOCK_SIZE
-			_draw_block(origin, PARKS[row][col], row * 3 + col)
+func generate(value: int) -> void:
+	if outbreak: outbreak.free()
+	active_car = null
+	car_index = -1
+	for car in cars:
+		car.free()
+	cars.clear()
+	grid = Grid.new(value)
+	for spawn in grid.cars:
+		var car := Car.new()
+		car.setup(OBJECTS, regions[spawn.key], spawn, TILE_SIZE, MAP_SIZE)
+		add_child(car)
+		cars.append(car)
+	outbreak = Outbreak.new()
+	add_child(outbreak)
+	outbreak.setup(grid,cars[0],TILE_SIZE)
+	if "--horde" in OS.get_cmdline_user_args(): outbreak.start()
+	$TemperateFloor.apply_ground(grid.ground_mask)
+	_rebuild_collision()
+	for chunk in grid.chunks:
+		if not object_layers.has(chunk):
+			var layer := Node2D.new()
+			add_child(layer)
+			layer.draw.connect(_draw_objects.bind(layer, chunk))
+			object_layers[chunk] = layer
+	for layer in object_layers.values():
+		layer.queue_redraw()
+	queue_redraw()
+	get_window().set_deferred("title", "BEFORE ZERO  |  Seed %d   |   H start horde" % value)
+	print("Seed %d, settlement %s, %d buildings, %d objects" % [value,grid.settlement,grid.buildings.size(),grid.objects.size()])
 
-func _draw_block(origin: Vector2, parks: Array, block_index: int) -> void:
-	var bounds := Rect2(origin, BLOCK_SIZE)
-	draw_texture_rect(STREETS, bounds, false)
-	for i in LOTS.size():
-		var lot: Rect2 = LOTS[i]
-		var building := Rect2(origin + lot.position, lot.size)
-		if i in parks:
-			_draw_grove(building, (block_index + i) % 6)
-			continue
-		var plans: Array = [WAREHOUSES, CABINS, FARMHOUSES, COTTAGES, WAREHOUSES][i]
-		var variant := (block_index + i) % plans.size()
-		_building(building, plans[variant], lot.position.y > 458, i == 0 or i == 4, variant, block_index + i)
-	draw_texture_rect(VEGETATION, bounds, false)
+func world_to_tile(point: Vector2) -> Vector2i:
+	return Vector2i((point / TILE_SIZE).floor())
 
-func _draw_grove(lot: Rect2, kind: int) -> void:
-	var center := lot.get_center()
-	var radius := minf(75, lot.size.x * 0.31)
-	for side in [-1, 1]:
-		var edge := center + Vector2(side * radius, -46)
-		_prop("TreeOakA" if side == 1 else "TreeMapleA", edge, Vector2(58, 64))
-		_prop("BerryBushA", edge + Vector2(9, 40), Vector2(26, 26))
-		_prop("BushB", center + Vector2(side * radius, 54), Vector2(28, 25))
-	match kind:
-		0, 1:
-			var crops := ["CornPlantA", "PotatoPlant", "StrawberryPlant", "CottonPlantA"]
-			for row in 4:
-				for col in 5:
-					_prop(crops[(row + kind) % 4], center + Vector2((col - 2) * 16, row * 16 - 10), Vector2(17, 19))
-		2:
-			_prop("SolarCollector", center, Vector2(76, 62))
-			_prop("Battery_north", center + Vector2(-17, 46), Vector2(16, 30))
-			_prop("PowerSwitch", center + Vector2(12, 46), Vector2(16, 16))
-		3:
-			_prop("ChessTable", center, Vector2(36, 36), Color("#c89968"))
-			_prop("DiningChair_north", center + Vector2(0, 28), Vector2(19, 19), TIMBER)
-			_prop("DiningChair_south", center - Vector2(0, 28), Vector2(19, 19), TIMBER)
-		4:
-			_prop("SculptureGrandAbstractB", center, Vector2(66, 68))
-			for i in 5:
-				_prop("DaylilyA", center + Vector2((i - 2) * 15, 44), Vector2(18, 18))
-		5:
-			_prop("Campfire", center, Vector2(38, 32))
-			_prop("Bedroll_north", center + Vector2(32, 12), Vector2(22, 46), Color("#89a38d"))
-			_prop("WoodLog_c", center + Vector2(-25, 28), Vector2(23, 18))
-
-func _building(bounds: Rect2, plan: Array, north: bool, warehouse: bool, variant: int, theme: int) -> void:
-	var grid := Vector2i(plan[0].length(), plan.size())
-	var step := bounds.size / Vector2(grid)
-	var walls := {}
-	var cells := {}
-	for y in grid.y:
-		var line: String = plan[grid.y - 1 - y if north else y]
-		assert(line.length() == grid.x)
-		for x in grid.x:
-			var symbol := line.substr(x, 1)
-			if symbol == " ":
+func _rebuild_collision() -> void:
+	# Combine contiguous blocked cells into runs on one physics body.
+	if obstacles:
+		obstacles.free()
+	obstacles = StaticBody2D.new()
+	add_child(obstacles)
+	var shapes := {}
+	for y in Grid.SIZE:
+		var x := 0
+		while x < Grid.SIZE:
+			if grid.can_walk(Vector2i(x,y)):
+				x += 1
 				continue
-			var cell := Vector2i(x, y)
-			var tile := Rect2(bounds.position + Vector2(cell) * step, step)
-			cells[cell] = tile
-			if symbol in ["#", "+"]:
-				walls[cell] = symbol
-			draw_texture_rect_region(SHADOWS, Rect2(tile.position + Vector2(12, 15), step), SHADOW_SAMPLE)
+			var start := x
+			while x < Grid.SIZE and not grid.can_walk(Vector2i(x,y)):
+				x += 1
+			var width := x - start
+			if not shapes.has(width):
+				var rectangle := RectangleShape2D.new()
+				rectangle.size = Vector2(width, 1) * TILE_SIZE
+				shapes[width] = rectangle
+			var id := obstacles.create_shape_owner(obstacles)
+			var center := Vector2(start + width * 0.5, y + 0.5) * TILE_SIZE
+			obstacles.shape_owner_set_transform(id, Transform2D(0, center))
+			obstacles.shape_owner_add_shape(id, shapes[width])
 
-	for cell: Vector2i in cells:
-		var tile: Rect2 = cells[cell]
-		var symbol: String = plan[grid.y - 1 - cell.y if north else cell.y][cell.x]
-		if symbol == "#":
-			_draw_joined_wall(tile, cell, walls, warehouse)
-		elif symbol == "+":
-			draw_texture_rect(DOOR, tile, false)
+func _draw() -> void:
+	if grid == null:
+		return
+	for p in grid.paved:
+		var tile := Rect2(Vector2(p) * TILE_SIZE, Vector2.ONE * TILE_SIZE)
+		var kind := grid.tile_at(p)
+		var source := Rect2(Vector2(p.x % 16, p.y % 16) * 64, Vector2.ONE * 64)
+		match kind:
+			Grid.Tile.ROAD:
+				var lane := p.y - Grid.HIGHWAY_Y + 2
+				var sample := Rect2((p.x % 16) * 48, 418 * 3 + lane * 48, 48, 48)
+				if grid.tile_at(Vector2i(p.x, Grid.HIGHWAY_Y - 3)) == Grid.Tile.PARKING or grid.tile_at(Vector2i(p.x, Grid.HIGHWAY_Y + 3)) == Grid.Tile.PARKING:
+					sample.position.x = 596 * 3
+				draw_texture_rect_region(STREETS, tile, sample)
+			Grid.Tile.TRAIL:
+				draw_texture_rect_region(PAVERS, tile, source, Color("#98816c95"))
+			Grid.Tile.PARKING:
+				draw_texture_rect_region(STREETS, tile, Rect2(120, 1268, 48, 38), Color("#aaa59c"))
+				for lot in grid.parking_lots:
+					if not lot.has_point(p):
+						continue
+					var local: Vector2i = p - lot.position
+					if local.y in [1,2,3,4,8,9,10,11] and local.x in [0,3,6,9,12,14]:
+						var stripe := Rect2(tile.position, Vector2(2, TILE_SIZE))
+						draw_texture_rect_region(STREETS, stripe, Rect2(1700, 300, 3, 48), Color("#d3ba8c"))
+			Grid.Tile.DIRT:
+				draw_texture_rect_region(EARTH,tile,source,Color("#89765c"))
+			Grid.Tile.STONE:
+				draw_texture_rect_region(TILE, tile, source, Color("#70655c"))
+			Grid.Tile.WOOD:
+				draw_texture_rect_region(WOOD, tile, source, Color("#773c20"))
+	for p: Vector2i in grid.walls:
+		var tile := Rect2(Vector2(p) * TILE_SIZE, Vector2.ONE * TILE_SIZE)
+		draw_texture_rect_region(SHADOWS, Rect2(tile.position + Vector2(5, 7), tile.size), SHADOW_SAMPLE)
+	for p: Vector2i in grid.walls:
+		var tile := Rect2(Vector2(p) * TILE_SIZE, Vector2.ONE * TILE_SIZE)
+		if grid.tile_at(p) == Grid.Tile.DOOR:
+			if grid.walls.has(p + Vector2i.UP) and grid.walls.has(p + Vector2i.DOWN):
+				draw_set_transform(tile.get_center(),PI * 0.5)
+				draw_texture_rect(DOOR,Rect2(-tile.size * 0.5,tile.size),false)
+				draw_set_transform(Vector2.ZERO)
+			else:
+				draw_texture_rect(DOOR, tile, false)
 		else:
-			var stone := symbol in [":", "*"]
-			var tint := Color("#a79a84") if stone else Color("#ae7141" if warehouse else "#c68a55")
-			var source := Rect2(Vector2(cell) * 64, Vector2(64, 64))
-			draw_texture_rect_region(TILE if stone else WOOD, tile, source, tint)
+			_draw_joined_wall(tile, p, grid.walls, grid.walls[p])
 
-	# Place props after the floor pass so multi-cell objects remain visible.
-	var origin := bounds.position + step * 0.5
-	if north:
-		origin.y = bounds.end.y - step.y * 0.5
-		step.y *= -1
-	for y in grid.y:
-		for x in grid.x:
-			var point := origin + Vector2(x, y) * step
-			match plan[y][x]:
-				"=":
-					_prop("ShelfSmall_south", point, step.abs(), TIMBER)
-					var stock := ["Steel_c", "WoodLog_c", "Hay_c", "StoneBlocks_c", "ComponentIndustrial", "Cloth_b", "MedicineHerbal_b", "Hops", "Rice", "Corn", "Potatoes", "Leather_b"]
-					_prop(stock[(theme * 3 + x + y) % stock.size()], point, step.abs() * 0.62)
-				"*":
-					_prop("TorchLamp", point, step.abs() * 0.85)
-	var layout: Array = FURNISHINGS[grid.x][variant]
-	for entry in layout:
-		var name_key: String = entry[0]
-		if OPTIONS.has(name_key):
-			var choices: Array = OPTIONS[name_key]
-			name_key = choices[theme % choices.size()]
-		var pos := origin + Vector2(entry[1], entry[2]) * step
-		var size := Vector2(entry[3], entry[4]) * step.abs() * 0.94
-		var color: Color = entry[5] if entry.size() > 5 else Color.WHITE
-		_prop(name_key, pos, size, color)
+# Each chunk is independently culled by Godot when the camera is zoomed in.
+func _draw_objects(layer: Node2D, chunk: Vector2i) -> void:
+	for obj in grid.chunks.get(chunk, []):
+		var rect: Rect2i = obj.bounds
+		var point := Rect2(rect).get_center() * TILE_SIZE
+		var footprint := Vector2(rect.size) * TILE_SIZE
+		if obj.key in Grid.TREES or obj.key == "TreePoplarA":
+			footprint *= 1.65
+			point.y -= TILE_SIZE * 0.3
+		_prop(layer, obj.key, point, footprint, obj.tint)
+		if GUNS.has(obj.stock):
+			var gun: Texture2D = GUNS[obj.stock]
+			var gun_size := gun.get_size() * (TILE_SIZE * 0.94 / maxf(gun.get_width(), gun.get_height()))
+			layer.draw_texture_rect(gun, Rect2(point - gun_size * 0.5, gun_size), false)
+		elif obj.stock != "":
+			_prop(layer, obj.stock, point, footprint * 0.62)
 
-const TIMBER := Color("#c28b55")
-const LINEN := Color("#9db9b0")
-const OPTIONS := {
-	"bed": ["Bed_south", "Bed_north", "Bedroll_south"],
-	"seat": ["Armchair_south", "DiningChair_south", "Stool_north"],
-	"station": ["TableBrewery_south", "TableButcher_south", "TableTailorHand_south",
-		"TableSmithingFueled_south", "TableStonecutter_south", "TableSculpting_south",
-		"TableMachining_south", "ResearchBenchSimple_south", "TableStoveFueled_south"],
-	"cargo": ["CrateA", "CrateB", "CrateC", "AncientBarrelB", "FermentingBarrel_north"],
-	"decor": ["PlantPot", "LampStanding", "SculptureSmallBustA", "Urn", "EndTable_south"]
-}
-# Layout entries use floor-plan coordinates and a maximum footprint in cells.
-const FURNISHINGS := {
-	7: [
-		[["bed",1,1.5,1,2,LINEN], ["EndTable_south",2,1,1,1,TIMBER],
-		 ["Table1x2_east",1.5,4,2,1,TIMBER], ["seat",1,3,1,1,TIMBER],
-		 ["Bookcase_south",4.5,3,2,1,TIMBER], ["decor",5,5,1,1]],
-		[["bed",1,3.5,1,2,LINEN], ["decor",1,5,1,1],
-		 ["BookcaseSmall_south",5,3,1,1,TIMBER], ["Stool_north",5,4,1,1,TIMBER],
-		 ["Table1x2_east",4.5,5,2,1,TIMBER]]
-	],
-	9: [
-		[["bed",3,1.5,1,2,LINEN], ["decor",1,3,1,1],
-		 ["Couch_south",6.5,1,2,1,LINEN], ["Table2x2_north",6.5,3.5,2,2,TIMBER],
-		 ["DiningChair_south",7,2,1,1,TIMBER], ["LampStanding",7,5,1,1]],
-		[["bed",1,3.5,1,2,LINEN], ["decor",1,5,1,1],
-		 ["TableStoveFueled_south",5,1,3,1], ["Table1x2_east",6.5,4,2,1,TIMBER],
-		 ["DiningChair_south",7,2,1,1,TIMBER], ["PlantPot",7,3,1,1]]
-	],
-	11: [
-		[["DoubleBed_south",1.5,1.5,2,2,LINEN], ["EndTable_south",3,1,1,1,TIMBER],
-		 ["TableStoveFueled_south",8,3,3,1], ["Bookcase_south",1.5,5,2,1,TIMBER],
-		 ["Couch_south",1.5,7,2,1,LINEN], ["Table2x2_north",7.5,5.5,2,2,TIMBER],
-		 ["DiningChair_north",8,7,1,1,TIMBER], ["DiningChair_east",6,5,1,1,TIMBER],
-		 ["decor",9,7,1,1], ["LampStanding",4,5,1,1]],
-		[["bed",1,3.5,1,2,LINEN], ["decor",1,5,1,1],
-		 ["bed",9,3.5,1,2,LINEN], ["Dresser_south",8.5,5,2,1,TIMBER],
-		 ["Table1x2_east",4.5,1,2,1,TIMBER], ["seat",3,1,1,1,TIMBER],
-		 ["BookcaseSmall_south",6,6,1,1,TIMBER], ["LampStanding",4,6,1,1]]
-	],
-	15: [
-		[["station",2,5,3,1], ["ToolCabinet_north",12.5,1,2,1],
-		 ["cargo",1,1,1,1], ["cargo",13,5,1,1], ["LampStanding",5,7,1,1]],
-		[["station",7,3,3,1], ["cargo",2,1,1,1], ["cargo",12,1,1,1],
-		 ["FermentingBarrel_north",3,1,1,1], ["TorchLamp",11,1,1,1],
-		 ["AncientBarrelA",1,7,1,1], ["CrateC",13,7,1,1]],
-		[["station",11,3,3,1], ["cargo",5,1,1,1], ["cargo",13,1,1,1],
-		 ["Table1x2_east",1.5,4,2,1,TIMBER], ["seat",1,5,1,1,TIMBER],
-		 ["Bookcase_south",1.5,7,2,1,TIMBER], ["LampStanding",9,7,1,1]]
-	]
-}
-
-func _prop(key: String, center: Vector2, footprint: Vector2, tint := Color.WHITE) -> void:
+func _prop(layer: Node2D, key: String, center: Vector2, footprint: Vector2, tint := Color.WHITE) -> void:
 	var region: Array = regions[key]
 	var source := Rect2(region[0], region[1], region[2], region[3])
+	# The collector sprite contains two panels. Each occupies its own 2x4 footprint.
+	if key == "SolarCollector":
+		source.size.x *= 0.5
 	var size := source.size * minf(footprint.x / source.size.x, footprint.y / source.size.y)
 	var destination := Rect2(center - size * 0.5, size)
-	draw_texture_rect_region(OBJECTS, Rect2(destination.position + Vector2(2, 2), size),
+	layer.draw_texture_rect_region(OBJECTS, Rect2(destination.position + Vector2(2, 2), size),
 		source, Color(0.08, 0.05, 0.03, 0.32))
-	draw_texture_rect_region(OBJECTS, destination, source, tint)
+	layer.draw_texture_rect_region(OBJECTS, destination, source, tint)
 
 func _draw_joined_wall(tile: Rect2, cell: Vector2i, walls: Dictionary, warehouse: bool) -> void:
 	# The atlas counts north/east/south/west links from the bottom left.
@@ -280,11 +192,51 @@ func _draw_joined_wall(tile: Rect2, cell: Vector2i, walls: Dictionary, warehouse
 		if walls.has(cell + DIRECTIONS[direction]):
 			mask |= 1 << direction
 	var source := Rect2(8 + 80 * (mask % 4), 248 - 80 * (mask >> 2), 64, 64)
-	var tint := Color("#b79172") if warehouse else Color("#c88449")
+	var tint := Color("#908574") if warehouse else Color("#82431f")
 	draw_texture_rect_region(BRICK if warehouse else PLANK, tile, source, tint)
 
+func _select_car(car: Car) -> void:
+	if active_car:
+		active_car.park()
+	active_car = car
+	if active_car:
+		active_car.driving = true
+		car_index = cars.find(car)
+		camera.zoom = Vector2.ONE * maxf(camera.zoom.x, 1.2)
+		camera.position = car.position
+		_clamp_camera()
+
+func _process(_delta: float) -> void:
+	if active_car:
+		camera.position = active_car.position
+		_clamp_camera()
+
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_HOME:
+	if event is InputEventKey and event.pressed and not event.echo:
+		match event.keycode:
+			KEY_H:
+				outbreak.start()
+				return
+			KEY_P:
+				if outbreak.running:
+					outbreak.paused = not outbreak.paused
+					if outbreak.paused: get_window().title = "BEFORE ZERO  |  Paused   P resume"
+				return
+			KEY_TAB:
+				_select_car(cars[(car_index + 1) % cars.size()])
+				return
+			KEY_F, KEY_ESCAPE, KEY_HOME:
+				_select_car(null)
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		for car in cars:
+			if Rect2(-car.body_shape.size * 0.5, car.body_shape.size).has_point(car.get_local_mouse_position()):
+				_select_car(car)
+				return
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_R:
+		generate(randi())
+		camera.position = MAP_SIZE * 0.5
+		_clamp_camera()
+	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_HOME:
 		camera.zoom = Vector2.ONE * _overview_zoom()
 		camera.position = MAP_SIZE * 0.5
 		_clamp_camera()
