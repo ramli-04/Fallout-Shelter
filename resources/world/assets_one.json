@@ -1,0 +1,412 @@
+{
+  "surfaces": {
+    "asphalt": {
+      "path": "res://Assets 1/72a5b1cf-d47e-4de6-94fc-50a4e24a0573.png",
+      "origin": [
+        887,
+        58
+      ],
+      "east": [
+        760,
+        382
+      ],
+      "south": [
+        -776,
+        382
+      ],
+      "metres": 8
+    },
+    "dirt": {
+      "path": "res://Assets 1/80e1e2a0-50af-4270-9b61-a1fdb37bb89c.png",
+      "origin": [
+        887,
+        58
+      ],
+      "east": [
+        760,
+        382
+      ],
+      "south": [
+        -758,
+        382
+      ],
+      "metres": 6
+    },
+    "grass": {
+      "path": "res://Assets 1/e09b090a-a209-4e93-bdc1-b40b18533cb5.png",
+      "origin": [
+        887,
+        35
+      ],
+      "east": [
+        780,
+        405
+      ],
+      "south": [
+        -780,
+        405
+      ],
+      "metres": 7
+    },
+    "concrete": {
+      "path": "res://Assets 1/ea6debd8-7243-4b6c-b46e-4843b967df63.png",
+      "origin": [
+        887,
+        55
+      ],
+      "east": [
+        775,
+        387
+      ],
+      "south": [
+        -775,
+        387
+      ],
+      "metres": 5
+    },
+    "gravel": {
+      "path": "res://Assets 1/edf5ceb4-c8cb-427b-bf46-a4b3134642f0.png",
+      "origin": [
+        887,
+        41
+      ],
+      "east": [
+        784,
+        399
+      ],
+      "south": [
+        -784,
+        399
+      ],
+      "metres": 5
+    },
+    "brick": {
+      "path": "res://Assets 1/f4a5848e-0272-4632-9bdd-e30ceca9b457.png",
+      "origin": [
+        887,
+        39
+      ],
+      "east": [
+        792,
+        397
+      ],
+      "south": [
+        -792,
+        397
+      ],
+      "metres": 3
+    }
+  },
+  "sprites": {
+    "stop": {
+      "path": "res://Assets 1/84d4da95-d041-4c23-9f41-ec51a1432bb5.png",
+      "region": [
+        12,
+        368,
+        133,
+        304
+      ]
+    },
+    "yield": {
+      "path": "res://Assets 1/84d4da95-d041-4c23-9f41-ec51a1432bb5.png",
+      "region": [
+        164,
+        367,
+        133,
+        306
+      ]
+    },
+    "no_entry": {
+      "path": "res://Assets 1/84d4da95-d041-4c23-9f41-ec51a1432bb5.png",
+      "region": [
+        324,
+        374,
+        131,
+        302
+      ]
+    },
+    "street_sign": {
+      "path": "res://Assets 1/84d4da95-d041-4c23-9f41-ec51a1432bb5.png",
+      "region": [
+        1285,
+        3,
+        241,
+        366
+      ]
+    },
+    "road_barrier": {
+      "path": "res://Assets 1/84d4da95-d041-4c23-9f41-ec51a1432bb5.png",
+      "region": [
+        1273,
+        869,
+        240,
+        154
+      ]
+    },
+    "roadwork_sign": {
+      "path": "res://Assets 1/84d4da95-d041-4c23-9f41-ec51a1432bb5.png",
+      "region": [
+        925,
+        377,
+        148,
+        286
+      ]
+    },
+    "traffic_signal": {
+      "path": "res://Assets 1/56c975b0-4f26-425b-8a02-e57aef6c6028.png",
+      "region": [
+        78,
+        17,
+        111,
+        448
+      ]
+    },
+    "grid_house": {
+      "path": "res://Assets 1/5f2ecf93-94e1-4d7a-b9a3-af8189d1c372 (1).png",
+      "region": [
+        7,
+        689,
+        173,
+        165
+      ],
+      "opening_height_px": 28,
+      "opening_height_m": 2.1,
+      "ground_depth_ratio": 0.45,
+      "threshold": [
+        0.66214,
+        0.78
+      ]
+    },
+    "grid_cottage": {
+      "path": "res://Assets 1/5f2ecf93-94e1-4d7a-b9a3-af8189d1c372 (1).png",
+      "region": [
+        187,
+        684,
+        165,
+        169
+      ],
+      "opening_height_px": 40,
+      "opening_height_m": 2.5,
+      "ground_depth_ratio": 0.46,
+      "threshold": [
+        0.80291,
+        0.75
+      ]
+    },
+    "grid_townhouse": {
+      "path": "res://Assets 1/5f2ecf93-94e1-4d7a-b9a3-af8189d1c372 (1).png",
+      "region": [
+        365,
+        655,
+        157,
+        199
+      ],
+      "opening_height_px": 26,
+      "opening_height_m": 2.1,
+      "ground_depth_ratio": 0.47,
+      "threshold": [
+        0.68854,
+        0.85
+      ]
+    },
+    "grid_residential_brick": {
+      "path": "res://Assets 1/5f2ecf93-94e1-4d7a-b9a3-af8189d1c372 (1).png",
+      "region": [
+        532,
+        672,
+        152,
+        182
+      ],
+      "opening_height_px": 28,
+      "opening_height_m": 2.1,
+      "ground_depth_ratio": 0.45,
+      "threshold": [
+        0.69605,
+        0.81
+      ]
+    },
+    "grid_office": {
+      "path": "res://Assets 1/5f2ecf93-94e1-4d7a-b9a3-af8189d1c372 (1).png",
+      "region": [
+        696,
+        663,
+        154,
+        194
+      ],
+      "opening_height_px": 22,
+      "opening_height_m": 2.2,
+      "ground_depth_ratio": 0.43,
+      "threshold": [
+        0.52338,
+        0.86
+      ]
+    },
+    "grid_apartment": {
+      "path": "res://Assets 1/5f2ecf93-94e1-4d7a-b9a3-af8189d1c372 (1).png",
+      "region": [
+        868,
+        629,
+        144,
+        227
+      ],
+      "opening_height_px": 23,
+      "opening_height_m": 2.2,
+      "ground_depth_ratio": 0.43,
+      "threshold": [
+        0.59111,
+        0.88
+      ]
+    },
+    "new_police": {
+      "path": "res://Assets 1/5f2ecf93-94e1-4d7a-b9a3-af8189d1c372 (1).png",
+      "region": [
+        1024,
+        671,
+        165,
+        181
+      ],
+      "opening_height_px": 46,
+      "opening_height_m": 2.5,
+      "ground_depth_ratio": 0.43,
+      "threshold": [
+        0.51818,
+        0.82
+      ]
+    },
+    "grid_medical": {
+      "path": "res://Assets 1/5f2ecf93-94e1-4d7a-b9a3-af8189d1c372 (1).png",
+      "region": [
+        1198,
+        676,
+        158,
+        177
+      ],
+      "opening_height_px": 38,
+      "opening_height_m": 2.5,
+      "ground_depth_ratio": 0.45,
+      "threshold": [
+        0.50551,
+        0.83
+      ]
+    },
+    "new_fire": {
+      "path": "res://Assets 1/5f2ecf93-94e1-4d7a-b9a3-af8189d1c372 (1).png",
+      "region": [
+        1364,
+        665,
+        171,
+        186
+      ],
+      "opening_height_px": 50,
+      "opening_height_m": 3.6,
+      "ground_depth_ratio": 0.45,
+      "threshold": [
+        0.73977,
+        0.77
+      ]
+    },
+    "bench": {
+      "path": "res://Assets 1/5f2ecf93-94e1-4d7a-b9a3-af8189d1c372 (1).png",
+      "region": [
+        193,
+        865,
+        198,
+        151
+      ]
+    },
+    "new_tree0": {
+      "path": "res://Assets 1/5f2ecf93-94e1-4d7a-b9a3-af8189d1c372 (1).png",
+      "region": [
+        1163,
+        861,
+        173,
+        160
+      ]
+    },
+    "new_tree1": {
+      "path": "res://Assets 1/5f2ecf93-94e1-4d7a-b9a3-af8189d1c372 (1).png",
+      "region": [
+        1163,
+        861,
+        173,
+        160
+      ]
+    },
+    "new_tree2": {
+      "path": "res://Assets 1/5f2ecf93-94e1-4d7a-b9a3-af8189d1c372 (1).png",
+      "region": [
+        1163,
+        861,
+        173,
+        160
+      ]
+    },
+    "new_tree3": {
+      "path": "res://Assets 1/5f2ecf93-94e1-4d7a-b9a3-af8189d1c372 (1).png",
+      "region": [
+        1163,
+        861,
+        173,
+        160
+      ]
+    },
+    "new_tree4": {
+      "path": "res://Assets 1/5f2ecf93-94e1-4d7a-b9a3-af8189d1c372 (1).png",
+      "region": [
+        1163,
+        861,
+        173,
+        160
+      ]
+    },
+    "new_tree5": {
+      "path": "res://Assets 1/5f2ecf93-94e1-4d7a-b9a3-af8189d1c372 (1).png",
+      "region": [
+        1163,
+        861,
+        173,
+        160
+      ]
+    },
+    "new_tree6": {
+      "path": "res://Assets 1/5f2ecf93-94e1-4d7a-b9a3-af8189d1c372 (1).png",
+      "region": [
+        1163,
+        861,
+        173,
+        160
+      ]
+    },
+    "new_tree7": {
+      "path": "res://Assets 1/5f2ecf93-94e1-4d7a-b9a3-af8189d1c372 (1).png",
+      "region": [
+        1163,
+        861,
+        173,
+        160
+      ]
+    }
+  },
+  "road_tiles": [
+    "res://Assets 1/01_plain_asphalt.png",
+    "res://Assets 1/02_cracked_asphalt.png",
+    "res://Assets 1/03_dashed_white.png",
+    "res://Assets 1/04_solid_white.png",
+    "res://Assets 1/05_double_yellow.png",
+    "res://Assets 1/06_two_lane_markings.png",
+    "res://Assets 1/07_right_turn.png",
+    "res://Assets 1/08_direction_arrows.png",
+    "res://Assets 1/09_crosswalk.png",
+    "res://Assets 1/10_yellow_box.png",
+    "res://Assets 1/11_four_way_crosswalk.png",
+    "res://Assets 1/12_road_crosswalk_curbs.png",
+    "res://Assets 1/13_curved_grass_corner.png",
+    "res://Assets 1/14_curbed_asphalt.png",
+    "res://Assets 1/15_roundabout.png",
+    "res://Assets 1/16_curved_junction_a.png",
+    "res://Assets 1/17_curved_junction_b.png",
+    "res://Assets 1/18_three_way_junction.png",
+    "res://Assets 1/19_four_way_marked.png",
+    "res://Assets 1/20_accessible_parking.png"
+  ]
+}

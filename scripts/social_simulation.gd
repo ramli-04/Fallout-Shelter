@@ -1,5 +1,4 @@
 extends RefCounted
-const Escort = preload("res://scripts/child_escort.gd")
 ## Director world state stays here; decisions read only each agent's acquired evidence.
 const Map = preload("res://scripts/city_map.gd")
 const POLICE_BLOCKS := ["police","checkpoint","evacuation_checkpoint","restricted","damaged_road","emergency_lane"]
@@ -239,7 +238,7 @@ func acquire(a: Dictionary, subject: String, value: Variant, source: String, con
 		else: reliability+=.05
 		a.trust_relationships[previous.source]=clampf(reliability,0,1); counters.trust_changes+=1
 	a.social_beliefs[subject] = {"subject":subject,"claimed_value":value,"source":source,"acquired_at":manager.elapsed_seconds,"confidence":clampf(confidence,0,1),"evidence":evidence,"last_update":manager.elapsed_seconds,"status":"KNOWN" if evidence == "direct observation" else "BELIEVED" if confidence >= .7 else "RUMORED"}
-	if subject in ["nuclear","horde"] and not a.has("personal_warning_known_at"): a.personal_warning_known_at=manager.elapsed_seconds
+	if subject=="nuclear" and not a.has("personal_warning_known_at"): a.personal_warning_known_at=manager.elapsed_seconds
 	var parts:=subject.split(":")
 	if parts.size()==3 and parts[0]=="shelter" and parts[2]=="full" and a.beliefs.has(parts[1]):
 		var belief: Dictionary=a.beliefs[parts[1]]
@@ -270,8 +269,8 @@ func send_phone(sender: Dictionary, target: String, content: Dictionary, channel
 	return true
 
 func issue_alert(issuer: Dictionary, kind: String, message: String, instructions: String, center: Vector2, radius: float) -> Dictionary:
-	if issuer.role != "Authority" or kind not in ["horde","nuclear","evacuate","shelter_in_place","road_closure","school","final"]: return {}
-	var alert := {"id":"AL%03d"%(alerts.size()+1),"name":"ESSAIM CIVIL DEFENSE ALERT","issuer":issuer.id,"kind":kind,"timestamp":manager.elapsed_seconds,"severity":"EXTREME" if kind in ["horde","nuclear","final"] else "SEVERE","center":center,"radius":radius,"message":message,"instructions":instructions,"expires":manager.elapsed_seconds+120,"recipients":[]}
+	if issuer.role != "Authority" or kind not in ["nuclear","evacuate","shelter_in_place","road_closure","school","final"]: return {}
+	var alert := {"id":"AL%03d"%(alerts.size()+1),"name":"ESSAIM CIVIL DEFENSE ALERT","issuer":issuer.id,"kind":kind,"timestamp":manager.elapsed_seconds,"severity":"EXTREME" if kind in ["nuclear","final"] else "SEVERE","center":center,"radius":radius,"message":message,"instructions":instructions,"expires":manager.elapsed_seconds+120,"recipients":[]}
 	alerts.append(alert)
 	for a in manager.agents:
 		if connected(a) and a.position.distance_to(center)<=radius and rng.randf()<config.alert_reach:
@@ -459,7 +458,7 @@ func _school() -> void:
 	if school_status=="NORMAL":
 		for id in school.staff:
 			var staff: Dictionary = by_id[id]
-			if staff.social_beliefs.has("horde") or staff.social_beliefs.has("nuclear") or staff.state!="IDLE":
+			if staff.social_beliefs.has("nuclear") or staff.state!="IDLE":
 				manager.choose_rule_destination(staff)
 				if staff.objective.is_empty(): continue
 				school_destination=staff.objective; school_status="EVACUATING"
@@ -469,7 +468,7 @@ func _school() -> void:
 				for student_id in school.students:
 					var student: Dictionary = by_id[student_id]
 					if student.get("indoor_id","")==daily.room_for("School") or student.position.distance_to(school_position)<100:
-						if Escort.rank(student,staff)>=0: student.supervisor=id
+						student.supervisor=id
 						student.known_locations[id]={"position":staff.position,"source":"staff instruction","timestamp":manager.elapsed_seconds,"confidence":1.0}
 						acquire(student,"school_destination",school_destination,id,.9,"staff instruction")
 						for guardian in student.guardians:
@@ -706,7 +705,7 @@ func move_social(a: Dictionary, seconds: float) -> bool:
 	if a.get("pickup_walk",false) and a.health>0: return households.pickup_walk(a,seconds)
 	if a.get("indoor_id","")!="" and a.health>0:
 		if a.state in ["STAYING_HOME","FROZEN","WAITING"] and manager.elapsed_seconds<float(a.get("wait_until",0)): return true
-		if a.alarm_confidence>0 or a.social_beliefs.has("horde") or a.social_beliefs.has("nuclear") or a.social_beliefs.has("school_destination") or a.get("group_destination","")!="":
+		if a.alarm_confidence>0 or a.social_beliefs.has("nuclear") or a.social_beliefs.has("school_destination") or a.get("group_destination","")!="":
 			daily.interiors.exit_building(a,seconds)
 		return true
 	if a.health<=0 or a.get("medical_evacuated",false): return true
@@ -716,31 +715,23 @@ func move_social(a: Dictionary, seconds: float) -> bool:
 		for v in vehicles:
 			if v.id==a.vehicle_id and v.status not in ["ACCIDENT","REMOVED"] and (not a.objective.is_empty() or not a.social_target.is_empty()): return true
 	if a.age<18:
-		var visible_guides := []
-		var remembered_guides := []
-		for guide in by_id.values():
-			if Escort.rank(a,guide)<0: continue
-			if a.position.distance_to(guide.position)<manager.living.observation_radius and daily.interiors.can_see(a,guide):
-				visible_guides.append(guide)
-			elif a.known_locations.has(guide.id) and Escort.rank(a,guide)<3:
-				remembered_guides.append({"id":guide.id,"position":a.known_locations[guide.id].position,"age":guide.age,"gender":guide.get("gender","")})
-		var supervisor := Escort.choose(a,visible_guides if not visible_guides.is_empty() else remembered_guides)
-		a.supervisor=supervisor
-		a.social_target=supervisor
+		var supervisor: String = a.get("supervisor","")
+		for guardian in a.guardians:
+			if daily.interiors.can_see(a,by_id[guardian]) and by_id[guardian].position.distance_to(a.position)<55: supervisor=guardian; a.supervisor=guardian; break
 		if not supervisor.is_empty() and by_id.has(supervisor):
 			var adult: Dictionary = by_id[supervisor]
 			var visible: bool=daily.interiors.can_see(a,adult)
 			var remembered: Dictionary=a.known_locations.get(supervisor,{})
 			if not visible and remembered.is_empty(): return true
 			var target_point: Vector2=adult.position if visible else remembered.position
-			manager._set_state(a,"MOVING"); a.current_goal="Follow escort "+supervisor
+			manager._set_state(a,"MOVING"); a.current_goal="Follow guardian/staff "+supervisor
 			if a.position.distance_to(target_point)>25:
 				_walk_toward(a,target_point,a.run_speed,seconds)
 			if visible and adult.state=="SHELTERED" and a.position.distance_to(adult.position)<55:
 				a.objective=adult.shelter_id; manager.admit_arrival(a)
 			return true
-		a.current_goal="Wait for family or an authority"
-		return true
+		# Unsupervised children seek a known guardian, rather than using adult LLM policy.
+		if a.guardians.size()>0: a.social_target=a.guardians[0]
 	if a.social_target.is_empty(): return a.age<18
 	var known: Dictionary = a.known_locations.get(a.social_target,{})
 	if known.is_empty(): a.social_target=""; return false
@@ -837,7 +828,6 @@ func perform_action(a: Dictionary, decision: Dictionary) -> bool:
 		"POST":
 			return not publish_post(a,"agent_claim",decision.message).is_empty()
 		"FIND_FAMILY":
-			if a.age<18 and Escort.rank(a,by_id.get(target,{}))<0: return false
 			if not a.relationships.has(target) or not a.known_locations.has(target): return false
 			if a.get("evacuation_group","")!="": evacuation.leave_group(a,"Choose to find family")
 			a.social_target=target; a.current_goal="Find family "+target; return true
@@ -850,7 +840,7 @@ func perform_action(a: Dictionary, decision: Dictionary) -> bool:
 		"REMOVE_ROADBLOCK":
 			return authorities.request_block_removal(a,target)
 		"ISSUE_ALERT":
-			return not issue_alert(a,target if target in ["horde","nuclear","evacuate","shelter_in_place","road_closure","school","final"] else "evacuate",decision.message,"Seek verified nearby protection",a.position,1000).is_empty()
+			return not issue_alert(a,target if target in ["nuclear","evacuate","shelter_in_place","road_closure","school","final"] else "evacuate",decision.message,"Seek verified nearby protection",a.position,1000).is_empty()
 	return false
 
 func flush_events() -> void:

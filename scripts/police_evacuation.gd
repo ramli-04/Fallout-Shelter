@@ -1,5 +1,4 @@
 extends RefCounted
-const Escort = preload("res://scripts/child_escort.gd")
 ## Command planning is separate from consent, physical motion and atomic admission.
 const Map=preload("res://scripts/city_map.gd")
 const Routes=preload("res://scripts/road_routes.gd")
@@ -344,9 +343,6 @@ func _move_member(a: Dictionary, g: Dictionary, seconds: float) -> void:
 		a.evacuation_member_status="PAUSED_BY_CHOICE"; return
 	var order: Dictionary=a.evacuation_order
 	var lead: Dictionary=sim.by_id.get(g.leader,{})
-	if a.age<18 and Escort.rank(a,lead)<0:
-		leave_group(a,"Wait for a family member or authority")
-		return
 	var target: Vector2=order.gathering
 	if g.state=="MOVING" and not lead.is_empty():
 		var visible: bool=Perception.visible(a,lead.position,float(sim.cognition.config.observation_radius),float(lead.get("transport_height",0)))

@@ -1,7 +1,13 @@
 [project]
 name = "essaim"
 version = "0.1.0"
-description = "ESSAIM 2D settlement and AI service"
+description = "ESSAIM — La Dernière Chance, a multi-agent urban evacuation simulation"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
+
+[project.optional-dependencies]
+reports = ["matplotlib>=3.8"]
+
+[project.urls]
+Repository = "https://github.com/ramli-04/Fallout-Shelter"
