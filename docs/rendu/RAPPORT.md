@@ -1,5 +1,21 @@
 ﻿# ESSAIM · La Dernière Chance
 
+**Sujet**
+
+Simulation de l’évacuation d’une ville après une alerte nucléaire
+
+**Auteurs**
+
+- Mohamed RAMLI
+- Ismail MOUSSAOUI
+
+**Encadré par**
+
+- Sohaib Baroud
+- Badr Benelmostapha
+
+<div style="page-break-after: always;"></div>
+
 ## 01 / Que se passe-t-il juste après l’alerte ?
 
 Dans une ville où l’information circule par plusieurs canaux, comment distinguer une alerte diffusée, une décision individuelle et une action effectivement réalisée ? ESSAIM étudie cette question en faisant évoluer une population synthétique dans une ville simulée. Le scénario AL001 suit les premières secondes d’une évacuation.
